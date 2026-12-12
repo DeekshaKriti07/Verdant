@@ -6,7 +6,7 @@ TABLES=('ads','case_scopes','delivery_report','outcome_reports','secondary_repor
 
 class Capsule:
     def __init__(self,root:Path,request:dict):
-        self.db=sqlite3.connect(':memory:');self.db.row_factory=sqlite3.Row
+        self.db=sqlite3.connect(':memory:', uri=True);self.db.row_factory=sqlite3.Row
         self.excluded={}; self.request=dict(request)
         try:
             for name in TABLES:

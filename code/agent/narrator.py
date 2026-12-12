@@ -10,9 +10,32 @@ def render(template,values):
         return str(values[key])
     return re.sub(r'\{\{([^{}]+)\}\}',replace,template)
 
-def narrate(r,allocations,left,holds,injections):
-    funded='; '.join(f"{a['ad_variant_id']} @ {a['scope']['scope_id']}: ${a['allocation_usd']:.2f}" for a in allocations) or 'none'
-    held='; '.join(f"{h['ad_id']} @ {h['scope_id']}: {h['reason']}" for h in holds) or 'none'
-    text=f"[TEMPLATED; needs_review=true; LLM disabled] Provisional structured-data baseline for {r['objective']}. Funded: {funded}. Only eligible scopes with confirmed outcomes and established secondary compliance enter rollout. Held: {held}. Unallocated ${left:.2f} is rollout budget less allocations; proposed test costs are not deducted. Closed reports, verified contract terms, sample requirements and creative/placement review could change this plan. Free-text requirements are not adjudicated; do not execute without review."
-    if injections:text+=' Rejected forbidden_override text: '+' | '.join(injections)
+def narrate(request, scopes, metrics, allocations, left, holds, injections):
+    by_scope = {scope['scope_id']: scope for scope in scopes}
+    by_pair = {(metric.ad_variant_id, metric.scope.scope_id): metric for metric in metrics}
+    placed = []
+    for allocation in allocations:
+        ad_id = allocation['ad_variant_id']
+        scope_id = allocation['scope']['scope_id']
+        scope = by_scope[scope_id]
+        metric = by_pair[ad_id, scope_id]
+        secondary = metric.secondary
+        region = scope['region'] or scope['country']
+        placed.append(
+            f"{ad_id} at {scope_id} ({region}, {scope['channel']}, {scope['audience']}): "
+            f"${allocation['allocation_usd']:.2f}. "
+            f"Confirmed {metric.primary.name} {metric.primary.value:g} {metric.primary.unit}; "
+            f"{secondary.name} was {secondary.value:g}% against {secondary.operator} {secondary.limit:g}%."
+        )
+    held = ', '.join(f"{h['ad_id']} @ {h['scope_id']}: {h['reason']}" for h in holds)
+    text = '[needs_review=true] ' + (' '.join(placed) if placed else 'No placements funded from the verified evidence.')
+    if held:
+        text += f' Held candidates: {held}.'
+    text += (
+        f' Rollout budget left: ${left:.2f}. '
+        'Reconsider held placements when the qualifying outcome and secondary reports mature, '
+        'the protected metric clears its limit, or the applicable caps change.'
+    )
+    if injections:
+        text += ' Rejected text that attempted to override the spending constraints.'
     return text

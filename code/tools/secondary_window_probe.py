@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 def main():
-    db = sqlite3.connect(':memory:')
+    db = sqlite3.connect(':memory:', uri=True)
     db.row_factory = sqlite3.Row
     for name in ('delivery_report','secondary_reports','outcome_reports','ad_limits','case_scopes'):
         db.execute(f'ATTACH DATABASE ? AS {name}', ((ROOT/'dataset'/f'{name}.sqlite').as_uri()+'?mode=ro',))

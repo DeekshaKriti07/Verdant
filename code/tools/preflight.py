@@ -16,6 +16,13 @@ def main():
     with (ROOT/m['requests']).open(newline='') as f:requests=list(csv.DictReader(f))
     expected=['case_id','allocations_json','unallocated_budget_usd','decision_metrics_json','creative_recommendations_json','comparisons_json','evidence_refs_json','rationale']
     if header!=expected:errors.append('header mismatch')
+    if m['requests'] != 'dataset/marketing_requests.csv' or len(requests) != 500:errors.append('not the scored request set')
+    if m['failures']:errors.append('agent reported case failures')
+    traces=[json.loads(line) for line in (run/'traces.jsonl').read_text().splitlines()]
+    verdicts=json.loads((run/'verdicts.json').read_text())
+    if any(record['verdict']=='FAIL' for record in verdicts):errors.append('evaluator reported case failures')
+    for label, records in (('traces', traces), ('verdicts', verdicts)):
+        if [v['case_id'] for v in records]!=[r['case_id'] for r in requests]:errors.append(label+' order/count mismatch')
     if len(rows)!=len(requests) or [r['case_id'] for r in rows]!=[r['case_id'] for r in requests]:errors.append('row order/count mismatch')
     if len({r['case_id'] for r in rows})!=len(rows):errors.append('duplicate IDs')
     if hashlib.sha256(output.read_bytes()).hexdigest()!=m['output_sha256']:errors.append('output hash mismatch')
@@ -28,7 +35,10 @@ def main():
                     assert '\n' not in r[key] and '\r' not in r[key]
                 except Exception:errors.append('invalid JSON '+r['case_id']+' '+key)
     log=(ROOT/'log.txt').read_text()
-    for block in log.split('\n## ')[1:]:
+    entries = re.split(r'^## ', log, flags=re.M)[1:]
+    if not entries or 'SESSION START' not in entries[0].splitlines()[0]:errors.append('session-start entry missing')
+    if not any('SESSION START' not in block.splitlines()[0] for block in entries):errors.append('turn entry missing')
+    for block in entries:
         if 'SESSION START' in block.split('\n')[0]:continue
         positions=[block.find(x) for x in ('User Prompt:','Agent Response Summary:','Actions:','Context:')]
         if min(positions)<0 or positions!=sorted(positions):errors.append('log section order error')
@@ -53,7 +63,7 @@ def main():
                 if required not in z.namelist():errors.append('archive missing '+required)
             if any(n.startswith(('dataset/','.git/','.venv/')) or n.endswith('.zip') for n in z.namelist()):errors.append('forbidden archive members')
     result={'run_id':m['run_id'],'rows':len(rows),'local_artifact_errors':errors,'draft_archive':str(archive) if a.package_draft and not errors else None,'submission_ready':False,
-        'blockers':['model-dependent requirements not implemented','all cases WARN','selftest narrative blind spot','full session export missing','blind gold not supplied','operator final acceptance pending']}
+        'blockers':['live model and semantic requirements unverified','all cases WARN','selftest narrative blind spot','full session export missing','blind gold not supplied','operator final acceptance pending']}
     (ROOT/'code/evaluation/preflight.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
     return 1 if errors else 2
 if __name__=='__main__':raise SystemExit(main())

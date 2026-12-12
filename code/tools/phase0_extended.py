@@ -6,7 +6,7 @@ def main():
     with (DATA/'marketing_requests.csv').open() as f:requests=list(csv.DictReader(f))
     nv=[r for r in requests if r['objective']=='net_value']
     print('H3_NET_VALUE',len(nv),'BLANK',sum(not r['outcome_value_usd'].strip() for r in nv))
-    db=sqlite3.connect(':memory:');db.row_factory=sqlite3.Row
+    db=sqlite3.connect(':memory:', uri=True);db.row_factory=sqlite3.Row
     for t in ('outcome_reports','secondary_reports','ad_limits','ads','ab_tests','delivery_report','case_scopes'):
         db.execute(f'ATTACH DATABASE ? AS {t}',((DATA/f'{t}.sqlite').as_uri()+'?mode=ro',))
     print('H5_OUTCOME_MULTI_VERSION_GROUPS',db.execute('SELECT count(*) FROM (SELECT delivery_id,event,stage FROM outcome_reports.outcome_reports GROUP BY delivery_id,event,stage HAVING count(*)>1)').fetchone()[0])

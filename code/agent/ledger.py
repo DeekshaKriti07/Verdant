@@ -14,7 +14,7 @@ class Recipe(Schema):
     gaps:list[str]
 
 class Ledger:
-    def __init__(self):self.refs={};self.recipes=[]
+    def __init__(self):self.refs={};self.recipes=[];self.comparison_recipes={}
     def cite(self,source_id,detail):
         if source_id not in self.refs:self.refs[source_id]={'source_id':source_id,'detail':detail}
     def evidence(self):return list(self.refs.values())

@@ -1,5 +1,5 @@
 """Independent raw-data audit. Never imports agent modules. WARN is not acceptance."""
-import argparse,csv,hashlib,json,sqlite3,sys
+import argparse,csv,hashlib,json,re,sqlite3,sys
 from collections import defaultdict
 from datetime import date,timedelta
 from pathlib import Path
@@ -11,13 +11,13 @@ def load_raw(root):
     result={}
     for name in ('ads','case_scopes','delivery_report','outcome_reports','secondary_reports','ad_limits','ab_tests','video_segment_metrics'):
         with sqlite3.connect((root/'dataset'/f'{name}.sqlite').as_uri()+'?mode=ro',uri=True) as db:
-            result[name]=pd.read_sql_query(f'SELECT * FROM {name}',db).where(pd.notnull(pd.read_sql_query(f'SELECT * FROM {name}',db)),None)
+            result[name]=pd.read_sql_query(f'SELECT * FROM {name}',db)
     return result
 
 def records(df):return json.loads(df.to_json(orient='records'))
 
 def audit_case(r,row,raw):
-    errors=[];warnings=['Model-assisted Contract, creative interpretation, test feasibility and judge not evaluated.']
+    errors=[];warnings=['Free-text contract, semantic creative grounding and independent model judgment remain unverified.']
     def check(ok,message):
         if not ok:errors.append(message)
     try:
@@ -85,12 +85,18 @@ def audit_case(r,row,raw):
                     if lim['remaining_capacity'] is not None:check(count is not None and count>0 and by_pair[pair]<=lim['remaining_capacity']*spend/count+.011,'Decision: capacity cap')
         for pair in by_pair:check(pair in metrics,'Evidence: funded pair lacks metric')
         for c in row['comparisons_json']:
-            if c['status']=='analyzed':check(c['comparison_id'] in allowed_comparisons and set(c['arms'])<=allowed_comparisons[c['comparison_id']],'Evidence: composite comparison-arm identity')
+            if c['status']=='analyzed':check(c['comparison_id'] in allowed_comparisons and len(c['arms'])>=2 and set(c['arms'])==allowed_comparisons[c['comparison_id']],'Evidence: composite comparison-arm identity')
             if c['status']=='proposed':
                 check(c['comparison_id'] is None and bool(c.get('decision_rule')),'Reasoning: proposed comparison schema')
                 if c.get('estimated_cost_usd') is not None:
                     check(abs(c['available_for_test_usd']-row['unallocated_budget_usd'])<.011,'Reasoning: test budget basis')
                     check(c['fits_budget']==(c['estimated_cost_usd']<=c['available_for_test_usd']),'Reasoning: test fits_budget')
+                    quoted_amounts = re.findall(r'\$([0-9,.]+)\s+(?:of media\s+)?per arm', r['question'], re.I)
+                    setup_costs = re.findall(r'one-time\s+\$([0-9,.]+)\s+setup fee', r['question'], re.I)
+                    if len(quoted_amounts) == 1:
+                        per_arm = float(quoted_amounts[0].replace(',', ''))
+                        fee = sum(float(amount.replace(',', '')) for amount in setup_costs)
+                        check(abs(c['estimated_cost_usd'] - (2 * per_arm + fee)) < .01, 'Reasoning: priced test arithmetic')
         for c in row['creative_recommendations_json']:
             check(c['ad_variant_id'] is None or c['ad_variant_id'] in ads,'Evidence: foreign creative ad')
             check(bool(c.get('reference')),'Reasoning: creative lacks reference')
@@ -130,7 +136,7 @@ def main():
         other=[e for e in v['errors'] if not e.startswith(('Evidence','Reasoning','Decision'))]
         if other:groups[0]+='; '+'; '.join(other)
         lines.append('| '+v['case_id']+' | '+v['verdict']+' | '+' | '.join(groups)+' |')
-    lines+=['','## Decision Delta','No model-assisted delta measured: no Contract reader, resolver or anomaly model ran.','', '## Failure taxonomy','Raw errors are stored in the run verdicts.json. WARN covers unresolved request semantics, creative interpretation, media, test pricing/deadlines and independent model judgment.','', '## Bugs found and fixes','Initial test collection failed before capsule implementation. Null output serialization is explicitly preserved. No claim that these are all remaining bugs.','', '## Coverage exclusions','No full mutation suite, blind gold, calibrated different-family judge, LLM ablation, hindsight or full acceptance gates. Do not interpret no detected hard violation as truth or completion.']
+    lines+=['','## Decision Delta','No model-assisted delta measured: no Contract reader, resolver or anomaly model ran.','', '## Failure taxonomy','Raw errors are stored in the run verdicts.json. WARN covers unresolved request semantics, creative interpretation, media, test pricing/deadlines and independent model judgment.','', '## Bugs found and fixes','The checkout runtime rejected read-only ATTACH paths until URI handling was enabled. A/B findings now use recorded arm deliveries, and priced test estimates are checked separately from rollout budget.','', '## Coverage exclusions','No full mutation suite, blind gold, calibrated different-family judge, LLM ablation, hindsight or full acceptance gates. Do not interpret no detected hard violation as truth or completion.']
     (ROOT/'code/evaluation/evaluation.md').write_text('\n'.join(lines)+'\n')
     fails=sum(v['verdict']=='FAIL' for v in verdicts)
     print(json.dumps({'cases':len(verdicts),'FAIL':fails,'WARN':len(verdicts)-fails,'PASS':0,'stage':a.stage,'stage_accepted':False}))

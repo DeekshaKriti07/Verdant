@@ -5,7 +5,7 @@ import imageio_ffmpeg
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[2]
 def main():
-    with sqlite3.connect(':memory:') as db:
+    with sqlite3.connect(':memory:', uri=True) as db:
         for name in ('ads','delivery_report','video_segment_metrics'):
             db.execute(f'ATTACH DATABASE ? AS {name}',((ROOT/'dataset'/f'{name}.sqlite').as_uri()+'?mode=ro',))
         rows=db.execute('''SELECT a.media_path,v.segment_report_id,v.segment_start_ms,v.segment_end_ms

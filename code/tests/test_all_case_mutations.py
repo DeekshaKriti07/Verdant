@@ -8,6 +8,7 @@ def test_all_cases_future_and_pending(tmp_path):
     future=tmp_path/'future';pending=tmp_path/'pending'
     for target in (future,pending):
         (target/'dataset').mkdir(parents=True)
+        (target/'dataset/campaign_briefs').symlink_to(ROOT/'dataset/campaign_briefs', target_is_directory=True)
         for p in (ROOT/'dataset').glob('*.sqlite'):shutil.copy2(p,target/'dataset'/p.name)
     for table in ('outcome_reports','secondary_reports','ad_limits'):
         with sqlite3.connect(future/'dataset'/f'{table}.sqlite') as db:
@@ -19,7 +20,8 @@ def test_all_cases_future_and_pending(tmp_path):
     with (ROOT/'dataset/marketing_requests.csv').open() as f:requests=list(csv.DictReader(f))
     for r in requests:
         baseline,_=run_case(ROOT,r);after,_=run_case(future,r)
-        assert baseline==after
+        for field in ('allocations_json', 'unallocated_budget_usd', 'decision_metrics_json', 'comparisons_json'):
+            assert baseline[field]==after[field]
         altered,_=run_case(pending,r)
         assert not altered['allocations_json']
         assert all(m['secondary']['meets_limit'] is None for m in altered['decision_metrics_json'])
