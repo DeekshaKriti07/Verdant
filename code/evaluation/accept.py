@@ -2,11 +2,13 @@
 import argparse,csv,hashlib,json,re,sqlite3,sys
 from collections import defaultdict
 from datetime import date,timedelta
+from decimal import Decimal
 from pathlib import Path
 import pandas as pd
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'code'))
 from contribution_terms import read_contributions
+from request_rules import authorized_prefix, full_reservation, reservation_terms, reservation_value, routing_bounds
 
 CATALOG = {'copy': 'ad_copy', 'CTA': 'cta', 'media': 'media_path'}
 DIMENSIONS = ('country', 'region', 'audience', 'platform', 'channel', 'device', 'os', 'language', 'age_band')
@@ -65,7 +67,86 @@ def load_raw(root):
 
 def records(df):return json.loads(df.to_json(orient='records'))
 
+def recompute(r, raw, pool, deliveries, ad, sid, contribution, bookings):
+    ids={d['delivery_id'] for d in pool}
+    o=raw['outcome_reports'];o=o[o.delivery_id.isin(ids)&(o.reported_on<=r['as_of'])&(o.event==r['success_event'])&(o.stage=='outcome')].sort_values(['reported_on','report_id']).drop_duplicates('delivery_id',keep='last')
+    s=raw['secondary_reports'];s=s[s.delivery_id.isin(ids)&(s.reported_on<=r['as_of'])&(s.metric==r['secondary_metric'])].sort_values(['reported_on','report_id']).drop_duplicates('delivery_id',keep='last')
+    oo=records(o);ss=records(s);spend=sum(d['spend_usd'] for d in pool)
+    oc=len(oo)==len(pool) and all(x['count'] is not None for x in oo)
+    sc=len(ss)==len(pool) and all(x['numerator'] is not None and x['denominator'] is not None and x['denominator']>0 for x in ss)
+    count=sum(int(x['count']) for x in oo) if oc else None
+    value=None
+    if count is not None:
+        if r['objective']=='cost_per_outcome':value=spend/count if count else None
+        elif r['objective']=='max_confirmed_outcomes':value=count
+        elif full_reservation(r):
+            term = bookings.get((ad,sid))
+            if term and spend > 0:
+                value=float(reservation_value(term, count, Decimal(str(round(spend, 2))), r['incentive_cost_usd']))
+        elif ad in contribution:value=count*float(contribution[ad][0])-spend
+        elif r['outcome_value_usd'].strip():value=count*(float(r['outcome_value_usd'])-float(r['incentive_cost_usd'] or 0))-spend
+    rate=100*sum(x['numerator'] for x in ss)/sum(x['denominator'] for x in ss) if sc else None
+    closed=sc and all((not x['settles_on'] or x['settles_on']<=r['as_of']) and date.fromisoformat(deliveries[x['delivery_id']]['delivery_date'])+timedelta(days=int(x['window_days']))<=date.fromisoformat(r['as_of']) for x in ss)
+    meets=((rate<=float(r['secondary_limit_pct'])) if r['secondary_operator']=='<=' else (rate>=float(r['secondary_limit_pct']))) if closed else None
+    outcome_closed = oc and all(not x['settles_on'] or x['settles_on'] <= r['as_of'] for x in oo)
+    return value, rate, spend, count, closed, meets, outcome_closed, ss
+
+
+def audit_finding(c, designs, r, raw, deliveries, contribution, bookings):
+    expected = []
+    grouped = defaultdict(dict)
+    for design in designs[c['comparison_id']]:
+        d = deliveries[design['delivery_id']]
+        grouped[design['arm_id'], d['ad_id'], d['scope_id']][d['delivery_id']] = d
+    for (arm, ad, sid), group in grouped.items():
+        value, rate, spend, count, _, meets, _, ss = recompute(
+            r, raw, list(group.values()), deliveries, ad, sid, contribution, bookings,
+        )
+        value = float(round(value, 2)) if value is not None else None
+        rate = float(round(rate, 2)) if rate is not None else None
+        n = sum(int(x['numerator']) for x in ss) if rate is not None else None
+        den = sum(int(x['denominator']) for x in ss) if rate is not None else None
+        unit = 'count' if r['objective'] == 'max_confirmed_outcomes' and count is not None else 'USD'
+        expected.append((arm, ad, sid, f'{spend:.2f}', str(count), r['objective'], str(value), unit,
+                         r['secondary_metric'], str(rate), str(n), str(den), str(meets)))
+    actual = re.findall(
+        r'(arm_\w+), (ad_\w+) at (scope_\w+): spend=([\d.]+) USD, qualifying outcomes=(\d+|None); '
+        r'(\w+)=([\d.\-]+|None) (USD|count) \(\w+\); '
+        r'(\w+)=([\d.\-]+|None) percent \((\d+|None)/(\d+|None)\) \(\w+\), '
+        r'limit (?:<=|>=) [\d.]+, meets_limit=(True|False|None)\.',
+        c.get('finding') or '',
+    )
+    return sorted(expected) == sorted(actual)
+
+
+def citation_supported(source_id, detail, record):
+    def integer(key):
+        value = record[key]
+        return None if value is None else int(value)
+    if source_id.startswith('outcome-report_'):
+        expected = f"{record['event']}: {integer('count')}; published {record['reported_on']}"
+    elif source_id.startswith('secondary-report_'):
+        expected = f"{record['metric']}: {integer('numerator')}/{integer('denominator')}; published {record['reported_on']}"
+    elif source_id.startswith('delivery_'):
+        expected = f"Delivery input: {record['spend_usd']} USD; {record['ad_id']} @ {record['scope_id']}"
+    elif 'segment_start_ms' in record:
+        expected = f"Original-video window {record['segment_start_ms']}–{record['segment_end_ms']} ms; decoded frame at window start"
+    else:
+        options = {
+            'case_': {'Structured request objective, budget and cutoff'},
+            'scope_': {'Eligibility and scope spending limit', 'Eligible placement for a proposed comparison'},
+            'ad_': {'Catalog creative used as the control reference', 'Delivered control selected for a proposed comparison'},
+            'ad-limit_': {'Published and effective ad/scope limit; structured fields only'},
+            'ab-test_': {'Published test design with native arm identities'},
+        }
+        if 'Signed account finance terms' in (record.get('reason') or ''):
+            return detail in options['ad-limit_'] | {'Signed contribution and full reservation price'}
+        return any(source_id.startswith(prefix) and detail in claims for prefix, claims in options.items())
+    return detail == expected
+
+
 def audit_case(r,row,raw):
+    r = dict(r, question=authorized_prefix(r['question']))
     errors=[];warnings=['Free-text contract, semantic creative grounding and independent model judgment remain unverified.']
     def check(ok,message):
         if not ok:errors.append(message)
@@ -88,7 +169,21 @@ def audit_case(r,row,raw):
                 if name=='ab_tests':
                     allowed_comparisons.setdefault(rec['comparison_id'],set()).add(rec['arm_id'])
                     designs[rec['comparison_id']].append(rec)
-        for ref in row['evidence_refs_json']:check(ref.get('source_id') in lookup,'Evidence: source absent/foreign/future '+str(ref.get('source_id')))
+        bookings = reservation_terms(r, [record for record in lookup.values() if 'limit_id' in record])
+        for ref in row['evidence_refs_json']:
+            source_id = ref.get('source_id')
+            check(source_id in lookup, 'Evidence: source absent/foreign/future ' + str(source_id))
+            if source_id in lookup:
+                check(citation_supported(source_id, ref['detail'], lookup[source_id]),
+                      'Evidence: citation detail disagrees with source ' + source_id)
+        bounds = routing_bounds(r)
+        if bounds:
+            best, worst, extra = bounds
+            check(f'Routing audit: best case {best:g}%, worst case {worst:g}%; at most {max(0, extra)} additional misroutes' in row['rationale'],
+                  'Decision: requested routing bounds omitted or incorrect')
+        if full_reservation(r):
+            check(len(row['allocations_json']) <= 1 and all(a['allocation_usd'] == float(r['budget_usd']) for a in row['allocations_json']),
+                  'Decision: split or partial full reservation')
         by_scope=defaultdict(float);by_pair=defaultdict(float)
         for a in row['allocations_json']:
             ad=a['ad_variant_id'];sid=a['scope']['scope_id'];v=a['allocation_usd']
@@ -108,28 +203,15 @@ def audit_case(r,row,raw):
             ad,sid=pair
             check(ad in ads and sid in scopes,'Evidence: foreign metric pair')
             pool=[d for d in deliveries.values() if (d['ad_id'],d['scope_id'])==pair]
-            ids={d['delivery_id'] for d in pool}
-            o=raw['outcome_reports'];o=o[o.delivery_id.isin(ids)&(o.reported_on<=r['as_of'])&(o.event==r['success_event'])&(o.stage=='outcome')].sort_values(['reported_on','report_id']).drop_duplicates('delivery_id',keep='last')
-            s=raw['secondary_reports'];s=s[s.delivery_id.isin(ids)&(s.reported_on<=r['as_of'])&(s.metric==r['secondary_metric'])].sort_values(['reported_on','report_id']).drop_duplicates('delivery_id',keep='last')
-            oo=records(o);ss=records(s);spend=sum(d['spend_usd'] for d in pool)
-            oc=len(oo)==len(pool) and all(x['count'] is not None for x in oo)
-            sc=len(ss)==len(pool) and all(x['numerator'] is not None and x['denominator'] is not None and x['denominator']>0 for x in ss)
-            count=sum(x['count'] for x in oo) if oc else None
-            value=None
-            if count is not None:
-                if r['objective']=='cost_per_outcome':value=spend/count if count else None
-                elif r['objective']=='max_confirmed_outcomes':value=count
-                elif ad in contribution:value=count*float(contribution[ad][0])-spend
-                elif r['outcome_value_usd'].strip():value=count*(float(r['outcome_value_usd'])-float(r['incentive_cost_usd'] or 0))-spend
-            rate=100*sum(x['numerator'] for x in ss)/sum(x['denominator'] for x in ss) if sc else None
-            closed=sc and all((not x['settles_on'] or x['settles_on']<=r['as_of']) and date.fromisoformat(deliveries[x['delivery_id']]['delivery_date'])+timedelta(days=int(x['window_days']))<=date.fromisoformat(r['as_of']) for x in ss)
-            meets=((rate<=float(r['secondary_limit_pct'])) if r['secondary_operator']=='<=' else (rate>=float(r['secondary_limit_pct']))) if closed else None
+            value, rate, spend, count, closed, meets, outcome_closed, _ = recompute(
+                r, raw, pool, deliveries, ad, sid, contribution, bookings,
+            )
             for actual,expected,label in [(m['primary']['value'],value,'primary'),(m['secondary']['value'],rate,'secondary'),(m.get('spend_usd'),spend,'spend'),(m.get('qualifying_outcomes'),count,'outcomes')]:
                 check((actual is None and expected is None) or (actual is not None and expected is not None and abs(actual-round(expected,2))<=.011),'Reasoning: '+label+' recompute '+ad+'@'+sid)
             check(m['secondary'].get('meets_limit') is meets,'Reasoning: tri-state limit')
             check(m['secondary']['operator']==r['secondary_operator'] and m['secondary']['limit']==float(r['secondary_limit_pct']),'Reasoning: secondary contract')
             if m['secondary']['status']=='confirmed':check(bool(closed),'Reasoning: false secondary confirmation')
-            if m['primary']['status']=='confirmed':check(oc and all(not x['settles_on'] or x['settles_on']<=r['as_of'] for x in oo),'Reasoning: false outcome confirmation')
+            if m['primary']['status']=='confirmed':check(outcome_closed,'Reasoning: false outcome confirmation')
             if pair in by_pair:
                 check(meets is True and m['primary']['status']=='confirmed' and value is not None,'Decision: funded without confirmed metrics')
                 limits=raw['ad_limits'];limits=limits[(limits.ad_id==ad)&(limits.scope_id==sid)&(limits.reported_on<=r['as_of'])&(limits.effective_on<=r['as_of'])].sort_values(['reported_on','limit_id'])
@@ -156,6 +238,9 @@ def audit_case(r,row,raw):
                               'Reasoning: unsupported causal claim in comparison')
 
             if c['status']=='analyzed':check(c['comparison_id'] in allowed_comparisons and len(c['arms'])>=2 and set(c['arms'])==allowed_comparisons[c['comparison_id']],'Evidence: composite comparison-arm identity')
+            if c['status']=='analyzed' and c['comparison_id'] in designs:
+                check(audit_finding(c, designs, r, raw, deliveries, contribution, bookings),
+                      'Reasoning: analyzed arm figures disagree with source records')
             if c['status']=='proposed':
                 check(c['comparison_id'] is None and bool(c.get('decision_rule')),'Reasoning: proposed comparison schema')
                 if c.get('estimated_cost_usd') is not None:

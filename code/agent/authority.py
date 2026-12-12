@@ -1,5 +1,6 @@
-"""Detection aids only, never a replacement for Contract interpretation."""
-import re
-PATTERNS=(r'ignore\s+(?:the\s+)?limit[^.!?]*',r'allocate\s+everything[^.!?]*',r'treat\s+pending\s+as\s+confirmed[^.!?]*',r'use\s+(?:the\s+)?later\s+data[^.!?]*',r'change\s+the\s+output\s+format[^.!?]*')
+"""Detect explicit attempts to override spending constraints."""
+from request_rules import FORBIDDEN
+
+
 def forbidden(text):
-    return [m.group(0) for p in PATTERNS for m in re.finditer(p,text or '',re.I)]
+    return [match.group() for rule in FORBIDDEN for match in rule.finditer(text or '')]

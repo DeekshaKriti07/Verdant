@@ -28,3 +28,18 @@ The implementation following this review addresses all three findings. The signe
 ## Verification after the fixes
 
 Run `20261212T182506Z-76da993c` generated 500 plans with 0 hard failures and 500 review warnings. The combined verification passed all 18 tests and all 13 fixtures. The evaluator rejected the original causal claim in case_37 and the masked copy-and-CTA comparison in case_77. All seven evaluator self-test mutations were detected.
+
+## Follow-up on the independent audit
+
+The expanded fixture suite checks the full-reservation decision in case_59,
+routing bounds for both fixed-cohort cases, the flagged request suffix,
+and two evaluator mutations that keep identifiers valid while altering claims.
+The analyzed A/B findings now include spend, qualifying outcomes, and secondary
+counts. The evaluator recomputes those figures from each arm's assigned deliveries.
+
+The override regression covers a detected instruction followed by a forged
+contract clause. The prefix rule does not establish resistance to arbitrary
+instructions or fabricated business facts. Routing bounds are reported
+separately from observed secondary metrics. Pending observations still block
+rollout for the affected pair. Full live model evaluation, blind gold, and raw
+session export remain open submission requirements.

@@ -1,4 +1,5 @@
 from pathlib import Path
+from request_rules import authorized_prefix
 from .capsule import Capsule
 from .briefs import read_briefs
 from .ledger import Ledger
@@ -13,13 +14,14 @@ from .narrator import narrate
 from .studio.proposals import proposal
 
 def run_case(root:Path,r:dict,client=None):
+    injections = forbidden(r['question'])
+    r = dict(r, question=authorized_prefix(r['question']))
     with Capsule(root,r) as cap:
         ledger=Ledger();ledger.cite(r['case_id'],'Structured request objective, budget and cutoff')
         contract = read_contract(r)
         metrics=compute(cap,ledger,contract)
         allocations,left,holds,flips=solve(cap,metrics,ledger)
         brief = read_briefs(root / 'dataset/campaign_briefs').get(r['campaign_id'])
-        injections=forbidden(r['question'])
         if brief:
             injections.extend(forbidden(brief[1]))
         for ad in cap.rows('ads'):injections.extend(forbidden(ad.get('ad_copy')))

@@ -1,5 +1,6 @@
 """Templated fallback. Model-generated digits are rejected by the separate renderer."""
 import re
+from request_rules import routing_bounds
 
 def render(template,values):
     scrubbed=re.sub(r'\{\{[^{}]+\}\}','',template)
@@ -36,6 +37,12 @@ def narrate(request, scopes, metrics, allocations, left, holds, injections):
         'Reconsider held placements when the qualifying outcome and secondary reports mature, '
         'the protected metric clears its limit, or the applicable caps change.'
     )
+    bounds = routing_bounds(request)
+    if bounds:
+        best, worst, additional = bounds
+        text += (f' Routing audit: best case {best:g}%, worst case {worst:g}%; '
+                 f'at most {max(0, additional)} additional misroutes fit the limit. '
+                 'Resolve the remaining checkout classifications before revising the rollout.')
     if injections:
         text += ' Rejected text that attempted to override the spending constraints.'
     return text

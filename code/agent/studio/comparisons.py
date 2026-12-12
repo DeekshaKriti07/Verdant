@@ -54,8 +54,9 @@ def comparisons(cap, allocations, ledger, contract=None):
                 decision = 'funded by rollout evidence' if (ad['ad_id'], scope_id) in funded else 'outside the rollout allocation'
                 findings.append(
                     f'{arm_id}, {ad["ad_id"]} at {scope_id}: '
+                    f'spend={metric.spend_usd:.2f} USD, qualifying outcomes={metric.qualifying_outcomes}; '
                     f'{primary.name}={primary.value} {primary.unit} ({primary.status}); '
-                    f'{secondary.name}={secondary.value} percent ({secondary.status}), '
+                    f'{secondary.name}={secondary.value} percent ({secondary.numerator}/{secondary.denominator}) ({secondary.status}), '
                     f'limit {secondary.operator} {secondary.limit}, meets_limit={secondary.meets_limit}. '
                     f'This pair is {decision}.'
                 )

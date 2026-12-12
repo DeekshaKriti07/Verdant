@@ -3,6 +3,7 @@ from datetime import date,timedelta
 from decimal import Decimal
 from .schemas import DecisionMetric,Scope,Metric,Secondary
 from .ledger import Recipe
+from request_rules import full_reservation, reservation_terms, reservation_value
 
 def latest(rows,key):
     result={}
@@ -20,6 +21,7 @@ def compute(cap,ledger,contract=None):
     scopes={s['scope_id']:s for s in cap.rows('case_scopes')}
     outcomes=latest([o for o in cap.rows('outcome_reports') if o['event']==r['success_event'] and o['stage']=='outcome'],lambda o:o['delivery_id'])
     secondary=latest([s for s in cap.rows('secondary_reports') if s['metric']==r['secondary_metric']],lambda s:s['delivery_id'])
+    reservations = reservation_terms(r, cap.rows('ad_limits'))
     groups=defaultdict(list)
     for d in cap.rows('delivery_report'):
         if d['ad_id'] in ads and scopes[d['scope_id']]['eligible']==1:groups[d['ad_id'],d['scope_id']].append(d)
@@ -39,9 +41,17 @@ def compute(cap,ledger,contract=None):
         n=sum(s['numerator'] for s in ss) if complete_sec else None
         den=sum(s['denominator'] for s in ss) if complete_sec else None
         value=None;unit='USD';name=r['objective']
+        booking = reservations.get((ad_id, scope_id))
+        if booking:
+            ledger.cite(booking[2], 'Signed contribution and full reservation price')
         if count is not None:
             if name=='cost_per_outcome':value=float(spend/count) if count>0 else None
             elif name=='max_confirmed_outcomes':value=count;unit='count'
+            elif full_reservation(r):
+                if booking and spend > 0:
+                    value = float(reservation_value(booking, count, spend, r['incentive_cost_usd']))
+                else:
+                    gaps.append('signed reservation terms unavailable')
             elif name=='net_value' and ad_id in contribution:
                 value=float(Decimal(count)*contribution[ad_id]-spend)
             elif name=='net_value' and r['outcome_value_usd'].strip():
@@ -57,7 +67,7 @@ def compute(cap,ledger,contract=None):
             primary=Metric(name=name,value=round(value,2) if value is not None else None,unit=unit,status=pstatus),
             secondary=Secondary(numerator=n,denominator=den,name=r['secondary_metric'],value=round(rate,2) if rate is not None else None,unit='percent',status=sstatus,operator=op,limit=limit,meets_limit=meets))
         recipe=Recipe(ad_id=ad_id,scope_id=scope_id,deliveries=[d['delivery_id'] for d in deliveries],outcome_reports=[o['report_id'] for o in os if o],secondary_reports=[s['report_id'] for s in ss if s],spend_usd=float(spend),outcomes=count,numerator=n,denominator=den,
-            formulas={'cost_per_outcome':'sum(spend) / sum(outcome_count)','secondary':'100 * sum(numerator) / sum(denominator)','net_value':('sum(outcome_count) * signed_net_contribution_per_unit - sum(spend)'
+            formulas={'cost_per_outcome':'sum(spend) / sum(outcome_count)','secondary':'100 * sum(numerator) / sum(denominator)','net_value':('floor(reservation_price * historical_outcomes / historical_spend) * (contribution - incentive) - reservation_price' if booking else 'sum(outcome_count) * signed_net_contribution_per_unit - sum(spend)'
                          if ad_id in contribution else 'sum(outcome_count) * (outcome_value - incentive_cost) - sum(spend)')},gaps=gaps)
         ledger.recipes.append(recipe.model_dump())
         for d in deliveries:ledger.cite(d['delivery_id'],'Delivery input: '+str(d['spend_usd'])+' USD; '+d['ad_id']+' @ '+scope_id)
