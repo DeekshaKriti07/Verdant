@@ -59,14 +59,15 @@ def contract_evidence(cap, brief):
     return known, {k: text for k, text in source_text.items() if text}
 
 
-async def compare_contract(client, cap, brief, *, strong=False):
+async def compare_contract(client, cap, brief, *, strong=False, audit_case_id=None):
     known, sources = contract_evidence(cap, brief)
     request = cap.request
     selected = []
+    call_case_id = audit_case_id or request['case_id']
     model = client.config.strong_model if strong else client.config.bulk_model
     try:
         selected = await client.select_evidence(
-            request['case_id'], model,
+            call_case_id, model,
             json.dumps({'task': 'Choose the case sources needed for exact economic terms or routing bounds.',
                         'objective': request['objective'], 'as_of': request['as_of'],
                         'available': list(sources), 'request': request['question']}),
@@ -74,7 +75,7 @@ async def compare_contract(client, cap, brief, *, strong=False):
         )
         chosen = {key: sources[key] for key in selected}
         extracted = await client.structured(
-            request['case_id'],
+            call_case_id,
             json.dumps({'objective': request['objective'], 'as_of': request['as_of'], 'sources': chosen,
                         'ads': [a['ad_id'] for a in cap.rows('ads')],
                         'scopes': [s['scope_id'] for s in cap.rows('case_scopes')],

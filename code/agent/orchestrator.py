@@ -1,4 +1,7 @@
 import asyncio
+import hashlib
+import json
+import os
 from dataclasses import asdict
 from pathlib import Path
 from request_rules import authorized_prefix
@@ -13,10 +16,12 @@ from .contract_assist import compare_contract
 from .authority import forbidden
 from .studio.comparisons import comparisons
 from .studio.creative import creative
-from .narrator import narrate
+from .narrator import narrate, narration_or_fallback, Narration
 from .studio.proposals import proposal
 
 def run_case(root:Path,r:dict,client=None):
+    if os.environ.get('VERDANT_FORCE_DETERMINISTIC') == '1':
+        client = None
     injections = forbidden(r['question'])
     r = dict(r, question=authorized_prefix(r['question']))
     with Capsule(root,r) as cap:
@@ -43,14 +48,30 @@ def run_case(root:Path,r:dict,client=None):
         for ad in cap.rows('ads'):injections.extend(forbidden(ad.get('ad_copy')))
         for limit in cap.rows('ad_limits'):injections.extend(forbidden(limit.get('reason')))
         comps=comparisons(cap,allocations,ledger,contract)
+        comparison_sources = ['deterministic'] * len(comps)
         model_trace = {}
-        proposed = proposal(cap, allocations, left, ledger, None, brief[1] if brief else None, model_trace)
+        proposed = proposal(cap, allocations, left, ledger, client, brief[1] if brief else None, model_trace)
         if proposed:
             comps.append(proposed)
-        creatives, media = creative(root, cap, allocations, ledger, client)
+            comparison_sources.append('model' if model_trace.get('status') == 'selected' else 'template_fallback')
+        creative_sources = []
+        creatives, media = creative(root, cap, allocations, ledger, client, creative_sources)
+        rationale = narrate(r, cap.rows('case_scopes'), metrics, allocations, left, holds, injections)
+        narration_trace = {'source': 'template_fallback', 'reason': 'deterministic_mode'}
+        if client:
+            claims = {'verified_plan': rationale}
+            try:
+                candidate = asyncio.run(client.structured(
+                    r['case_id'], json.dumps({'immutable_claims': claims}), Narration, stage='narration',
+                    system='Render a brief rationale using {{verified_plan}} exactly once. Do not add numeric or factual claims. Return JSON.',
+                ))
+                rationale, narration_trace = narration_or_fallback(rationale, candidate.template, claims)
+            except (RuntimeError, ValueError) as error:
+                narration_trace = {'source': 'template_fallback', 'reason': type(error).__name__}
+
         row=OutputRow(case_id=r['case_id'],allocations_json=allocations,unallocated_budget_usd=left,
             decision_metrics_json=metrics,creative_recommendations_json=creatives,comparisons_json=comps,
-            evidence_refs_json=ledger.evidence(),rationale=narrate(r,cap.rows('case_scopes'),metrics,allocations,left,holds,injections)).model_dump(exclude_none=False)
+            evidence_refs_json=ledger.evidence(),rationale=rationale).model_dump(exclude_none=False)
         # Valid scope and ad ownership is checked before a row leaves the capsule.
         valid_ads={a['ad_id'] for a in cap.rows('ads')};valid_scopes={s['scope_id'] for s in cap.rows('case_scopes')}
         for field in ('allocations_json','decision_metrics_json'):
@@ -59,4 +80,15 @@ def run_case(root:Path,r:dict,client=None):
         trace={'case_id':r['case_id'],'needs_review':True,'mode':'model-assisted' if contract_review else 'deterministic-only','contract':contract.model_dump(),
             'contract_review':contract_review,'model_test_design':model_trace,'brief':brief[0] if brief else None,'media':media,'comparison_recipes':ledger.comparison_recipes,'excluded_rows':cap.excluded,'recipes':ledger.recipes,'holds':holds,'flip_points':flips,
             'forbidden_overrides':injections,'limitations':['free text not adjudicated','media content not semantically interpreted','test design only covers supported request language','no model judge']}
+        trace['provenance'] = {}
+        for field, objects, sources, stage in (
+            ('comparisons_json', row['comparisons_json'], comparison_sources, 'test_design'),
+            ('creative_recommendations_json', row['creative_recommendations_json'], creative_sources, 'creative'),
+        ):
+            trace['provenance'][field] = [
+                {'source': source, 'stage': stage if source == 'model' else None,
+                 'sha256': hashlib.sha256(json.dumps(obj, sort_keys=True, ensure_ascii=False).encode()).hexdigest()}
+                for obj, source in zip(objects, sources, strict=True)
+            ]
+        trace['narration'] = narration_trace
         return row,trace

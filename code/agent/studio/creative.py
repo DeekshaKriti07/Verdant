@@ -45,7 +45,7 @@ def read_frames(root, client, request, card):
     return reading, selected
 
 
-def creative(root, cap, allocations, ledger, client=None):
+def creative(root, cap, allocations, ledger, client=None, sources=None):
     ads = {ad['ad_id']: ad for ad in cap.rows('ads')}
     scopes = {s['scope_id']: s for s in cap.rows('case_scopes')}
     deliveries = cap.rows('delivery_report')
@@ -78,10 +78,12 @@ def creative(root, cap, allocations, ledger, client=None):
             times = ', '.join(str(a['timestamp_ms']) for a in card if 'timestamp_ms' in a)
             change = (f'For {region}, compare a new opening with the control frames at {times} ms. '
                       f'Keep offer and CTA fixed. Review against the request: {question}.')
+        source = 'template_fallback'
         if client and client.config.vision_model and card:
             try:
                 reading, chosen = read_frames(root, client, request, card)
                 time = f' at {chosen["timestamp_ms"]} ms' if 'timestamp_ms' in chosen else ''
+                source = 'model'
                 element = 'model-inspected creative'
                 reference = f'{chosen["asset"]}{time}'
                 snippet = reading.on_screen_text.strip()
@@ -91,5 +93,7 @@ def creative(root, cap, allocations, ledger, client=None):
         if reference:
             selected.append({'ad_variant_id': ad_id, 'element': element,
                              'reference': reference, 'proposed_change': change})
+            if sources is not None:
+                sources.append(source)
             ledger.cite(ad_id, 'Catalog creative used as the control reference')
     return selected, media

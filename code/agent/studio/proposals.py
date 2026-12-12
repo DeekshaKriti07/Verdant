@@ -75,7 +75,7 @@ def proposal(cap, allocations, left, ledger, client=None, brief=None, model_trac
         }
         try:
             choice = asyncio.run(client.structured(
-                request['case_id'], json.dumps(payload, ensure_ascii=False), TestVariable
+                request['case_id'], json.dumps(payload, ensure_ascii=False), TestVariable, stage='test_design'
             ))
             if choice.variable not in options:
                 raise ValueError('test variable unsupported by creative format')

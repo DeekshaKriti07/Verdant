@@ -1,5 +1,7 @@
 """Templated fallback. Model-generated digits are rejected by the separate renderer."""
 import re
+
+from .schemas import Schema
 from request_rules import routing_bounds
 
 def render(template,values):
@@ -46,3 +48,18 @@ def narrate(request, scopes, metrics, allocations, left, holds, injections):
     if injections:
         text += ' Rejected text that attempted to override the spending constraints.'
     return text
+
+class Narration(Schema):
+    template: str
+
+
+def narration_or_fallback(fallback, template, claims):
+    try:
+        if not template.strip() or not all('{{' + key + '}}' in template for key in claims):
+            raise ValueError('required claim placeholder missing')
+        if re.search(r'\b(?:one|two|three|four|five|six|seven|eight|nine|ten|hundred|thousand|million|billion|percent|dollars)\b',
+                     re.sub(r'\{\{[^{}]+\}\}', '', template), re.I):
+            raise ValueError('unsupported spelled-out quantity')
+        return render(template, claims), {'source': 'model', 'stage': 'narration'}
+    except ValueError as error:
+        return fallback, {'source': 'template_fallback', 'reason': str(error)}

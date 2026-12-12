@@ -138,3 +138,21 @@ to verify its manifest and verdicts against the CSV. Preflight exit 2 denotes an
 unaccepted draft, even when packaging succeeds. Use
 `python3 code/tools/refresh_gates.py` after a scored run to refresh bounded
 checks with command evidence. It never promotes stage acceptance.
+
+### Load-bearing model fixtures
+
+Run `python3 judging_fixtures.py . --update-model-review` against an existing
+offline scored run to reproduce the 30-case model-off subset and print the
+approval estimate. Four live checks are reported as skipped until explicitly
+authorized. The model-on comparison uses the identical frozen cohort; the
+source-rate threshold is 20% for each eligible content field, with a required
+increase over model-off. Recorded historical A/B figures remain code-computed.
+
+After separate approval, `--live-model-evidence` requires a local Groq key and
+writes paired CSVs, trace tags, the call ledger, quote probes and blinded judge
+predictions under the new evidence run directory. Quote probes include five
+original signed-term clauses and five synthetic, equivalent paraphrases that
+the deterministic reader misses. The judge uses ten published reference
+plans and ten blinded corrupted copies. Undefined precision is reported as
+null. Model-driven changes caused by a conservative hold do not establish
+improved decisions.

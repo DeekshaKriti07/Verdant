@@ -31,7 +31,7 @@ class StubModel:
     def __init__(self, variable):
         self.variable = variable
 
-    async def structured(self, case_id, prompt, schema):
+    async def structured(self, case_id, prompt, schema, **kwargs):
         assert case_id == 'example'
         assert 'allowed_variables' in prompt
         assert schema is DesignChoice

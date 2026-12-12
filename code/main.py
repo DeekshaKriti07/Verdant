@@ -44,7 +44,7 @@ def main():
             traces.write(json.dumps(trace,ensure_ascii=False,separators=(',',':'),allow_nan=False)+'\n');traces.flush()
             rows.append(row)
     write_rows(out,requests,rows)
-    manifest={'run_id':run_id,'requests':str(source.relative_to(ROOT)),'output':str(out.relative_to(ROOT)),'request_count':len(requests),'failures':failures,'mode':'model-assisted-sample' if config else 'deterministic-only','output_sha256':hashlib.sha256(out.read_bytes()).hexdigest(),'input_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'model_calls':len(ledger.read_text().splitlines()),'determinism_rate':None}
+    manifest={'run_id':run_id,'requests':str(source.relative_to(ROOT)),'output':str(out.relative_to(ROOT)),'request_count':len(requests),'failures':failures,'mode':'model-assisted-sample' if config else 'deterministic-only','output_sha256':hashlib.sha256(out.read_bytes()).hexdigest(),'input_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'model_calls':len(ledger.read_text().splitlines()),'provenance_version':1,'determinism_rate':None}
     determinism=ROOT/'code/docs/determinism.json'
     if not config and determinism.is_file():
         measured=json.loads(determinism.read_text());manifest['determinism_rate']=measured['agreement_rate'];manifest['determinism_measurement']=measured

@@ -1,6 +1,6 @@
 """Independent raw-data audit. Never imports agent modules. WARN is not acceptance."""
 import argparse,csv,hashlib,json,re,sqlite3,sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date,timedelta
 from decimal import Decimal
 from pathlib import Path
@@ -18,6 +18,43 @@ CAUSAL_LANGUAGE = re.compile(
     r'(?:alone|only)\s+(?:drove|led to|produced|improved)|(?:drove|led to|produced)\s+(?:all|the entire))\b',
     re.I,
 )
+
+
+OUTPUT_STAGES = {'comparisons_json': 'test_design', 'creative_recommendations_json': 'creative'}
+
+
+def audit_provenance(row, trace, call_counts):
+    """Validate per-object trace tags against the output and metered successful calls."""
+    errors = []
+    used = Counter()
+    tags = trace.get('provenance', {})
+    for field, stage in OUTPUT_STAGES.items():
+        objects = row[field]
+        entries = tags.get(field, [])
+        if len(entries) != len(objects):
+            errors.append('Evidence: provenance count mismatch for ' + field)
+            continue
+        for obj, entry in zip(objects, entries):
+            digest = hashlib.sha256(json.dumps(obj, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+            if entry.get('sha256') != digest or entry.get('source') not in {'deterministic', 'template_fallback', 'model'}:
+                errors.append('Evidence: invalid provenance for ' + field)
+            if entry.get('source') == 'model':
+                if entry.get('stage') != stage:
+                    errors.append('Evidence: wrong model stage for ' + field)
+                used[stage] += 1
+    if trace.get('narration', {}).get('source') == 'model':
+        used['narration'] += 1
+    for stage, count in used.items():
+        if count > call_counts.get((row['case_id'], stage), 0):
+            errors.append('Evidence: model provenance lacks a metered successful ' + stage + ' call')
+    return errors
+
+
+def metered_stages(calls):
+    return Counter((call['case_id'], call['stage']) for call in calls
+                   if 'stage' in call and call.get('error_type') is None
+                   and isinstance(call.get('input_tokens'), int) and call['input_tokens'] > 0
+                   and isinstance(call.get('output_tokens'), int) and call['output_tokens'] > 0)
 
 
 def catalog_attributes(ad, scope):
@@ -293,6 +330,14 @@ def main():
     if len({r['case_id'] for r in rows})!=len(rows):global_errors.append('Duplicate case IDs')
     if hashlib.sha256(output.read_bytes()).hexdigest()!=manifest['output_sha256']:global_errors.append('Output differs from manifest')
     raw=load_raw(ROOT);verdicts=[]
+    traces = {}
+    call_counts = {}
+    if manifest.get('provenance_version'):
+        traces = {t['case_id']: t for t in map(json.loads, (run/'traces.jsonl').read_text().splitlines())}
+        calls = list(map(json.loads, (run/'calls.jsonl').read_text().splitlines()))
+        call_counts = metered_stages(calls)
+        if len(calls) != manifest['model_calls']:
+            global_errors.append('Evidence: manifest model-call total differs from ledger')
     for i,r in enumerate(requests):
         errors=list(global_errors)
         details = {'evidence_ids': [], 'metrics': [], 'checks': ['CSV row identity, order and manifest hash']}
@@ -303,6 +348,9 @@ def main():
                     row[key]=json.loads(row[key]);assert isinstance(row[key],list)
             row['unallocated_budget_usd']=float(row['unallocated_budget_usd'])
             e,w=audit_case(r,row,raw,details);errors+=e
+            if manifest.get('provenance_version'):
+                details['checks'].append('per-object provenance linked to metered model stages')
+                errors.extend(audit_provenance(row, traces.get(r['case_id'], {}), call_counts))
         except Exception as exc:errors.append('Schema/read failure '+str(exc));w=[]
         verdicts.append({'case_id':r['case_id'],'verdict':'FAIL' if errors else 'WARN','errors':errors,'warnings':w,**details})
     (run/'verdicts.json').write_text(json.dumps(verdicts,indent=2)+'\n')

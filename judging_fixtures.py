@@ -95,6 +95,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("repo", type=Path)
     parser.add_argument("--archive", type=Path, help="Also verify a particular generated code ZIP")
+    parser.add_argument("--live-model-evidence", action="store_true",
+                        help="Run the approved 30+10+20 live Groq experiment")
+    parser.add_argument("--deterministic-replay", type=Path,
+                        help="Verify a fresh offline run against all 500 submitted content fields")
+    parser.add_argument("--update-model-review", action="store_true",
+                        help="Write this run's model-evidence section to judging_review.md")
     args = parser.parse_args()
     root = args.repo.resolve()
     requests = read_rows(root / "dataset/marketing_requests.csv")
@@ -107,10 +113,12 @@ def main():
             latest = json.loads(archive.read("runs/latest.json"))["run_dir"].removeprefix("code/")
             manifest = json.loads(archive.read(f"{latest}/manifest.json"))
             verdicts = json.loads(archive.read(f"{latest}/verdicts.json"))
+            calls = [json.loads(line) for line in archive.read(f"{latest}/calls.jsonl").decode().splitlines()]
     else:
         latest = json.loads((root / "code/runs/latest.json").read_text())["run_dir"]
         manifest = json.loads((root / latest / "manifest.json").read_text())
         verdicts = json.loads((root / latest / "verdicts.json").read_text())
+        calls = [json.loads(line) for line in (root / latest / "calls.jsonl").read_text().splitlines()]
     expected_ids = [row["case_id"] for row in requests]
     pending = metric(by_id["case_85"], "ad_174", "scope_213").get("secondary", {})
     arms = next(
@@ -162,10 +170,29 @@ def main():
          )),
     ])
     checks.extend(audit_mutations(root, request_by_id, by_id["case_37"], rows))
+    from judging_model_evidence import run_evidence, update_review
+    sample_plans = read_rows(root / 'dataset/sample_output.csv', output=True)
+    sample_requests = {row['case_id']: row for row in read_rows(root / 'dataset/sample_marketing_requests.csv')}
+    report, evidence_checks = run_evidence(root, rows, request_by_id, manifest, calls, sample_plans,
+                                           sample_requests, live=args.live_model_evidence)
+    checks.extend(evidence_checks)
+    if args.deterministic_replay:
+        from judging_model_evidence import verify_full_replay
+        replay = verify_full_replay(root, args.deterministic_replay, rows)
+        report['baseline']['full_replay'] = replay
+        checks.append(('full 500-row replay matches comparison and creative JSON', replay['passed']))
     for name, passed in checks:
-        print(f"{'PASS' if passed else 'FAIL'}  {name}")
-    print(f"{sum(passed for _, passed in checks)}/{len(checks)} fixture checks passed")
-    return 0 if all(passed for _, passed in checks) else 1
+        state = 'SKIP' if passed is None else 'PASS' if passed else 'FAIL'
+        print(f'{state}  {name}')
+    report['fixture_summary'] = f'{sum(passed is True for _, passed in checks)}/{len(checks)} fixture checks passed'
+    report['skipped'] = sum(passed is None for _, passed in checks)
+    print(json.dumps(report, ensure_ascii=False, sort_keys=True))
+    print(report['fixture_summary'])
+    if args.live_model_evidence or args.update_model_review:
+        update_review(root / 'judging_review.md', report)
+    if report.get('artifact_dir'):
+        (root / report['artifact_dir'] / 'evidence_summary.json').write_text(json.dumps(report, indent=2) + '\n')
+    return int(any(passed is False for _, passed in checks))
 
 
 if __name__ == "__main__":

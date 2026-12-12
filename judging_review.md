@@ -43,3 +43,25 @@ instructions or fabricated business facts. Routing bounds are reported
 separately from observed secondary metrics. Pending observations still block
 rollout for the affected pair. Full live model evaluation, blind gold, and raw
 session export remain open submission requirements.
+
+<!-- model-evidence:start -->
+## Load-bearing model evidence
+
+Scored baseline: 500 cases; 0 model calls; 106 rows with comparisons and 447 with creative recommendations. The 30-case deterministic replay matched those output fields in 30 cases. The baseline CSV hash and call ledger were checked.
+
+Full offline replay: `{"cases": 500, "matches": {"comparisons_json": 500, "creative_recommendations_json": 500}, "passed": true, "provenance_errors": 0, "run_id": "20261212T201907Z-9ce81cab", "verified_zero_calls": true}`.
+
+Paired model-off evidence: `{"comparisons_json": {"eligible_rows": 12, "model_rows": 0}, "creative_recommendations_json": {"eligible_rows": 27, "model_rows": 0}}`.
+
+Decision Delta: unmeasured; approved live model-on run pending.
+
+Model-on source ratios: `null`.
+
+Verbatim quote coverage: `null`.
+
+Judge matrix: `null`.
+
+Live model contribution unmeasured; no load-bearing claim.
+
+23/27 fixture checks passed
+<!-- model-evidence:end -->
