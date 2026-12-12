@@ -1,0 +1,10 @@
+{
+  "archive": "/home/user/Verdant/code-draft-20261212T151804Z-57f18284.zip",
+  "verification_directory": "/home/user/verdant-verification-696a52bb",
+  "exit_code": 0,
+  "output_hash_original": "cc8605ccb69d46b713ed17fa661b407f315065604114a83fc2f35e7aecffd015",
+  "output_hash_extracted": "cc8605ccb69d46b713ed17fa661b407f315065604114a83fc2f35e7aecffd015",
+  "identical": true,
+  "dependency_environment": "existing repository venv, not clean install",
+  "dataset": "read-only-use symlink to original inputs; no data copied into archive"
+}

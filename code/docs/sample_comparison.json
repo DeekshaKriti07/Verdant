@@ -1,0 +1,1715 @@
+{
+  "summary": {
+    "samples": 37,
+    "allocation_matches": 37,
+    "allocation_wilson_95": [
+      0.9059,
+      1.0
+    ],
+    "metric_coverage_matches": 37,
+    "metric_fields_checked": 2978,
+    "metric_fields_matched": 2978,
+    "exact_evidence_set_matches": 2,
+    "rule_changes_for_sample_fit": 0,
+    "folds": [
+      {
+        "fold": 0,
+        "count": 8,
+        "allocation_matches": 8
+      },
+      {
+        "fold": 1,
+        "count": 8,
+        "allocation_matches": 8
+      },
+      {
+        "fold": 2,
+        "count": 7,
+        "allocation_matches": 7
+      },
+      {
+        "fold": 3,
+        "count": 7,
+        "allocation_matches": 7
+      },
+      {
+        "fold": 4,
+        "count": 7,
+        "allocation_matches": 7
+      }
+    ],
+    "caveat": "Descriptive partitions, not held-out generalization; earlier plans saw all samples."
+  },
+  "cases": [
+    {
+      "case_id": "case_01",
+      "fold": 0,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_12",
+            "scope_110"
+          ],
+          "amount": 55
+        },
+        {
+          "pair": [
+            "ad_13",
+            "scope_29"
+          ],
+          "amount": 110
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_13",
+            "scope_29"
+          ],
+          "amount": 110.0
+        },
+        {
+          "pair": [
+            "ad_12",
+            "scope_110"
+          ],
+          "amount": 55.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 44,
+      "metric_fields_matched": 44,
+      "metric_diffs": [],
+      "evidence_missing": [
+        "video-segment_02"
+      ],
+      "evidence_extra": [
+        "ad_12",
+        "ad_13",
+        "delivery_01",
+        "delivery_02",
+        "delivery_03",
+        "outcome-report_08",
+        "scope_110"
+      ]
+    },
+    {
+      "case_id": "case_02",
+      "fold": 1,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_05",
+            "scope_54"
+          ],
+          "amount": 77
+        },
+        {
+          "pair": [
+            "ad_04",
+            "scope_40"
+          ],
+          "amount": 77
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_05",
+            "scope_54"
+          ],
+          "amount": 77.0
+        },
+        {
+          "pair": [
+            "ad_04",
+            "scope_40"
+          ],
+          "amount": 77.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 110,
+      "metric_fields_matched": 110,
+      "metric_diffs": [],
+      "evidence_missing": [
+        "delivery_20"
+      ],
+      "evidence_extra": [
+        "ad_04",
+        "ad_05",
+        "delivery_05",
+        "delivery_07",
+        "delivery_08",
+        "delivery_09",
+        "delivery_15",
+        "delivery_17",
+        "delivery_18",
+        "delivery_19"
+      ]
+    },
+    {
+      "case_id": "case_03",
+      "fold": 2,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_06",
+            "scope_76"
+          ],
+          "amount": 73
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_06",
+            "scope_76"
+          ],
+          "amount": 73.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 110,
+      "metric_fields_matched": 110,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "ad_06",
+        "delivery_25",
+        "delivery_26",
+        "delivery_27",
+        "delivery_28",
+        "delivery_29",
+        "delivery_37",
+        "delivery_38",
+        "delivery_39"
+      ]
+    },
+    {
+      "case_id": "case_04",
+      "fold": 3,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_16",
+            "scope_69"
+          ],
+          "amount": 81
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_16",
+            "scope_69"
+          ],
+          "amount": 81.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 110,
+      "metric_fields_matched": 110,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "ad_16",
+        "delivery_45",
+        "delivery_48",
+        "delivery_49",
+        "delivery_55",
+        "delivery_56",
+        "delivery_57",
+        "delivery_58",
+        "delivery_59"
+      ]
+    },
+    {
+      "case_id": "case_05",
+      "fold": 4,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_21",
+            "scope_117"
+          ],
+          "amount": 87
+        },
+        {
+          "pair": [
+            "ad_23",
+            "scope_88"
+          ],
+          "amount": 74
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_21",
+            "scope_117"
+          ],
+          "amount": 87.0
+        },
+        {
+          "pair": [
+            "ad_23",
+            "scope_88"
+          ],
+          "amount": 74.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 110,
+      "metric_fields_matched": 110,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "ad_21",
+        "ad_23",
+        "delivery_65",
+        "delivery_67",
+        "delivery_68",
+        "delivery_69",
+        "delivery_75",
+        "delivery_77",
+        "delivery_78",
+        "delivery_79"
+      ]
+    },
+    {
+      "case_id": "case_06",
+      "fold": 0,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_27",
+            "scope_02"
+          ],
+          "amount": 74
+        },
+        {
+          "pair": [
+            "ad_27",
+            "scope_104"
+          ],
+          "amount": 86
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_27",
+            "scope_02"
+          ],
+          "amount": 74.0
+        },
+        {
+          "pair": [
+            "ad_27",
+            "scope_104"
+          ],
+          "amount": 86.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 88,
+      "metric_fields_matched": 88,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "ad_27",
+        "delivery_85",
+        "delivery_87",
+        "delivery_88",
+        "delivery_93",
+        "delivery_95",
+        "delivery_96"
+      ]
+    },
+    {
+      "case_id": "case_07",
+      "fold": 1,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_31",
+            "scope_92"
+          ],
+          "amount": 65
+        },
+        {
+          "pair": [
+            "ad_28",
+            "scope_48"
+          ],
+          "amount": 78
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_31",
+            "scope_92"
+          ],
+          "amount": 65.0
+        },
+        {
+          "pair": [
+            "ad_28",
+            "scope_48"
+          ],
+          "amount": 78.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 88,
+      "metric_fields_matched": 88,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "ad_28",
+        "ad_31",
+        "delivery_101",
+        "delivery_103",
+        "delivery_104",
+        "delivery_109",
+        "delivery_111",
+        "delivery_112"
+      ]
+    },
+    {
+      "case_id": "case_08",
+      "fold": 2,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_36",
+            "scope_119"
+          ],
+          "amount": 82
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_36",
+            "scope_119"
+          ],
+          "amount": 82.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 110,
+      "metric_fields_matched": 110,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "delivery_117",
+        "delivery_119",
+        "delivery_120",
+        "delivery_121",
+        "delivery_127",
+        "delivery_128",
+        "delivery_129",
+        "delivery_130",
+        "delivery_131"
+      ]
+    },
+    {
+      "case_id": "case_09",
+      "fold": 3,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_38",
+            "scope_118"
+          ],
+          "amount": 98
+        },
+        {
+          "pair": [
+            "ad_40",
+            "scope_90"
+          ],
+          "amount": 66
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_38",
+            "scope_118"
+          ],
+          "amount": 98.0
+        },
+        {
+          "pair": [
+            "ad_40",
+            "scope_90"
+          ],
+          "amount": 66.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 88,
+      "metric_fields_matched": 88,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "delivery_137",
+        "delivery_139",
+        "delivery_140",
+        "delivery_145",
+        "delivery_147",
+        "delivery_148"
+      ]
+    },
+    {
+      "case_id": "case_10",
+      "fold": 4,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_41",
+            "scope_42"
+          ],
+          "amount": 103
+        },
+        {
+          "pair": [
+            "ad_41",
+            "scope_36"
+          ],
+          "amount": 74
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_41",
+            "scope_42"
+          ],
+          "amount": 103.0
+        },
+        {
+          "pair": [
+            "ad_41",
+            "scope_36"
+          ],
+          "amount": 74.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 88,
+      "metric_fields_matched": 88,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "ad_41",
+        "delivery_153",
+        "delivery_155",
+        "delivery_156",
+        "delivery_161",
+        "delivery_163",
+        "delivery_164"
+      ]
+    },
+    {
+      "case_id": "case_11",
+      "fold": 0,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_47",
+            "scope_17"
+          ],
+          "amount": 78
+        },
+        {
+          "pair": [
+            "ad_48",
+            "scope_96"
+          ],
+          "amount": 66
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_47",
+            "scope_17"
+          ],
+          "amount": 78.0
+        },
+        {
+          "pair": [
+            "ad_48",
+            "scope_96"
+          ],
+          "amount": 66.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 88,
+      "metric_fields_matched": 88,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "ad_47",
+        "ad_48",
+        "delivery_171",
+        "delivery_172",
+        "delivery_177",
+        "delivery_179",
+        "delivery_180"
+      ]
+    },
+    {
+      "case_id": "case_12",
+      "fold": 1,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_53",
+            "scope_101"
+          ],
+          "amount": 75
+        },
+        {
+          "pair": [
+            "ad_53",
+            "scope_46"
+          ],
+          "amount": 50
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_53",
+            "scope_101"
+          ],
+          "amount": 75.0
+        },
+        {
+          "pair": [
+            "ad_53",
+            "scope_46"
+          ],
+          "amount": 50.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 88,
+      "metric_fields_matched": 88,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "ad_53",
+        "delivery_185",
+        "delivery_187",
+        "delivery_188",
+        "delivery_193",
+        "delivery_195",
+        "delivery_196"
+      ]
+    },
+    {
+      "case_id": "case_13",
+      "fold": 2,
+      "allocation_match": true,
+      "expected": {},
+      "actual": [],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 88,
+      "metric_fields_matched": 88,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "delivery_201",
+        "delivery_202",
+        "delivery_204",
+        "delivery_210",
+        "delivery_211",
+        "delivery_212"
+      ]
+    },
+    {
+      "case_id": "case_14",
+      "fold": 3,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_59",
+            "scope_57"
+          ],
+          "amount": 69
+        },
+        {
+          "pair": [
+            "ad_60",
+            "scope_14"
+          ],
+          "amount": 88
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_59",
+            "scope_57"
+          ],
+          "amount": 69.0
+        },
+        {
+          "pair": [
+            "ad_60",
+            "scope_14"
+          ],
+          "amount": 88.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 110,
+      "metric_fields_matched": 110,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "ad_59",
+        "ad_60",
+        "delivery_217",
+        "delivery_219",
+        "delivery_220",
+        "delivery_221",
+        "delivery_229",
+        "delivery_230",
+        "delivery_231"
+      ]
+    },
+    {
+      "case_id": "case_15",
+      "fold": 4,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_63",
+            "scope_99"
+          ],
+          "amount": 70
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_63",
+            "scope_99"
+          ],
+          "amount": 70.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 88,
+      "metric_fields_matched": 88,
+      "metric_diffs": [],
+      "evidence_missing": [
+        "delivery_249"
+      ],
+      "evidence_extra": [
+        "ad_63",
+        "delivery_237",
+        "delivery_238",
+        "delivery_239",
+        "delivery_240",
+        "delivery_245",
+        "delivery_247",
+        "delivery_248"
+      ]
+    },
+    {
+      "case_id": "case_16",
+      "fold": 0,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_69",
+            "scope_93"
+          ],
+          "amount": 30
+        },
+        {
+          "pair": [
+            "ad_70",
+            "scope_121"
+          ],
+          "amount": 89
+        },
+        {
+          "pair": [
+            "ad_70",
+            "scope_93"
+          ],
+          "amount": 45
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_69",
+            "scope_93"
+          ],
+          "amount": 30.0
+        },
+        {
+          "pair": [
+            "ad_70",
+            "scope_121"
+          ],
+          "amount": 89.0
+        },
+        {
+          "pair": [
+            "ad_70",
+            "scope_93"
+          ],
+          "amount": 45.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 88,
+      "metric_fields_matched": 88,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "ad_69",
+        "ad_70",
+        "delivery_253",
+        "delivery_255",
+        "delivery_261",
+        "delivery_263",
+        "delivery_264"
+      ]
+    },
+    {
+      "case_id": "case_17",
+      "fold": 1,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_73",
+            "scope_114"
+          ],
+          "amount": 69
+        },
+        {
+          "pair": [
+            "ad_71",
+            "scope_63"
+          ],
+          "amount": 59
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_73",
+            "scope_114"
+          ],
+          "amount": 69.0
+        },
+        {
+          "pair": [
+            "ad_71",
+            "scope_63"
+          ],
+          "amount": 59.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 88,
+      "metric_fields_matched": 88,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "delivery_269",
+        "delivery_272",
+        "delivery_277",
+        "delivery_279",
+        "delivery_280"
+      ]
+    },
+    {
+      "case_id": "case_18",
+      "fold": 2,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_76",
+            "scope_12"
+          ],
+          "amount": 78
+        },
+        {
+          "pair": [
+            "ad_75",
+            "scope_122"
+          ],
+          "amount": 68
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_76",
+            "scope_12"
+          ],
+          "amount": 78.0
+        },
+        {
+          "pair": [
+            "ad_75",
+            "scope_122"
+          ],
+          "amount": 68.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 88,
+      "metric_fields_matched": 88,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "ad_75",
+        "ad_76",
+        "delivery_285",
+        "delivery_287",
+        "delivery_288",
+        "delivery_293",
+        "delivery_295",
+        "delivery_296"
+      ]
+    },
+    {
+      "case_id": "case_19",
+      "fold": 3,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_82",
+            "scope_74"
+          ],
+          "amount": 81
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_82",
+            "scope_74"
+          ],
+          "amount": 81.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 88,
+      "metric_fields_matched": 88,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "ad_82",
+        "delivery_301",
+        "delivery_304",
+        "delivery_309",
+        "delivery_310",
+        "delivery_311",
+        "delivery_312"
+      ]
+    },
+    {
+      "case_id": "case_20",
+      "fold": 4,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_87",
+            "scope_34"
+          ],
+          "amount": 94
+        },
+        {
+          "pair": [
+            "ad_87",
+            "scope_09"
+          ],
+          "amount": 74
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_87",
+            "scope_34"
+          ],
+          "amount": 94.0
+        },
+        {
+          "pair": [
+            "ad_87",
+            "scope_09"
+          ],
+          "amount": 74.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 110,
+      "metric_fields_matched": 110,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "ad_87",
+        "delivery_317",
+        "delivery_319",
+        "delivery_320",
+        "delivery_321",
+        "delivery_327",
+        "delivery_329",
+        "delivery_330",
+        "delivery_331"
+      ]
+    },
+    {
+      "case_id": "case_21",
+      "fold": 0,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_92",
+            "scope_68"
+          ],
+          "amount": 99
+        },
+        {
+          "pair": [
+            "ad_94",
+            "scope_08"
+          ],
+          "amount": 55
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_92",
+            "scope_68"
+          ],
+          "amount": 99.0
+        },
+        {
+          "pair": [
+            "ad_94",
+            "scope_08"
+          ],
+          "amount": 55.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 88,
+      "metric_fields_matched": 88,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "ad_92",
+        "ad_94",
+        "delivery_337",
+        "delivery_339",
+        "delivery_340",
+        "delivery_345",
+        "delivery_347",
+        "delivery_348"
+      ]
+    },
+    {
+      "case_id": "case_22",
+      "fold": 1,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_99",
+            "scope_23"
+          ],
+          "amount": 78
+        },
+        {
+          "pair": [
+            "ad_100",
+            "scope_109"
+          ],
+          "amount": 78
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_99",
+            "scope_23"
+          ],
+          "amount": 78.0
+        },
+        {
+          "pair": [
+            "ad_100",
+            "scope_109"
+          ],
+          "amount": 78.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 88,
+      "metric_fields_matched": 88,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "ad_100",
+        "ad_99",
+        "delivery_353",
+        "delivery_354",
+        "delivery_361",
+        "delivery_363"
+      ]
+    },
+    {
+      "case_id": "case_23",
+      "fold": 2,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_103",
+            "scope_59"
+          ],
+          "amount": 77
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_103",
+            "scope_59"
+          ],
+          "amount": 77.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 110,
+      "metric_fields_matched": 110,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "ad_103",
+        "delivery_369",
+        "delivery_370",
+        "delivery_371",
+        "delivery_372",
+        "delivery_373",
+        "delivery_381",
+        "delivery_382",
+        "delivery_383"
+      ]
+    },
+    {
+      "case_id": "case_24",
+      "fold": 3,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_107",
+            "scope_38"
+          ],
+          "amount": 84
+        },
+        {
+          "pair": [
+            "ad_108",
+            "scope_66"
+          ],
+          "amount": 93
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_107",
+            "scope_38"
+          ],
+          "amount": 84.0
+        },
+        {
+          "pair": [
+            "ad_108",
+            "scope_66"
+          ],
+          "amount": 93.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 88,
+      "metric_fields_matched": 88,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "ad_107",
+        "ad_108",
+        "delivery_389",
+        "delivery_392",
+        "delivery_397",
+        "delivery_399",
+        "delivery_400"
+      ]
+    },
+    {
+      "case_id": "case_25",
+      "fold": 4,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_113",
+            "scope_94"
+          ],
+          "amount": 65
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_113",
+            "scope_94"
+          ],
+          "amount": 65.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 88,
+      "metric_fields_matched": 88,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "ad_113",
+        "delivery_405",
+        "delivery_406",
+        "delivery_407",
+        "delivery_408",
+        "delivery_413",
+        "delivery_415",
+        "delivery_416"
+      ]
+    },
+    {
+      "case_id": "case_26",
+      "fold": 0,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_120",
+            "scope_70"
+          ],
+          "amount": 25
+        },
+        {
+          "pair": [
+            "ad_120",
+            "scope_113"
+          ],
+          "amount": 87
+        },
+        {
+          "pair": [
+            "ad_117",
+            "scope_70"
+          ],
+          "amount": 50
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_120",
+            "scope_70"
+          ],
+          "amount": 25.0
+        },
+        {
+          "pair": [
+            "ad_120",
+            "scope_113"
+          ],
+          "amount": 87.0
+        },
+        {
+          "pair": [
+            "ad_117",
+            "scope_70"
+          ],
+          "amount": 50.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 88,
+      "metric_fields_matched": 88,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "ad_117",
+        "ad_120",
+        "delivery_421",
+        "delivery_423",
+        "delivery_424",
+        "delivery_429",
+        "delivery_431"
+      ]
+    },
+    {
+      "case_id": "case_27",
+      "fold": 1,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_124",
+            "scope_26"
+          ],
+          "amount": 84
+        },
+        {
+          "pair": [
+            "ad_123",
+            "scope_07"
+          ],
+          "amount": 86
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_124",
+            "scope_26"
+          ],
+          "amount": 84.0
+        },
+        {
+          "pair": [
+            "ad_123",
+            "scope_07"
+          ],
+          "amount": 86.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 88,
+      "metric_fields_matched": 88,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "ad_123",
+        "ad_124",
+        "delivery_437",
+        "delivery_439",
+        "delivery_440",
+        "delivery_445",
+        "delivery_447",
+        "delivery_448"
+      ]
+    },
+    {
+      "case_id": "case_28",
+      "fold": 2,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_127",
+            "scope_81"
+          ],
+          "amount": 76
+        },
+        {
+          "pair": [
+            "ad_128",
+            "scope_22"
+          ],
+          "amount": 78
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_127",
+            "scope_81"
+          ],
+          "amount": 76.0
+        },
+        {
+          "pair": [
+            "ad_128",
+            "scope_22"
+          ],
+          "amount": 78.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 88,
+      "metric_fields_matched": 88,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "ad_127",
+        "ad_128",
+        "delivery_453",
+        "delivery_455",
+        "delivery_456",
+        "delivery_461",
+        "delivery_463",
+        "delivery_464"
+      ]
+    },
+    {
+      "case_id": "case_29",
+      "fold": 3,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_132",
+            "scope_55"
+          ],
+          "amount": 96
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_132",
+            "scope_55"
+          ],
+          "amount": 96.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 88,
+      "metric_fields_matched": 88,
+      "metric_diffs": [],
+      "evidence_missing": [
+        "delivery_481"
+      ],
+      "evidence_extra": [
+        "ad_132",
+        "delivery_469",
+        "delivery_471",
+        "delivery_472",
+        "delivery_477",
+        "delivery_478",
+        "delivery_479",
+        "delivery_480"
+      ]
+    },
+    {
+      "case_id": "case_30",
+      "fold": 4,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_135",
+            "scope_71"
+          ],
+          "amount": 71
+        },
+        {
+          "pair": [
+            "ad_137",
+            "scope_27"
+          ],
+          "amount": 81
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_135",
+            "scope_71"
+          ],
+          "amount": 71.0
+        },
+        {
+          "pair": [
+            "ad_137",
+            "scope_27"
+          ],
+          "amount": 81.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 88,
+      "metric_fields_matched": 88,
+      "metric_diffs": [],
+      "evidence_missing": [
+        "ad_136"
+      ],
+      "evidence_extra": [
+        "ad_135",
+        "delivery_485",
+        "delivery_487",
+        "delivery_488",
+        "delivery_493",
+        "delivery_495",
+        "delivery_496"
+      ]
+    },
+    {
+      "case_id": "case_31",
+      "fold": 0,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_139",
+            "scope_82"
+          ],
+          "amount": 79
+        },
+        {
+          "pair": [
+            "ad_139",
+            "scope_61"
+          ],
+          "amount": 72
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_139",
+            "scope_82"
+          ],
+          "amount": 79.0
+        },
+        {
+          "pair": [
+            "ad_139",
+            "scope_61"
+          ],
+          "amount": 72.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 88,
+      "metric_fields_matched": 88,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": [
+        "ad_139",
+        "delivery_501",
+        "delivery_503",
+        "delivery_504",
+        "delivery_509",
+        "delivery_511",
+        "delivery_512"
+      ]
+    },
+    {
+      "case_id": "case_32",
+      "fold": 1,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_102",
+            "scope_123"
+          ],
+          "amount": 40
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_102",
+            "scope_123"
+          ],
+          "amount": 40.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 22,
+      "metric_fields_matched": 22,
+      "metric_diffs": [],
+      "evidence_missing": [
+        "ad_101"
+      ],
+      "evidence_extra": []
+    },
+    {
+      "case_id": "case_33",
+      "fold": 2,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_85",
+            "scope_124"
+          ],
+          "amount": 50
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_85",
+            "scope_124"
+          ],
+          "amount": 50.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 11,
+      "metric_fields_matched": 11,
+      "metric_diffs": [],
+      "evidence_missing": [
+        "ad_91",
+        "delivery_736"
+      ],
+      "evidence_extra": []
+    },
+    {
+      "case_id": "case_34",
+      "fold": 3,
+      "allocation_match": true,
+      "expected": {},
+      "actual": [],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 11,
+      "metric_fields_matched": 11,
+      "metric_diffs": [],
+      "evidence_missing": [
+        "ad_13",
+        "video-segment_443",
+        "video-segment_444",
+        "video-segment_473"
+      ],
+      "evidence_extra": [
+        "delivery_520"
+      ]
+    },
+    {
+      "case_id": "case_35",
+      "fold": 4,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_76",
+            "scope_126"
+          ],
+          "amount": 50
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_76",
+            "scope_126"
+          ],
+          "amount": 50.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 22,
+      "metric_fields_matched": 22,
+      "metric_diffs": [],
+      "evidence_missing": [
+        "ad_75"
+      ],
+      "evidence_extra": []
+    },
+    {
+      "case_id": "case_636",
+      "fold": 0,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_139",
+            "scope_327"
+          ],
+          "amount": 90
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_139",
+            "scope_327"
+          ],
+          "amount": 90.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 26,
+      "metric_fields_matched": 26,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": []
+    },
+    {
+      "case_id": "case_637",
+      "fold": 1,
+      "allocation_match": true,
+      "expected": [
+        {
+          "pair": [
+            "ad_139",
+            "scope_328"
+          ],
+          "amount": 120
+        }
+      ],
+      "actual": [
+        {
+          "pair": [
+            "ad_139",
+            "scope_328"
+          ],
+          "amount": 120.0
+        }
+      ],
+      "metric_coverage_match": true,
+      "metric_fields_checked": 26,
+      "metric_fields_matched": 26,
+      "metric_diffs": [],
+      "evidence_missing": [],
+      "evidence_extra": []
+    }
+  ]
+}

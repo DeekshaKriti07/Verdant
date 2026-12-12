@@ -1,0 +1,15 @@
+{
+  "run_id": "20261212T151804Z-57f18284",
+  "rows": 500,
+  "local_artifact_errors": [],
+  "draft_archive": "/home/user/Verdant/code-draft-20261212T151804Z-57f18284-c59b8e.zip",
+  "submission_ready": false,
+  "blockers": [
+    "model-dependent requirements not implemented",
+    "all cases WARN",
+    "selftest narrative blind spot",
+    "full session export missing",
+    "blind gold not supplied",
+    "operator final acceptance pending"
+  ]
+}

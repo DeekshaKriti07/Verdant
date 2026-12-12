@@ -1,0 +1,10 @@
+WINDOW_TEST {"before_window_end": 0, "closed_by_report_date": 2116, "invalid_date": 0, "missing_delivery": 0, "nonnull_counts": 2116, "total": 2193}
+WINDOW_VIOLATIONS []
+WINDOW_DAYS [2, 3, 4, 5, 6, 7, 8]
+FUTURE outcome_reports reported_after {"joined_rows": 54, "distinct_ids": 54, "cases": 53}
+FUTURE secondary_reports reported_after {"joined_rows": 11, "distinct_ids": 11, "cases": 11}
+FUTURE ad_limits reported_after {"joined_rows": 116, "distinct_ids": 116, "cases": 74}
+FUTURE ad_limits effective_after {"joined_rows": 184, "distinct_ids": 184, "cases": 142}
+FUTURE ad_limits either_after {"joined_rows": 184, "distinct_ids": 184, "cases": 142}
+BOUND_POLICY no bounds implemented; no cohort maximum or nondecreasing-numerator guarantee verified; bound-change case count UNVERIFIED
+FINALITY date arithmetic tests closure only; it does not prove a report final

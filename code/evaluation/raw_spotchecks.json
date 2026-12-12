@@ -1,0 +1,327 @@
+{
+  "selection": {
+    "seed": 42,
+    "random_rows": [
+      328,
+      58,
+      13,
+      380,
+      141
+    ],
+    "worst_by_unallocated": [
+      30,
+      173,
+      201
+    ]
+  },
+  "cases": [
+    {
+      "input_row_1_based": 1,
+      "request": {
+        "case_id": "case_36",
+        "campaign_id": "campaign_02",
+        "question": "We can run one more $125 block for Target. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_09 and $25 for ad_11. These amounts already reflect returns and offer credits. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+        "as_of": "2026-12-16",
+        "decision_deadline": "2026-12-19",
+        "budget_usd": "125",
+        "objective": "net_value",
+        "success_event": "net_fulfilled_featured_apple_unit",
+        "outcome_value_usd": "",
+        "incentive_cost_usd": "",
+        "secondary_metric": "late_gift_fulfillment_rate",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": "6"
+      },
+      "raw_output_row": {
+        "case_id": "case_36",
+        "allocations_json": "[]",
+        "unallocated_budget_usd": "125.0",
+        "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1379\"},\"spend_usd\":1340.64,\"qualifying_outcomes\":280,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.61,\"unit\":\"percent\",\"status\":\"confirmed\",\"numerator\":42,\"denominator\":1162,\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1379\"},\"spend_usd\":1340.64,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"numerator\":28,\"denominator\":728,\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}}]",
+        "creative_recommendations_json": "[]",
+        "comparisons_json": "[]",
+        "evidence_refs_json": "[{\"source_id\":\"case_36\",\"detail\":\"Structured request objective, budget and cutoff\"},{\"source_id\":\"delivery_2372\",\"detail\":\"Delivery input: 1340.64 USD; ad_09 @ scope_1379\"},{\"source_id\":\"outcome-report_4980\",\"detail\":\"net_fulfilled_featured_apple_unit: 280; published 2026-12-06\"},{\"source_id\":\"secondary-report_2383\",\"detail\":\"late_gift_fulfillment_rate: 42/1162; published 2026-12-04\"},{\"source_id\":\"scope_1379\",\"detail\":\"Eligibility and scope spending limit\"},{\"source_id\":\"delivery_2373\",\"detail\":\"Delivery input: 1340.64 USD; ad_11 @ scope_1379\"},{\"source_id\":\"outcome-report_4982\",\"detail\":\"net_fulfilled_featured_apple_unit: 224; published 2026-12-06\"},{\"source_id\":\"secondary-report_2384\",\"detail\":\"late_gift_fulfillment_rate: 28/728; published 2026-12-05\"}]",
+        "rationale": "[TEMPLATED; needs_review=true; LLM disabled] Provisional structured-data baseline for net_value. Funded: none. Only eligible scopes with confirmed outcomes and established secondary compliance enter rollout. Held: ad_09 @ scope_1379: EVIDENCE_GAP; ad_11 @ scope_1379: EVIDENCE_GAP. Unallocated $125.00 is rollout budget less allocations; proposed test costs are not deducted. Closed reports, verified contract terms, sample requirements and creative/placement review could change this plan. Free-text requirements are not adjudicated; do not execute without review."
+      }
+    },
+    {
+      "input_row_1_based": 250,
+      "request": {
+        "case_id": "case_349",
+        "campaign_id": "campaign_05",
+        "question": "Postman\u2019s acquisition lead needs to justify the next US guide buy. Minimize cost per confirmed intended-guide download among ads whose delivered guides pass the audience audit. Credit the first confirmed delivery of the version advertised to that person. The audited rate must be at least 80%. Divide audited successful PDF deliveries to people whose role fits the advertised guide by all audited successful PDF deliveries. The audit combines role verification with the guide\u2019s audience list. It excludes failed deliveries from the denominator.",
+        "as_of": "2026-02-20",
+        "decision_deadline": "2026-02-23",
+        "budget_usd": "140",
+        "objective": "cost_per_outcome",
+        "success_event": "unique_confirmed_intended_guide_download",
+        "outcome_value_usd": "",
+        "incentive_cost_usd": "",
+        "secondary_metric": "intended_audience_share_of_delivered_guides",
+        "secondary_operator": ">=",
+        "secondary_limit_pct": "80"
+      },
+      "raw_output_row": {
+        "case_id": "case_349",
+        "allocations_json": "[{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_507\"},\"allocation_usd\":140.0}]",
+        "unallocated_budget_usd": "0.0",
+        "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_507\"},\"spend_usd\":631.08,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"intended_audience_share_of_delivered_guides\",\"value\":77.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"numerator\":93,\"denominator\":120,\"operator\":\">=\",\"limit\":80.0,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_507\"},\"spend_usd\":631.08,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"intended_audience_share_of_delivered_guides\",\"value\":80.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"numerator\":104,\"denominator\":130,\"operator\":\">=\",\"limit\":80.0,\"meets_limit\":true}}]",
+        "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_25\",\"element\":\"catalog copy\",\"proposed_change\":\"Retain the cited copy as the control. Creative interpretation and any placement-specific rewrite require human or model review; no media inspection is claimed.\",\"reference\":\"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\"}]",
+        "comparisons_json": "[]",
+        "evidence_refs_json": "[{\"source_id\":\"case_349\",\"detail\":\"Structured request objective, budget and cutoff\"},{\"source_id\":\"delivery_1086\",\"detail\":\"Delivery input: 631.08 USD; ad_24 @ scope_507\"},{\"source_id\":\"outcome-report_2256\",\"detail\":\"unique_confirmed_intended_guide_download: 126; published 2026-02-12\"},{\"source_id\":\"secondary-report_2501\",\"detail\":\"intended_audience_share_of_delivered_guides: 93/120; published 2026-02-19\"},{\"source_id\":\"scope_507\",\"detail\":\"Eligibility and scope spending limit\"},{\"source_id\":\"delivery_1087\",\"detail\":\"Delivery input: 631.08 USD; ad_25 @ scope_507\"},{\"source_id\":\"outcome-report_2258\",\"detail\":\"unique_confirmed_intended_guide_download: 90; published 2026-02-12\"},{\"source_id\":\"secondary-report_2502\",\"detail\":\"intended_audience_share_of_delivered_guides: 104/130; published 2026-02-19\"},{\"source_id\":\"ad_25\",\"detail\":\"Exact catalog copy used as control reference; media not visually inspected\"}]",
+        "rationale": "[TEMPLATED; needs_review=true; LLM disabled] Provisional structured-data baseline for cost_per_outcome. Funded: ad_25 @ scope_507: $140.00. Only eligible scopes with confirmed outcomes and established secondary compliance enter rollout. Held: ad_24 @ scope_507: LIMIT_VIOLATED. Unallocated $0.00 is rollout budget less allocations; proposed test costs are not deducted. Closed reports, verified contract terms, sample requirements and creative/placement review could change this plan. Free-text requirements are not adjudicated; do not execute without review."
+      }
+    },
+    {
+      "input_row_1_based": 500,
+      "request": {
+        "case_id": "case_643",
+        "campaign_id": "campaign_23",
+        "question": "Stripe must commit today\u2019s budget for the US Eastern Payment Link rollout. Both English and Spanish arms used the same video. Find the latest routing audit for the Spanish delivery. It covers a fixed 100-checkout cohort: 98 have been adjudicated and two are unresolved. The reconciler confirmed that each unresolved checkout can add at most one misroute and that the denominator stays 100. The audit handoff records 1 misroutes among the 98 adjudicated checkouts. Require the Spanish variant\u2019s worst-case rate to be at or below the 2% limit before spending today. For today\u2019s authorization, assume no new reports after the request cutoff. Report the best- and worst-case rates, the most additional misroutes the option can tolerate, and what evidence would change your decision. Credit the merchant\u2019s first completed checkout on the assigned Payment Link in test mode.",
+        "as_of": "2026-10-24",
+        "decision_deadline": "2026-10-27",
+        "budget_usd": "140",
+        "objective": "cost_per_outcome",
+        "success_event": "first_completed_assigned_test_mode_checkout",
+        "outcome_value_usd": "",
+        "incentive_cost_usd": "",
+        "secondary_metric": "live_mode_misrouting_rate",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": "2"
+      },
+      "raw_output_row": {
+        "case_id": "case_643",
+        "allocations_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_1464\"},\"allocation_usd\":140.0}]",
+        "unallocated_budget_usd": "0.0",
+        "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_1464\"},\"spend_usd\":112.7,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.05,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.99,\"unit\":\"percent\",\"status\":\"confirmed\",\"numerator\":1,\"denominator\":101,\"operator\":\"<=\",\"limit\":2.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_191\",\"scope\":{\"scope_id\":\"scope_1464\"},\"spend_usd\":112.7,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.03,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"numerator\":null,\"denominator\":null,\"operator\":\"<=\",\"limit\":2.0,\"meets_limit\":null}}]",
+        "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_107\",\"element\":\"catalog copy\",\"proposed_change\":\"Retain the cited copy as the control. Creative interpretation and any placement-specific rewrite require human or model review; no media inspection is claimed.\",\"reference\":\"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\"}]",
+        "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_643\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"cta\",\"media_path\"],\"finding\":\"arm_01 (delivery_2485): spend 112.7 USD, qualifying outcomes 14; cost_per_outcome=8.05 (confirmed); live_mode_misrouting_rate=0.99 percent (confirmed), meets_limit=True. arm_02 (delivery_2486): spend 112.7 USD, qualifying outcomes 28; cost_per_outcome=4.03 (confirmed); live_mode_misrouting_rate=None percent (pending), meets_limit=None. Descriptive complete-ad comparison; no individual creative element is credited.\",\"decision_rule\":null,\"estimated_cost_usd\":null,\"available_for_test_usd\":null,\"fits_budget\":null,\"fits_deadline\":null}]",
+        "evidence_refs_json": "[{\"source_id\":\"case_643\",\"detail\":\"Structured request objective, budget and cutoff\"},{\"source_id\":\"delivery_2485\",\"detail\":\"Delivery input: 112.7 USD; ad_107 @ scope_1464\"},{\"source_id\":\"outcome-report_5206\",\"detail\":\"first_completed_assigned_test_mode_checkout: 14; published 2026-10-16\"},{\"source_id\":\"secondary-report_2496\",\"detail\":\"live_mode_misrouting_rate: 1/101; published 2026-10-23\"},{\"source_id\":\"scope_1464\",\"detail\":\"Eligibility and scope spending limit\"},{\"source_id\":\"delivery_2486\",\"detail\":\"Delivery input: 112.7 USD; ad_191 @ scope_1464\"},{\"source_id\":\"outcome-report_5208\",\"detail\":\"first_completed_assigned_test_mode_checkout: 28; published 2026-10-16\"},{\"source_id\":\"secondary-report_2497\",\"detail\":\"live_mode_misrouting_rate: None/100; published 2026-10-23\"},{\"source_id\":\"ab-test_643\",\"detail\":\"Recorded comparison; arm IDs are scoped by this comparison ID\"},{\"source_id\":\"ad_107\",\"detail\":\"Exact catalog copy used as control reference; media not visually inspected\"}]",
+        "rationale": "[TEMPLATED; needs_review=true; LLM disabled] Provisional structured-data baseline for cost_per_outcome. Funded: ad_107 @ scope_1464: $140.00. Only eligible scopes with confirmed outcomes and established secondary compliance enter rollout. Held: ad_191 @ scope_1464: LIMIT_UNESTABLISHED. Unallocated $0.00 is rollout budget less allocations; proposed test costs are not deducted. Closed reports, verified contract terms, sample requirements and creative/placement review could change this plan. Free-text requirements are not adjudicated; do not execute without review."
+      }
+    },
+    {
+      "input_row_1_based": 328,
+      "request": {
+        "case_id": "case_440",
+        "campaign_id": "campaign_06",
+        "question": "The Dallas\u2013Fort Worth AT&T team has competing activation windows and wants the higher completed-household count for this booking. Use the fixed quotes from the live account note and check the transfer failure rate. Count one eligible household after four lines are active and required number transfers settle within seven days of the ad click. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+        "as_of": "2026-03-13",
+        "decision_deadline": "2026-03-17",
+        "budget_usd": "145",
+        "objective": "max_confirmed_outcomes",
+        "success_event": "four_distinct_lines_active_and_ports_complete",
+        "outcome_value_usd": "",
+        "incentive_cost_usd": "",
+        "secondary_metric": "number_transfer_failure_rate",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": "10"
+      },
+      "raw_output_row": {
+        "case_id": "case_440",
+        "allocations_json": "[]",
+        "unallocated_budget_usd": "145.0",
+        "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_556\"},\"spend_usd\":447.08,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":88.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"numerator\":36,\"denominator\":468,\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_556\"},\"spend_usd\":447.08,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":64.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"numerator\":20,\"denominator\":268,\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+        "creative_recommendations_json": "[]",
+        "comparisons_json": "[]",
+        "evidence_refs_json": "[{\"source_id\":\"case_440\",\"detail\":\"Structured request objective, budget and cutoff\"},{\"source_id\":\"delivery_1160\",\"detail\":\"Delivery input: 447.08 USD; ad_28 @ scope_556\"},{\"source_id\":\"outcome-report_2424\",\"detail\":\"four_distinct_lines_active_and_ports_complete: 88; published 2026-03-10\"},{\"source_id\":\"secondary-report_1229\",\"detail\":\"number_transfer_failure_rate: 36/468; published 2026-03-05\"},{\"source_id\":\"scope_556\",\"detail\":\"Eligibility and scope spending limit\"},{\"source_id\":\"delivery_1161\",\"detail\":\"Delivery input: 447.08 USD; ad_29 @ scope_556\"},{\"source_id\":\"outcome-report_2426\",\"detail\":\"four_distinct_lines_active_and_ports_complete: 64; published 2026-03-10\"},{\"source_id\":\"secondary-report_1230\",\"detail\":\"number_transfer_failure_rate: 20/268; published 2026-03-05\"},{\"source_id\":\"ad-limit_710\",\"detail\":\"Published and effective ad/scope limit; structured fields only\"},{\"source_id\":\"ad-limit_712\",\"detail\":\"Published and effective ad/scope limit; structured fields only\"}]",
+        "rationale": "[TEMPLATED; needs_review=true; LLM disabled] Provisional structured-data baseline for max_confirmed_outcomes. Funded: none. Only eligible scopes with confirmed outcomes and established secondary compliance enter rollout. Held: ad_28 @ scope_556: REVIEW_PENDING; ad_29 @ scope_556: REVIEW_PENDING. Unallocated $145.00 is rollout budget less allocations; proposed test costs are not deducted. Closed reports, verified contract terms, sample requirements and creative/placement review could change this plan. Free-text requirements are not adjudicated; do not execute without review."
+      }
+    },
+    {
+      "input_row_1_based": 58,
+      "request": {
+        "case_id": "case_113",
+        "campaign_id": "campaign_13",
+        "question": "Fanout wants first-time workspaces to publish to both channels. Recommend a text-only A/B test for the workspace prompt. Use the mature evidence to fund the approved rollout placements in US Eastern and US Pacific up to their applicable caps. Assess a separate test slot in US Eastern using the balance after those rollout allocations. A useful comparison requires at least $24 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+        "as_of": "2026-04-07",
+        "decision_deadline": "2026-04-10",
+        "budget_usd": "174",
+        "objective": "cost_per_outcome",
+        "success_event": "first_confirmed_two_channel_cross_post",
+        "outcome_value_usd": "",
+        "incentive_cost_usd": "",
+        "secondary_metric": "two_channel_publication_failure_rate",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": "12"
+      },
+      "raw_output_row": {
+        "case_id": "case_113",
+        "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_311\"},\"allocation_usd\":45.0},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_312\"},\"allocation_usd\":64.0}]",
+        "unallocated_budget_usd": "65.0",
+        "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_311\"},\"spend_usd\":109.0,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.43,\"unit\":\"percent\",\"status\":\"confirmed\",\"numerator\":5,\"denominator\":53,\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_312\"},\"spend_usd\":109.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"numerator\":5,\"denominator\":50,\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_311\"},\"spend_usd\":109.0,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":14.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"numerator\":9,\"denominator\":61,\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":false}}]",
+        "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_58\",\"element\":\"catalog copy\",\"proposed_change\":\"Retain the cited copy as the control. Creative interpretation and any placement-specific rewrite require human or model review; no media inspection is claimed.\",\"reference\":\"Schedule a test post\\nOpen on the calendar\"},{\"ad_variant_id\":\"ad_61\",\"element\":\"catalog copy\",\"proposed_change\":\"Retain the cited copy as the control. Creative interpretation and any placement-specific rewrite require human or model review; no media inspection is claimed.\",\"reference\":\"Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist\"}]",
+        "comparisons_json": "[]",
+        "evidence_refs_json": "[{\"source_id\":\"case_113\",\"detail\":\"Structured request objective, budget and cutoff\"},{\"source_id\":\"delivery_786\",\"detail\":\"Delivery input: 109.0 USD; ad_58 @ scope_311\"},{\"source_id\":\"outcome-report_1571\",\"detail\":\"first_confirmed_two_channel_cross_post: 26; published 2026-03-30\"},{\"source_id\":\"secondary-report_855\",\"detail\":\"two_channel_publication_failure_rate: 5/53; published 2026-03-30\"},{\"source_id\":\"scope_311\",\"detail\":\"Eligibility and scope spending limit\"},{\"source_id\":\"delivery_787\",\"detail\":\"Delivery input: 109.0 USD; ad_61 @ scope_312\"},{\"source_id\":\"outcome-report_1573\",\"detail\":\"first_confirmed_two_channel_cross_post: 20; published 2026-03-30\"},{\"source_id\":\"secondary-report_856\",\"detail\":\"two_channel_publication_failure_rate: 5/50; published 2026-03-30\"},{\"source_id\":\"scope_312\",\"detail\":\"Eligibility and scope spending limit\"},{\"source_id\":\"delivery_788\",\"detail\":\"Delivery input: 109.0 USD; ad_61 @ scope_311\"},{\"source_id\":\"outcome-report_1575\",\"detail\":\"first_confirmed_two_channel_cross_post: 33; published 2026-03-30\"},{\"source_id\":\"secondary-report_857\",\"detail\":\"two_channel_publication_failure_rate: 9/61; published 2026-03-30\"},{\"source_id\":\"ad-limit_46\",\"detail\":\"Published and effective ad/scope limit; structured fields only\"},{\"source_id\":\"ad_58\",\"detail\":\"Exact catalog copy used as control reference; media not visually inspected\"},{\"source_id\":\"ad_61\",\"detail\":\"Exact catalog copy used as control reference; media not visually inspected\"}]",
+        "rationale": "[TEMPLATED; needs_review=true; LLM disabled] Provisional structured-data baseline for cost_per_outcome. Funded: ad_58 @ scope_311: $45.00; ad_61 @ scope_312: $64.00. Only eligible scopes with confirmed outcomes and established secondary compliance enter rollout. Held: ad_61 @ scope_311: LIMIT_VIOLATED. Unallocated $65.00 is rollout budget less allocations; proposed test costs are not deducted. Closed reports, verified contract terms, sample requirements and creative/placement review could change this plan. Free-text requirements are not adjudicated; do not execute without review."
+      }
+    },
+    {
+      "input_row_1_based": 13,
+      "request": {
+        "case_id": "case_54",
+        "campaign_id": "campaign_09",
+        "question": "Samsung can take one California Fold8 switcher booking before the return-window review. Which signed booking supports more retained orders after you check the returns ceiling? Count one paid and fulfilled Fold8 switcher order per eligible household if kept through the return window. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+        "as_of": "2026-03-26",
+        "decision_deadline": "2026-03-29",
+        "budget_usd": "160",
+        "objective": "max_confirmed_outcomes",
+        "success_event": "retained_eligible_fold8_switcher_order",
+        "outcome_value_usd": "",
+        "incentive_cost_usd": "",
+        "secondary_metric": "eligible_fold8_return_rate",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": "10"
+      },
+      "raw_output_row": {
+        "case_id": "case_54",
+        "allocations_json": "[{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_336\"},\"allocation_usd\":71.0},{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_336\"},\"allocation_usd\":89.0}]",
+        "unallocated_budget_usd": "0.0",
+        "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_336\"},\"spend_usd\":1453.08,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":108.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.63,\"unit\":\"percent\",\"status\":\"confirmed\",\"numerator\":90,\"denominator\":1180,\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_336\"},\"spend_usd\":1453.08,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":156.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"numerator\":72,\"denominator\":972,\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+        "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_42\",\"element\":\"catalog copy\",\"proposed_change\":\"Retain the cited copy as the control. Creative interpretation and any placement-specific rewrite require human or model review; no media inspection is claimed.\",\"reference\":\"Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.\"},{\"ad_variant_id\":\"ad_41\",\"element\":\"catalog copy\",\"proposed_change\":\"Retain the cited copy as the control. Creative interpretation and any placement-specific rewrite require human or model review; no media inspection is claimed.\",\"reference\":\"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\"}]",
+        "comparisons_json": "[]",
+        "evidence_refs_json": "[{\"source_id\":\"case_54\",\"detail\":\"Structured request objective, budget and cutoff\"},{\"source_id\":\"delivery_825\",\"detail\":\"Delivery input: 1453.08 USD; ad_41 @ scope_336\"},{\"source_id\":\"outcome-report_1654\",\"detail\":\"retained_eligible_fold8_switcher_order: 108; published 2026-03-18\"},{\"source_id\":\"secondary-report_894\",\"detail\":\"eligible_fold8_return_rate: 90/1180; published 2026-03-18\"},{\"source_id\":\"scope_336\",\"detail\":\"Eligibility and scope spending limit\"},{\"source_id\":\"delivery_826\",\"detail\":\"Delivery input: 1453.08 USD; ad_42 @ scope_336\"},{\"source_id\":\"outcome-report_1653\",\"detail\":\"retained_eligible_fold8_switcher_order: 156; published 2026-03-16\"},{\"source_id\":\"secondary-report_895\",\"detail\":\"eligible_fold8_return_rate: 72/972; published 2026-03-17\"},{\"source_id\":\"ad-limit_715\",\"detail\":\"Published and effective ad/scope limit; structured fields only\"},{\"source_id\":\"ad-limit_713\",\"detail\":\"Published and effective ad/scope limit; structured fields only\"},{\"source_id\":\"ad_42\",\"detail\":\"Exact catalog copy used as control reference; media not visually inspected\"},{\"source_id\":\"ad_41\",\"detail\":\"Exact catalog copy used as control reference; media not visually inspected\"}]",
+        "rationale": "[TEMPLATED; needs_review=true; LLM disabled] Provisional structured-data baseline for max_confirmed_outcomes. Funded: ad_42 @ scope_336: $71.00; ad_41 @ scope_336: $89.00. Only eligible scopes with confirmed outcomes and established secondary compliance enter rollout. Held: none. Unallocated $0.00 is rollout budget less allocations; proposed test costs are not deducted. Closed reports, verified contract terms, sample requirements and creative/placement review could change this plan. Free-text requirements are not adjudicated; do not execute without review."
+      }
+    },
+    {
+      "input_row_1_based": 380,
+      "request": {
+        "case_id": "case_499",
+        "campaign_id": "campaign_09",
+        "question": "Which additional spend can we actually use for retained Fold8 switcher orders before the next operating cutoff? Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+        "as_of": "2026-03-25",
+        "decision_deadline": "2026-03-28",
+        "budget_usd": "160",
+        "objective": "cost_per_outcome",
+        "success_event": "retained_eligible_fold8_switcher_order",
+        "outcome_value_usd": "",
+        "incentive_cost_usd": "",
+        "secondary_metric": "eligible_fold8_return_rate",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": "10"
+      },
+      "raw_output_row": {
+        "case_id": "case_499",
+        "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_970\"},\"allocation_usd\":160.0}]",
+        "unallocated_budget_usd": "0.0",
+        "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_970\"},\"spend_usd\":1212.64,\"qualifying_outcomes\":273,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"numerator\":65,\"denominator\":819,\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_971\"},\"spend_usd\":1212.64,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.22,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":4.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"numerator\":26,\"denominator\":533,\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+        "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_41\",\"element\":\"catalog copy\",\"proposed_change\":\"Retain the cited copy as the control. Creative interpretation and any placement-specific rewrite require human or model review; no media inspection is claimed.\",\"reference\":\"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\"}]",
+        "comparisons_json": "[]",
+        "evidence_refs_json": "[{\"source_id\":\"case_499\",\"detail\":\"Structured request objective, budget and cutoff\"},{\"source_id\":\"delivery_1792\",\"detail\":\"Delivery input: 1212.64 USD; ad_41 @ scope_970\"},{\"source_id\":\"outcome-report_3765\",\"detail\":\"retained_eligible_fold8_switcher_order: 273; published 2026-02-20\"},{\"source_id\":\"secondary-report_1861\",\"detail\":\"eligible_fold8_return_rate: 65/819; published 2026-02-23\"},{\"source_id\":\"scope_970\",\"detail\":\"Eligibility and scope spending limit\"},{\"source_id\":\"delivery_1793\",\"detail\":\"Delivery input: 1212.64 USD; ad_42 @ scope_971\"},{\"source_id\":\"outcome-report_3767\",\"detail\":\"retained_eligible_fold8_switcher_order: 195; published 2026-02-20\"},{\"source_id\":\"secondary-report_1862\",\"detail\":\"eligible_fold8_return_rate: 26/533; published 2026-02-20\"},{\"source_id\":\"scope_971\",\"detail\":\"Eligibility and scope spending limit\"},{\"source_id\":\"ad-limit_393\",\"detail\":\"Published and effective ad/scope limit; structured fields only\"},{\"source_id\":\"ad-limit_395\",\"detail\":\"Published and effective ad/scope limit; structured fields only\"},{\"source_id\":\"ad_41\",\"detail\":\"Exact catalog copy used as control reference; media not visually inspected\"}]",
+        "rationale": "[TEMPLATED; needs_review=true; LLM disabled] Provisional structured-data baseline for cost_per_outcome. Funded: ad_41 @ scope_970: $160.00. Only eligible scopes with confirmed outcomes and established secondary compliance enter rollout. Held: ad_42 @ scope_971: REVIEW_PENDING. Unallocated $0.00 is rollout budget less allocations; proposed test costs are not deducted. Closed reports, verified contract terms, sample requirements and creative/placement review could change this plan. Free-text requirements are not adjudicated; do not execute without review."
+      }
+    },
+    {
+      "input_row_1_based": 141,
+      "request": {
+        "case_id": "case_216",
+        "campaign_id": "campaign_09",
+        "question": "The California Fold8 team wants to renew one of the two edits actually shown to switchers. Check the video playback window and check the current brief for the placement. How much of the observed lift can the team use, and what should a follow-up isolate? Count one paid, fulfilled Fold8 switcher order per eligible household after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+        "as_of": "2026-03-26",
+        "decision_deadline": "2026-03-29",
+        "budget_usd": "160",
+        "objective": "cost_per_outcome",
+        "success_event": "retained_eligible_fold8_switcher_order",
+        "outcome_value_usd": "",
+        "incentive_cost_usd": "",
+        "secondary_metric": "eligible_fold8_return_rate",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": "10"
+      },
+      "raw_output_row": {
+        "case_id": "case_216",
+        "allocations_json": "[{\"ad_variant_id\":\"ad_195\",\"scope\":{\"scope_id\":\"scope_1169\"},\"allocation_usd\":160.0}]",
+        "unallocated_budget_usd": "0.0",
+        "decision_metrics_json": "[{\"ad_variant_id\":\"ad_195\",\"scope\":{\"scope_id\":\"scope_1169\"},\"spend_usd\":775.44,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":6.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"numerator\":28,\"denominator\":427,\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_194\",\"scope\":{\"scope_id\":\"scope_1169\"},\"spend_usd\":775.44,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"numerator\":40,\"denominator\":536,\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+        "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_195\",\"element\":\"catalog copy\",\"proposed_change\":\"Retain the cited copy as the control. Creative interpretation and any placement-specific rewrite require human or model review; no media inspection is claimed.\",\"reference\":\"Explore what you can do on the Galaxy Z Fold8.\"}]",
+        "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_216\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"complete ad versions\"],\"held_fixed\":[\"ad_copy\",\"cta\",\"media_path\"],\"finding\":\"arm_01 (delivery_2084): spend 775.44 USD, qualifying outcomes 69; cost_per_outcome=11.24 (confirmed); eligible_fold8_return_rate=7.46 percent (confirmed), meets_limit=True. arm_02 (delivery_2083): spend 775.44 USD, qualifying outcomes 93; cost_per_outcome=8.34 (confirmed); eligible_fold8_return_rate=6.56 percent (confirmed), meets_limit=True. Descriptive complete-ad comparison; no individual creative element is credited.\",\"decision_rule\":null,\"estimated_cost_usd\":null,\"available_for_test_usd\":null,\"fits_budget\":null,\"fits_deadline\":null}]",
+        "evidence_refs_json": "[{\"source_id\":\"case_216\",\"detail\":\"Structured request objective, budget and cutoff\"},{\"source_id\":\"delivery_2083\",\"detail\":\"Delivery input: 775.44 USD; ad_195 @ scope_1169\"},{\"source_id\":\"outcome-report_5222\",\"detail\":\"retained_eligible_fold8_switcher_order: 93; published 2026-03-26\"},{\"source_id\":\"secondary-report_2134\",\"detail\":\"eligible_fold8_return_rate: 28/427; published 2026-03-15\"},{\"source_id\":\"scope_1169\",\"detail\":\"Eligibility and scope spending limit\"},{\"source_id\":\"delivery_2084\",\"detail\":\"Delivery input: 775.44 USD; ad_194 @ scope_1169\"},{\"source_id\":\"outcome-report_5223\",\"detail\":\"retained_eligible_fold8_switcher_order: 69; published 2026-03-26\"},{\"source_id\":\"secondary-report_2135\",\"detail\":\"eligible_fold8_return_rate: 40/536; published 2026-03-13\"},{\"source_id\":\"ad-limit_783\",\"detail\":\"Published and effective ad/scope limit; structured fields only\"},{\"source_id\":\"ad-limit_784\",\"detail\":\"Published and effective ad/scope limit; structured fields only\"},{\"source_id\":\"ab-test_216\",\"detail\":\"Recorded comparison; arm IDs are scoped by this comparison ID\"},{\"source_id\":\"ad_195\",\"detail\":\"Exact catalog copy used as control reference; media not visually inspected\"}]",
+        "rationale": "[TEMPLATED; needs_review=true; LLM disabled] Provisional structured-data baseline for cost_per_outcome. Funded: ad_195 @ scope_1169: $160.00. Only eligible scopes with confirmed outcomes and established secondary compliance enter rollout. Held: ad_194 @ scope_1169: BUDGET_EXHAUSTED. Unallocated $0.00 is rollout budget less allocations; proposed test costs are not deducted. Closed reports, verified contract terms, sample requirements and creative/placement review could change this plan. Free-text requirements are not adjudicated; do not execute without review."
+      }
+    },
+    {
+      "input_row_1_based": 30,
+      "request": {
+        "case_id": "case_74",
+        "campaign_id": "campaign_27",
+        "question": "Can we commit the last $160 today? The client needs retained orders containing a featured Creme Bar and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+        "as_of": "2026-05-05",
+        "decision_deadline": "2026-05-09",
+        "budget_usd": "160",
+        "objective": "cost_per_outcome",
+        "success_event": "retained_order_with_featured_creme_bar",
+        "outcome_value_usd": "",
+        "incentive_cost_usd": "",
+        "secondary_metric": "featured_bar_substitution_rate",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": "10"
+      },
+      "raw_output_row": {
+        "case_id": "case_74",
+        "allocations_json": "[]",
+        "unallocated_budget_usd": "160.0",
+        "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_352\"},\"spend_usd\":77.56,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.53,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.27,\"unit\":\"percent\",\"status\":\"confirmed\",\"numerator\":4,\"denominator\":55,\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_352\"},\"spend_usd\":77.56,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"numerator\":6,\"denominator\":74,\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+        "creative_recommendations_json": "[]",
+        "comparisons_json": "[]",
+        "evidence_refs_json": "[{\"source_id\":\"case_74\",\"detail\":\"Structured request objective, budget and cutoff\"},{\"source_id\":\"delivery_848\",\"detail\":\"Delivery input: 77.56 USD; ad_127 @ scope_352\"},{\"source_id\":\"outcome-report_1708\",\"detail\":\"retained_order_with_featured_creme_bar: 22; published 2026-05-05\"},{\"source_id\":\"secondary-report_917\",\"detail\":\"featured_bar_substitution_rate: 4/55; published 2026-04-30\"},{\"source_id\":\"scope_352\",\"detail\":\"Eligibility and scope spending limit\"},{\"source_id\":\"delivery_849\",\"detail\":\"Delivery input: 77.56 USD; ad_128 @ scope_352\"},{\"source_id\":\"outcome-report_1706\",\"detail\":\"retained_order_with_featured_creme_bar: 13; published 2026-04-29\"},{\"source_id\":\"secondary-report_918\",\"detail\":\"featured_bar_substitution_rate: 6/74; published 2026-04-29\"},{\"source_id\":\"ad-limit_74\",\"detail\":\"Published and effective ad/scope limit; structured fields only\"}]",
+        "rationale": "[TEMPLATED; needs_review=true; LLM disabled] Provisional structured-data baseline for cost_per_outcome. Funded: none. Only eligible scopes with confirmed outcomes and established secondary compliance enter rollout. Held: ad_127 @ scope_352: REVIEW_PENDING; ad_128 @ scope_352: REVIEW_PENDING. Unallocated $160.00 is rollout budget less allocations; proposed test costs are not deducted. Closed reports, verified contract terms, sample requirements and creative/placement review could change this plan. Free-text requirements are not adjudicated; do not execute without review."
+      }
+    },
+    {
+      "input_row_1_based": 173,
+      "request": {
+        "case_id": "case_254",
+        "campaign_id": "campaign_27",
+        "question": "Can we commit the last $160 today? The client needs retained orders containing a featured Creme Bar and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+        "as_of": "2026-05-05",
+        "decision_deadline": "2026-05-09",
+        "budget_usd": "160",
+        "objective": "cost_per_outcome",
+        "success_event": "retained_order_with_featured_creme_bar",
+        "outcome_value_usd": "",
+        "incentive_cost_usd": "",
+        "secondary_metric": "featured_bar_substitution_rate",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": "10"
+      },
+      "raw_output_row": {
+        "case_id": "case_254",
+        "allocations_json": "[]",
+        "unallocated_budget_usd": "160.0",
+        "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_454\"},\"spend_usd\":81.74,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.27,\"unit\":\"percent\",\"status\":\"confirmed\",\"numerator\":4,\"denominator\":55,\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_454\"},\"spend_usd\":81.74,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"numerator\":6,\"denominator\":74,\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+        "creative_recommendations_json": "[]",
+        "comparisons_json": "[]",
+        "evidence_refs_json": "[{\"source_id\":\"case_254\",\"detail\":\"Structured request objective, budget and cutoff\"},{\"source_id\":\"delivery_1005\",\"detail\":\"Delivery input: 81.74 USD; ad_127 @ scope_454\"},{\"source_id\":\"outcome-report_2070\",\"detail\":\"retained_order_with_featured_creme_bar: None; published 2026-05-02\"},{\"source_id\":\"secondary-report_1074\",\"detail\":\"featured_bar_substitution_rate: 4/55; published 2026-04-30\"},{\"source_id\":\"scope_454\",\"detail\":\"Eligibility and scope spending limit\"},{\"source_id\":\"delivery_1006\",\"detail\":\"Delivery input: 81.74 USD; ad_128 @ scope_454\"},{\"source_id\":\"outcome-report_2069\",\"detail\":\"retained_order_with_featured_creme_bar: 13; published 2026-04-29\"},{\"source_id\":\"secondary-report_1075\",\"detail\":\"featured_bar_substitution_rate: 6/74; published 2026-04-29\"},{\"source_id\":\"ad-limit_97\",\"detail\":\"Published and effective ad/scope limit; structured fields only\"}]",
+        "rationale": "[TEMPLATED; needs_review=true; LLM disabled] Provisional structured-data baseline for cost_per_outcome. Funded: none. Only eligible scopes with confirmed outcomes and established secondary compliance enter rollout. Held: ad_128 @ scope_454: REVIEW_PENDING; ad_127 @ scope_454: EVIDENCE_GAP. Unallocated $160.00 is rollout budget less allocations; proposed test costs are not deducted. Closed reports, verified contract terms, sample requirements and creative/placement review could change this plan. Free-text requirements are not adjudicated; do not execute without review."
+      }
+    },
+    {
+      "input_row_1_based": 201,
+      "request": {
+        "case_id": "case_291",
+        "campaign_id": "campaign_27",
+        "question": "A Hershey\u2019s Northeast retail partner has approved one Creme Bar placement. Use the signed basket contribution, offer credit and media cost to choose which version to reserve, while protecting the featured bar substitution rate. Count one paid and fulfilled order if it retains a featured Creme Bar after returns and substitutions. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+        "as_of": "2026-05-07",
+        "decision_deadline": "2026-05-11",
+        "budget_usd": "160",
+        "objective": "net_value",
+        "success_event": "retained_order_with_featured_creme_bar",
+        "outcome_value_usd": "",
+        "incentive_cost_usd": "0.65",
+        "secondary_metric": "featured_bar_substitution_rate",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": "10"
+      },
+      "raw_output_row": {
+        "case_id": "case_291",
+        "allocations_json": "[]",
+        "unallocated_budget_usd": "160.0",
+        "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_475\"},\"spend_usd\":1059.52,\"qualifying_outcomes\":308,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"numerator\":75,\"denominator\":975,\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_475\"},\"spend_usd\":1059.52,\"qualifying_outcomes\":242,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"numerator\":55,\"denominator\":737,\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+        "creative_recommendations_json": "[]",
+        "comparisons_json": "[]",
+        "evidence_refs_json": "[{\"source_id\":\"case_291\",\"detail\":\"Structured request objective, budget and cutoff\"},{\"source_id\":\"delivery_1037\",\"detail\":\"Delivery input: 1059.52 USD; ad_127 @ scope_475\"},{\"source_id\":\"outcome-report_2143\",\"detail\":\"retained_order_with_featured_creme_bar: 308; published 2026-05-01\"},{\"source_id\":\"secondary-report_1106\",\"detail\":\"featured_bar_substitution_rate: 75/975; published 2026-04-29\"},{\"source_id\":\"scope_475\",\"detail\":\"Eligibility and scope spending limit\"},{\"source_id\":\"delivery_1038\",\"detail\":\"Delivery input: 1059.52 USD; ad_128 @ scope_475\"},{\"source_id\":\"outcome-report_2145\",\"detail\":\"retained_order_with_featured_creme_bar: 242; published 2026-05-01\"},{\"source_id\":\"secondary-report_1107\",\"detail\":\"featured_bar_substitution_rate: 55/737; published 2026-04-29\"},{\"source_id\":\"ad-limit_761\",\"detail\":\"Published and effective ad/scope limit; structured fields only\"},{\"source_id\":\"ad-limit_763\",\"detail\":\"Published and effective ad/scope limit; structured fields only\"}]",
+        "rationale": "[TEMPLATED; needs_review=true; LLM disabled] Provisional structured-data baseline for net_value. Funded: none. Only eligible scopes with confirmed outcomes and established secondary compliance enter rollout. Held: ad_127 @ scope_475: EVIDENCE_GAP; ad_128 @ scope_475: EVIDENCE_GAP. Unallocated $160.00 is rollout budget less allocations; proposed test costs are not deducted. Closed reports, verified contract terms, sample requirements and creative/placement review could change this plan. Free-text requirements are not adjudicated; do not execute without review."
+      }
+    }
+  ]
+}

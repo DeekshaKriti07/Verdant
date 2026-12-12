@@ -1,0 +1,9 @@
+enabled: false
+provider: xai
+base_url: https://api.x.ai/v1
+bulk_model: null
+adjudication_model: null
+judge_provider: null
+judge_model: null
+approval_required: true
+# No model IDs guessed. Discover accessible models, then obtain operator approval.
