@@ -15,3 +15,5 @@ __pycache__/
 /code.zip
 /output.csv
 /submission-stage/
+/code-draft-*.zip
+/.idea/

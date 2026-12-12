@@ -1,0 +1,12 @@
+H3_NET_VALUE 52 BLANK 16
+H5_OUTCOME_MULTI_VERSION_GROUPS 167
+H5_OUTCOME_SETTLES_AFTER_PUBLICATION 62
+SECONDARY_DECREASES [["secondary-report_2507", "secondary-report_2506"], ["secondary-report_2515", "secondary-report_2514"]]
+DENOMINATOR_GROWTH []
+SECONDARY_WINDOW_VERSION_CHANGES 0
+REPEATED_ARM_IDS [{'arm_id': 'arm_01', 'comparisons': 98}, {'arm_id': 'arm_02', 'comparisons': 98}]
+SAMPLE_METRIC_DIFFERENCES [{"case_id": "case_636", "diffs": [{"pair": ["ad_142", "scope_327"], "field": "secondary.numerator", "expected": 2, "actual": null}, {"pair": ["ad_142", "scope_327"], "field": "secondary.denominator", "expected": 24, "actual": null}, {"pair": ["ad_139", "scope_327"], "field": "secondary.numerator", "expected": 1, "actual": null}, {"pair": ["ad_139", "scope_327"], "field": "secondary.denominator", "expected": 20, "actual": null}]}, {"case_id": "case_637", "diffs": [{"pair": ["ad_142", "scope_328"], "field": "secondary.numerator", "expected": 2, "actual": null}, {"pair": ["ad_142", "scope_328"], "field": "secondary.denominator", "expected": 24, "actual": null}, {"pair": ["ad_139", "scope_328"], "field": "secondary.numerator", "expected": 1, "actual": null}, {"pair": ["ad_139", "scope_328"], "field": "secondary.denominator", "expected": 20, "actual": null}]}]
+H3_SAMPLE_NET_VALUE_FORMULA {"tested": 16, "matched": 16}
+C_FUNDED_PAIRS_WITH_MISSING_INPUTS []
+D_SAMPLE_STATUS_EXAMPLES {"primary:confirmed": ["case_01", "case_02"], "secondary:confirmed": ["case_01", "case_02"], "secondary:pending": ["case_01", "case_02"]}
+H6_SEMANTIC_CLASSIFICATION UNVERIFIED; no regex classification offered as Contract truth

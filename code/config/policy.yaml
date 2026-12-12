@@ -1,0 +1,14 @@
+version: 1
+unsettled_secondary: null
+bounds_enabled: false
+missing_value: null
+rank_clicks: false
+test_cost_reduces_rollout_unallocated: false
+model_enabled: false
+free_text_adjudication: pending
+requires_human_review: true
+null_settles_on_convention: published_nonnull_snapshot_is_settled_after_window
+sample_policy_departures: []
+notes:
+  - Null settles_on convention matches examined samples, not a universal finality guarantee.
+  - Historical sample metric primary values and coverage match; semantic work remains.

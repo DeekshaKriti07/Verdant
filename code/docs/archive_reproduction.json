@@ -1,0 +1,12 @@
+{
+  "archive": "/home/user/Verdant/code-draft-20261212T151804Z-57f18284.zip",
+  "verification_directory": "/home/user/verdant-verification-696a52bb",
+  "exit_code": 0,
+  "output_hash_original": "cc8605ccb69d46b713ed17fa661b407f315065604114a83fc2f35e7aecffd015",
+  "output_hash_extracted": "cc8605ccb69d46b713ed17fa661b407f315065604114a83fc2f35e7aecffd015",
+  "identical": true,
+  "stdout": "{\n  \"run_id\": \"20261212T152009Z-ae959d37\",\n  \"requests\": \"dataset/marketing_requests.csv\",\n  \"output\": \"output.csv\",\n  \"request_count\": 500,\n  \"failures\": 0,\n  \"mode\": \"deterministic-only\",\n  \"output_sha256\": \"cc8605ccb69d46b713ed17fa661b407f315065604114a83fc2f35e7aecffd015\",\n  \"input_sha256\": \"d45e308cdb36840182453fe3453baa2040ae7262230ec956323349f5d8444719\",\n  \"model_calls\": 0,\n  \"determinism_rate\": 1.0,\n  \"determinism_measurement\": {\n    \"cases\": 20,\n    \"runs_per_case\": 3,\n    \"identical_cases\": 20,\n    \"agreement_rate\": 1.0,\n    \"selection\": \"first 20 input rows, not random\"\n  }\n}\n{\"cases\": 500, \"FAIL\": 0, \"WARN\": 500, \"PASS\": 0, \"stage\": \"baseline\", \"stage_accepted\": false}\nusage_report.md generated from 0 actual ledger entries\n",
+  "stderr": "",
+  "dependency_environment": "existing repository venv, not clean install",
+  "dataset": "read-only-use symlink to original inputs; no data copied into archive"
+}

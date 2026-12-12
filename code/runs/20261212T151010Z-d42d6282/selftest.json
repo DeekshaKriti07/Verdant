@@ -1,0 +1,54 @@
+[
+  {
+    "fault": "cap_and_budget_breach",
+    "detected": true,
+    "errors": [
+      "Decision: budget conservation",
+      "Decision: scope cap",
+      "Decision: ad/scope cap"
+    ]
+  },
+  {
+    "fault": "fabricated_ID",
+    "detected": true,
+    "errors": [
+      "Evidence: source absent/foreign/future invented-record"
+    ]
+  },
+  {
+    "fault": "foreign_scope",
+    "detected": true,
+    "errors": [
+      "Evidence: foreign allocation pair",
+      "Decision: ineligible scope",
+      "Evidence: undelivered allocation",
+      "Evaluator exception: KeyError: 'foreign-scope'"
+    ]
+  },
+  {
+    "fault": "test_cost_deducted_from_unallocated",
+    "detected": true,
+    "errors": [
+      "Decision: budget conservation"
+    ]
+  },
+  {
+    "fault": "wrong_primary_zero",
+    "detected": true,
+    "errors": [
+      "Reasoning: primary recompute ad_98@scope_655"
+    ]
+  },
+  {
+    "fault": "foreign_comparison",
+    "detected": true,
+    "errors": [
+      "Evidence: composite comparison-arm identity"
+    ]
+  },
+  {
+    "fault": "causal_overreach_in_rationale",
+    "detected": false,
+    "errors": []
+  }
+]

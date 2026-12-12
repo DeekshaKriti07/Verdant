@@ -1,0 +1,19 @@
+{
+  "run_id": "20261212T151804Z-57f18284",
+  "requests": "dataset/marketing_requests.csv",
+  "output": "output.csv",
+  "request_count": 500,
+  "failures": 0,
+  "mode": "deterministic-only",
+  "output_sha256": "cc8605ccb69d46b713ed17fa661b407f315065604114a83fc2f35e7aecffd015",
+  "input_sha256": "d45e308cdb36840182453fe3453baa2040ae7262230ec956323349f5d8444719",
+  "model_calls": 0,
+  "determinism_rate": 1.0,
+  "determinism_measurement": {
+    "cases": 20,
+    "runs_per_case": 3,
+    "identical_cases": 20,
+    "agreement_rate": 1.0,
+    "selection": "first 20 input rows, not random"
+  }
+}

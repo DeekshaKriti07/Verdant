@@ -79,3 +79,30 @@ Raw output: `code/docs/secondary_window_probe.txt`.
 - No bound-change count claimed; bound eligibility/guarantees not established.
 - Reported local commit 28b3397 is not the current checkout commit (44cc3a7).
   No push or remote mutation attempted.
+
+## Reproduced baseline and extended probes
+
+Supersedes earlier UNVERIFIED entries only for the measured portions:
+
+| Item | Result | Command / evidence |
+|---|---|---|
+| H1 allocations | PASS | `python3 code/tools/h1_probe.py`: 37/37 within $1; Wilson [0.9059,1.0]; zero allocation-policy changes for fit |
+| H3 | PASS for tested formula | `phase0_extended.py`: 52 net-value, 16 blank; sample formula 16/16 |
+| H4 | PASS on samples | `h1_probe.py`: metric-pair coverage 37/37 |
+| H5 | PASS | `phase0_extended.py`: 167 multi-version delivery/event/stage groups, 62 outcome rows settling after publication |
+| H6 | UNVERIFIED | Semantic classification of free-text requirements remains open |
+| H9 | PARTIAL | Native emitted refs resolve under evaluator; exact sample sets match 2/37, not full format/detail equivalence |
+| C | PASS for missing-input audit | No funded sample pair had a delivery missing required count inputs; all 59 funded pairs establish true in baseline |
+| D | PARTIAL | Sample examples recorded; primary confirmed uses published nonnull matching event with no future settles_on; secondary confirmed also requires delivery_date+window_days <= cutoff; null numerator/future settlement maps pending. No samples establish partial_window conventions |
+
+Metrics subfield match now 2978/2978. Initial eight differences were missing
+secondary numerator/denominator serialization. Added pooled counts generically;
+no case-specific rule. Extra creative/comparison/evidence/text fields are NOT
+included in this perfect metric match. Folds are not blind validation.
+
+Two secondary revisions shrink counts; denominator growth 0 observed; window
+length changes between versions 0. No monotonicity assumption adopted.
+
+Full offline output is provisional: every case needs review, model paths disabled.
+See acceptance.yaml: stages not accepted, full completion blocked. This document
+must not be cited as proof of model-assisted or blind-gold performance.

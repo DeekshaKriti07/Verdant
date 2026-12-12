@@ -1,0 +1,15 @@
+......F.....                                                             [100%]
+=================================== FAILURES ===================================
+_________________________ test_pending_removes_funding _________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-0/test_pending_removes_funding0')
+
+    def test_pending_removes_funding(tmp_path):
+        r=requests()[0];before,_=run_case(ROOT,r)
+>       assert before['allocations_json']
+E       assert []
+
+code/tests/test_mutations.py:36: AssertionError
+=========================== short test summary info ============================
+FAILED code/tests/test_mutations.py::test_pending_removes_funding - assert []
+1 failed, 11 passed in 17.66s

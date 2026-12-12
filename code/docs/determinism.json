@@ -1,0 +1,7 @@
+{
+  "cases": 20,
+  "runs_per_case": 3,
+  "identical_cases": 20,
+  "agreement_rate": 1.0,
+  "selection": "first 20 input rows, not random"
+}

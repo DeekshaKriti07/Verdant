@@ -1,0 +1,41 @@
+{
+  "samples": 37,
+  "allocation_matches": 37,
+  "allocation_wilson_95": [
+    0.9059,
+    1.0
+  ],
+  "metric_coverage_matches": 37,
+  "metric_fields_checked": 2978,
+  "metric_fields_matched": 2978,
+  "exact_evidence_set_matches": 2,
+  "rule_changes_for_sample_fit": 0,
+  "folds": [
+    {
+      "fold": 0,
+      "count": 8,
+      "allocation_matches": 8
+    },
+    {
+      "fold": 1,
+      "count": 8,
+      "allocation_matches": 8
+    },
+    {
+      "fold": 2,
+      "count": 7,
+      "allocation_matches": 7
+    },
+    {
+      "fold": 3,
+      "count": 7,
+      "allocation_matches": 7
+    },
+    {
+      "fold": 4,
+      "count": 7,
+      "allocation_matches": 7
+    }
+  ],
+  "caveat": "Descriptive partitions, not held-out generalization; earlier plans saw all samples."
+}

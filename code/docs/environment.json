@@ -1,0 +1,15 @@
+{
+  "python": "3.13.18",
+  "executable": "/usr/local/bin/python3",
+  "packages": {
+    "pydantic": "2.14.4",
+    "pytest": "9.0.3",
+    "pandas": "2.2.3",
+    "Pillow": "13.0.0",
+    "imageio-ffmpeg": null,
+    "openai": null,
+    "python-dotenv": null
+  },
+  "system_ffmpeg": null,
+  "XAI_API_KEY_present": false
+}
