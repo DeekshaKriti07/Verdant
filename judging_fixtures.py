@@ -94,16 +94,23 @@ def audit_mutations(root, requests, clean, rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("repo", type=Path)
-    root = parser.parse_args().repo.resolve()
+    parser.add_argument("--archive", type=Path, help="Also verify a particular generated code ZIP")
+    args = parser.parse_args()
+    root = args.repo.resolve()
     requests = read_rows(root / "dataset/marketing_requests.csv")
     request_by_id = {row["case_id"]: row for row in requests}
     output = root / "output.csv"
     rows = read_rows(output, output=True)
     by_id = {row["case_id"]: row for row in rows}
-    with zipfile.ZipFile(root / "code.zip") as archive:
-        latest = json.loads(archive.read("runs/latest.json"))["run_dir"].removeprefix("code/")
-        manifest = json.loads(archive.read(f"{latest}/manifest.json"))
-        verdicts = json.loads(archive.read(f"{latest}/verdicts.json"))
+    if args.archive:
+        with zipfile.ZipFile(args.archive) as archive:
+            latest = json.loads(archive.read("runs/latest.json"))["run_dir"].removeprefix("code/")
+            manifest = json.loads(archive.read(f"{latest}/manifest.json"))
+            verdicts = json.loads(archive.read(f"{latest}/verdicts.json"))
+    else:
+        latest = json.loads((root / "code/runs/latest.json").read_text())["run_dir"]
+        manifest = json.loads((root / latest / "manifest.json").read_text())
+        verdicts = json.loads((root / latest / "verdicts.json").read_text())
     expected_ids = [row["case_id"] for row in requests]
     pending = metric(by_id["case_85"], "ad_174", "scope_213").get("secondary", {})
     arms = next(
@@ -111,7 +118,7 @@ def main():
     )
     checks = [
         ("500 ordered unique outputs", len(by_id) == 500 and [r["case_id"] for r in rows] == expected_ids),
-        ("archive manifest and verdicts match CSV", manifest["output_sha256"] == hashlib.sha256(output.read_bytes()).hexdigest()
+        ("run manifest and verdicts match CSV", manifest["output_sha256"] == hashlib.sha256(output.read_bytes()).hexdigest()
          and [v["case_id"] for v in verdicts] == expected_ids),
         ("case_37 rollout caps and balance", plan(by_id["case_37"]) == {("ad_98", "scope_655"): 65, ("ad_98", "scope_656"): 35}
          and by_id["case_37"]["unallocated_budget_usd"] == 30),

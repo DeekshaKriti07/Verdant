@@ -31,7 +31,7 @@ def main():
     ledger.touch()
     client = ModelClient(config, ledger) if config else None
     rows=[];failures=0
-    with (run_dir/'traces.jsonl').open('w',encoding='utf-8') as traces,(run_dir/'failures.jsonl').open('w',encoding='utf-8') as errors:
+    with (run_dir/'traces.jsonl').open('w',encoding='utf-8') as traces,(run_dir/'failures.jsonl').open('a',encoding='utf-8') as errors:
         for index,r in enumerate(requests):
             try:row,trace=run_case(ROOT,r,client)
             except Exception as exc:

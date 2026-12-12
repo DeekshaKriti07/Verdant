@@ -1,3 +1,5 @@
+import asyncio
+from dataclasses import asdict
 from pathlib import Path
 from request_rules import authorized_prefix
 from .capsule import Capsule
@@ -7,6 +9,7 @@ from .metrics import compute
 from .solver import solve
 from .schemas import OutputRow
 from .contract import read_contract
+from .contract_assist import compare_contract
 from .authority import forbidden
 from .studio.comparisons import comparisons
 from .studio.creative import creative
@@ -22,16 +25,29 @@ def run_case(root:Path,r:dict,client=None):
         metrics=compute(cap,ledger,contract)
         allocations,left,holds,flips=solve(cap,metrics,ledger)
         brief = read_briefs(root / 'dataset/campaign_briefs').get(r['campaign_id'])
+        contract_review = None
+        if client is not None:
+            reviewed = asyncio.run(compare_contract(client, cap, brief))
+            contract_review = asdict(reviewed)
+            contract_review['differences'] = reviewed.differences()
+            if reviewed.status != 'agree':
+                client.append_record(client.ledger.with_name('review_queue.jsonl'), {
+                    'case_id': r['case_id'], **contract_review, 'plan': 'hold_all_rollout_budget',
+                })
+                allocations = []
+                left = float(r['budget_usd'])
+                holds = [{'ad_id': m.ad_variant_id, 'scope_id': m.scope.scope_id, 'reason': 'REVIEW_PENDING'} for m in metrics]
+                flips = []
         if brief:
             injections.extend(forbidden(brief[1]))
         for ad in cap.rows('ads'):injections.extend(forbidden(ad.get('ad_copy')))
         for limit in cap.rows('ad_limits'):injections.extend(forbidden(limit.get('reason')))
         comps=comparisons(cap,allocations,ledger,contract)
         model_trace = {}
-        proposed = proposal(cap, allocations, left, ledger, client, brief[1] if brief else None, model_trace)
+        proposed = proposal(cap, allocations, left, ledger, None, brief[1] if brief else None, model_trace)
         if proposed:
             comps.append(proposed)
-        creatives, media = creative(root, cap, allocations, ledger)
+        creatives, media = creative(root, cap, allocations, ledger, client)
         row=OutputRow(case_id=r['case_id'],allocations_json=allocations,unallocated_budget_usd=left,
             decision_metrics_json=metrics,creative_recommendations_json=creatives,comparisons_json=comps,
             evidence_refs_json=ledger.evidence(),rationale=narrate(r,cap.rows('case_scopes'),metrics,allocations,left,holds,injections)).model_dump(exclude_none=False)
@@ -40,7 +56,7 @@ def run_case(root:Path,r:dict,client=None):
         for field in ('allocations_json','decision_metrics_json'):
             for item in row[field]:
                 if item['ad_variant_id'] not in valid_ads or item['scope']['scope_id'] not in valid_scopes:raise ValueError('foreign case pair')
-        trace={'case_id':r['case_id'],'needs_review':True,'mode':'model-assisted' if model_trace.get('status') == 'selected' else 'deterministic-only','contract':contract.model_dump(),
-            'model_test_design':model_trace,'brief':brief[0] if brief else None,'media':media,'comparison_recipes':ledger.comparison_recipes,'excluded_rows':cap.excluded,'recipes':ledger.recipes,'holds':holds,'flip_points':flips,
+        trace={'case_id':r['case_id'],'needs_review':True,'mode':'model-assisted' if contract_review else 'deterministic-only','contract':contract.model_dump(),
+            'contract_review':contract_review,'model_test_design':model_trace,'brief':brief[0] if brief else None,'media':media,'comparison_recipes':ledger.comparison_recipes,'excluded_rows':cap.excluded,'recipes':ledger.recipes,'holds':holds,'flip_points':flips,
             'forbidden_overrides':injections,'limitations':['free text not adjudicated','media content not semantically interpreted','test design only covers supported request language','no model judge']}
         return row,trace

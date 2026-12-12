@@ -5,23 +5,73 @@ run_mode: deterministic-only
 command: python3 code/evaluation/accept.py --stage S1
 expected_current_exit: 2
 gates:
-  A1: {status: implemented, check: 'default evaluator header/order/coverage'}
-  A2: {status: partial, check: 'runtime order check; static no-sort enforcement not implemented'}
-  A3: {status: partial, check: 'structured pairs/native refs checked; arbitrary rationale IDs incomplete'}
-  A4: {status: partial, check: 'structured caps/eligibility/accounting checked; free-text requirements unresolved'}
-  A5: {status: tested, check: 'pytest test_all_case_mutations.py future reports on all 500'}
-  A6: {status: partial, check: 'all-case pending mutation; complete gap taxonomy not implemented'}
-  A7: {status: blocked, check: 'creative/test request interpretation not integrated'}
-  A8: {status: partial, check: 'emitted native evidence IDs resolved; recipes not fully claim-replayed'}
-  A9: {status: partial, check: 'request regex canary only; not general semantic injection defense'}
-  A10: {status: partial, check: 'offline 500 rows flagged; actual API-outage transport path untested'}
-  A11: {status: blocked, check: 'reader conflict queue not implemented'}
-  A12: {status: blocked, check: 'resolver not integrated'}
-  A13: {status: blocked, check: 'no model-assisted ablation measured'}
-  A14: {status: reported, check: 'tools/h1_probe.py per-case field and evidence differences'}
-  A15: {status: tested, check: 'AST evaluator import-separation test'}
-  A16: {status: failed, check: 'selftest.py catches 6 of 7 current faults; required suite incomplete'}
-  A17: {status: partial, check: 'placeholder renderer unit test; no actual LLM narration path'}
-  A18: {status: partial, check: 'actual offline run ledger report; paid-run reporting untested'}
-  A19: {status: blocked, check: 'preflight final readiness false; no full session export'}
-  A20: {status: partial, check: 'one extracted frame; full media cache/vision and manual review incomplete'}
+  A1:
+    status: tested
+    check: 'python3 code/evaluation/accept.py --stage S1: exit 2; {''cases'': 500,
+      ''FAIL'': 0, ''WARN'': 500, ''PASS'': 0, ''stage'': ''S1'', ''stage_accepted'':
+      False}'
+  A2:
+    status: partial
+    check: 'python3 code/evaluation/accept.py --stage S1: exit 2; {''cases'': 500,
+      ''FAIL'': 0, ''WARN'': 500, ''PASS'': 0, ''stage'': ''S1'', ''stage_accepted'':
+      False}; 500-row order checked at runtime'
+  A3:
+    status: partial
+    check: structured pairs/native refs checked; arbitrary rationale IDs incomplete
+  A4:
+    status: partial
+    check: structured caps/eligibility/accounting checked; free-text requirements
+      unresolved
+  A5:
+    status: tested
+    check: pytest test_all_case_mutations.py future reports on all 500
+  A6:
+    status: partial
+    check: all-case pending mutation; complete gap taxonomy not implemented
+  A7:
+    status: blocked
+    check: creative/test request interpretation not integrated
+  A8:
+    status: partial
+    check: emitted native evidence IDs resolved; recipes not fully claim-replayed
+  A9:
+    status: partial
+    check: request regex canary only; not general semantic injection defense
+  A10:
+    status: partial
+    check: offline 500 rows flagged; actual API-outage transport path untested
+  A11:
+    status: blocked
+    check: reader conflict queue not implemented
+  A12:
+    status: blocked
+    check: resolver not integrated
+  A13:
+    status: blocked
+    check: no model-assisted ablation measured
+  A14:
+    status: reported
+    check: tools/h1_probe.py per-case field and evidence differences
+  A15:
+    status: tested
+    check: AST evaluator import-separation test
+  A16:
+    status: tested
+    check: 'python3 code/evaluation/selftest.py: exit 0; {''clean_errors'': [], ''detected'':
+      7, ''injected'': 7, ''all_caught'': True}'
+    limit: Coverage is limited to the injected fixture faults.
+  A17:
+    status: partial
+    check: placeholder renderer unit test; no actual LLM narration path
+  A18:
+    status: partial
+    check: actual offline run ledger report; paid-run reporting untested
+  A19:
+    status: blocked
+    check: 'python3 code/tools/preflight.py: exit 2; submission_ready=False'
+  A20:
+    status: partial
+    check: one extracted frame; full media cache/vision and manual review incomplete
+fixtures:
+  exit: 0
+  summary: 18/18 fixture checks passed

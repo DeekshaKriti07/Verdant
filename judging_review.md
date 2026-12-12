@@ -21,7 +21,7 @@ Reviewed run: `20261212T180846Z-0b5b2528`. CSV SHA-256: `18cc0dc972ddceedec3084c
 | Case 121, treatment content | The treatment gives buyers a specific size cue earlier. Keep offer and placement fixed. The $60 test fits the $62 post-rollout balance. | Budget arithmetic passes. The treatment uses generic opening-copy language without a size cue. | Generate a concrete wording or scene from the request and control creative. Require reviewers to check that the proposed change answers the client's question. |
 | Counterfactual, causal overreach | The audit flags a fabricated claim that the opening alone caused the entire improvement. | The audit reports no hard error after the claim is inserted. | Check causal language against the comparison's assignment design and controlled variables. Verify detection against both causal-overreach and clean descriptive controls. |
 
-Run `python judging_fixtures.py /path/to/Verdant` with the checkout, its dependencies, and a matching `code.zip` and `output.csv` in its root. The fixture runner reads the submission and mutates copied rows in memory.
+Run `python judging_fixtures.py /path/to/Verdant` with the checkout, its dependencies, and a matching `code.zip` and `output.csv` in its root. The default fixture command reads the run manifest directly. Use `--archive PATH` to verify a specific packaged draft. The fixture runner reads the submission and mutates copied rows in memory.
 
 The implementation following this review addresses all three findings. The signed-term fixture verifies the two dated values, the proposed-test fixture checks the requested cue, and the causal fixture now includes both the original mutation and a recorded comparison where multiple attributes varied.
 

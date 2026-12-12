@@ -8,6 +8,20 @@ from functools import lru_cache
 from PIL import Image
 
 
+@lru_cache(maxsize=128)
+def decode_frame(path, timestamp_ms):
+    ffmpeg = shutil.which('ffmpeg')
+    if ffmpeg is None:
+        import imageio_ffmpeg
+        ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+    return subprocess.run(
+        [ffmpeg, '-nostdin', '-loglevel', 'error', '-ss', str(timestamp_ms / 1000),
+         '-i', str(path), '-frames:v', '1', '-threads', '1', '-f', 'image2pipe',
+         '-vcodec', 'png', 'pipe:1'],
+        check=True, capture_output=True, timeout=15,
+    ).stdout
+
+
 @lru_cache(maxsize=256)
 def inspect_asset(path, timestamp_ms=None):
     try:
@@ -17,20 +31,11 @@ def inspect_asset(path, timestamp_ms=None):
             with Image.open(io.BytesIO(payload)) as image:
                 image.load()
                 return {'sha256': digest, 'format': image.format, 'size': list(image.size)}
-        ffmpeg = shutil.which('ffmpeg')
-        if ffmpeg is None:
-            import imageio_ffmpeg
-            ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
-        frame = subprocess.run(
-            [ffmpeg, '-nostdin', '-loglevel', 'error', '-ss', str(timestamp_ms / 1000),
-             '-i', str(path), '-frames:v', '1', '-threads', '1', '-f', 'image2pipe',
-             '-vcodec', 'png', 'pipe:1'],
-            check=True, capture_output=True, timeout=15,
-        )
-        with Image.open(io.BytesIO(frame.stdout)) as image:
+        frame = decode_frame(path, timestamp_ms)
+        with Image.open(io.BytesIO(frame)) as image:
             image.load()
             return {
-                'sha256': digest, 'frame_sha256': hashlib.sha256(frame.stdout).hexdigest(),
+                'sha256': digest, 'frame_sha256': hashlib.sha256(frame).hexdigest(),
                 'timestamp_ms': timestamp_ms, 'size': list(image.size),
             }
     except (ImportError, OSError, subprocess.SubprocessError, ValueError):
@@ -44,16 +49,18 @@ def inspect_media(root, ad, deliveries, segments, ledger):
         path = (root / 'dataset' / raw_path.strip()).resolve()
         if not path.is_relative_to(media_root):
             continue
-        segment = None
+        samples = [(None, None)]
         if path.suffix.lower() in {'.mp4', '.webm', '.mov'}:
-            candidates = [s for s in segments if s['delivery_id'] in deliveries]
-            if candidates:
-                segment = min(candidates, key=lambda s: (s['segment_start_ms'], s['segment_report_id']))
-            timestamp = segment['segment_start_ms'] if segment else 0
-        else:
-            timestamp = None
-        evidence = inspect_asset(path, timestamp)
-        if evidence:
+            candidates = sorted((s for s in segments if s['delivery_id'] in deliveries),
+                                key=lambda s: (s['segment_start_ms'], s['segment_report_id']))
+            boundaries = {}
+            for segment in candidates:
+                boundaries.setdefault(segment['segment_start_ms'], segment)
+            samples = list(boundaries.items())[:2] or [(0, None)]
+        for timestamp, segment in samples:
+            evidence = inspect_asset(path, timestamp)
+            if not evidence:
+                continue
             observations.append({'asset': raw_path, 'carousel_position': position, **evidence})
             if segment:
                 source = segment['segment_report_id']

@@ -49,7 +49,7 @@ def main():
         if 'runs' in path.relative_to(ROOT/'code').parts and path.name!='latest.json' and not path.is_relative_to(run):continue
         if path.suffix in ('.py','.md','.json','.jsonl','.yaml','.txt'):
             text=path.read_text(errors='replace')
-            if re.search(r'(?:xai-|sk-)[A-Za-z0-9_-]{25,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----',text):errors.append('possible secret in '+str(path.relative_to(ROOT)))
+            if re.search(r'(?:gsk_|xai-|sk-)[A-Za-z0-9_-]{25,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----',text):errors.append('possible secret in '+str(path.relative_to(ROOT)))
         sources.append(path)
     archive=ROOT/'code.zip'
     if a.package_draft and not errors:

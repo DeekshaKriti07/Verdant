@@ -145,9 +145,19 @@ def citation_supported(source_id, detail, record):
     return detail == expected
 
 
-def audit_case(r,row,raw):
+def audit_case(r,row,raw,details=None):
     r = dict(r, question=authorized_prefix(r['question']))
-    errors=[];warnings=['Free-text contract, semantic creative grounding and independent model judgment remain unverified.']
+    if details is None:
+        details = {'evidence_ids': [], 'metrics': [], 'checks': []}
+    errors = []
+    warnings = ['Independent semantic judgment was not run for this offline verdict.']
+    if r['objective'] == 'net_value':
+        warnings.append('Free-text economic completeness needs review for this net-value request.')
+    if row['creative_recommendations_json']:
+        warnings.append('Creative wording needs manual semantic review.')
+    if any(c['status'] == 'proposed' and c.get('fits_deadline') is None for c in row['comparisons_json']):
+        warnings.append('A proposed test has no computed deadline fit.')
+    details['checks'].append('case scope and cutoff lookup, citation details, budget conservation')
     def check(ok,message):
         if not ok:errors.append(message)
     try:
@@ -174,8 +184,10 @@ def audit_case(r,row,raw):
             source_id = ref.get('source_id')
             check(source_id in lookup, 'Evidence: source absent/foreign/future ' + str(source_id))
             if source_id in lookup:
-                check(citation_supported(source_id, ref['detail'], lookup[source_id]),
-                      'Evidence: citation detail disagrees with source ' + source_id)
+                supported = citation_supported(source_id, ref['detail'], lookup[source_id])
+                check(supported, 'Evidence: citation detail disagrees with source ' + source_id)
+                if supported:
+                    details['evidence_ids'].append(source_id)
         bounds = routing_bounds(r)
         if bounds:
             best, worst, extra = bounds
@@ -199,6 +211,7 @@ def audit_case(r,row,raw):
         check(len(metrics)==len(row['decision_metrics_json']),'Reasoning: duplicate metric pair')
         expected_pairs={(d['ad_id'],d['scope_id']) for d in deliveries.values() if scopes[d['scope_id']]['eligible']==1}
         check(set(metrics)==expected_pairs,'Evidence: metric-pair coverage')
+        details['checks'].append('eligible pairs, report-window status, spend and outcome recomputation, funding limits')
         for pair,m in metrics.items():
             ad,sid=pair
             check(ad in ads and sid in scopes,'Evidence: foreign metric pair')
@@ -206,6 +219,12 @@ def audit_case(r,row,raw):
             value, rate, spend, count, closed, meets, outcome_closed, _ = recompute(
                 r, raw, pool, deliveries, ad, sid, contribution, bookings,
             )
+            details['metrics'].append({'pair': f'{ad}@{sid}', 'spend_usd': round(spend, 2),
+                                       'outcomes': count, 'primary': round(value, 2) if value is not None else None,
+                                       'secondary_pct': round(rate, 2) if rate is not None else None,
+                                       'secondary_meets_limit': meets})
+            if not closed:
+                warnings.append(f'{ad}@{sid}: secondary window is unresolved.')
             for actual,expected,label in [(m['primary']['value'],value,'primary'),(m['secondary']['value'],rate,'secondary'),(m.get('spend_usd'),spend,'spend'),(m.get('qualifying_outcomes'),count,'outcomes')]:
                 check((actual is None and expected is None) or (actual is not None and expected is not None and abs(actual-round(expected,2))<=.011),'Reasoning: '+label+' recompute '+ad+'@'+sid)
             check(m['secondary'].get('meets_limit') is meets,'Reasoning: tri-state limit')
@@ -222,6 +241,8 @@ def audit_case(r,row,raw):
         for pair in by_pair:check(pair in metrics,'Evidence: funded pair lacks metric')
         causal_context = False
         multivariate = False
+        if row['comparisons_json']:
+            details['checks'].append('comparison identity, catalog changes, arm figures or proposed test costs')
         for c in row['comparisons_json']:
             try:
                 changed, expected_varied, expected_fixed = comparison_attributes(c, designs, ads, scopes, deliveries)
@@ -274,26 +295,28 @@ def main():
     raw=load_raw(ROOT);verdicts=[]
     for i,r in enumerate(requests):
         errors=list(global_errors)
+        details = {'evidence_ids': [], 'metrics': [], 'checks': ['CSV row identity, order and manifest hash']}
         try:
             row=dict(rows[i])
             for key in COLUMNS:
                 if key.endswith('_json'):
                     row[key]=json.loads(row[key]);assert isinstance(row[key],list)
             row['unallocated_budget_usd']=float(row['unallocated_budget_usd'])
-            e,w=audit_case(r,row,raw);errors+=e
+            e,w=audit_case(r,row,raw,details);errors+=e
         except Exception as exc:errors.append('Schema/read failure '+str(exc));w=[]
-        verdicts.append({'case_id':r['case_id'],'verdict':'FAIL' if errors else 'WARN','errors':errors,'warnings':w})
+        verdicts.append({'case_id':r['case_id'],'verdict':'FAIL' if errors else 'WARN','errors':errors,'warnings':w,**details})
     (run/'verdicts.json').write_text(json.dumps(verdicts,indent=2)+'\n')
-    lines=['# VERDANT evaluation — provisional offline baseline','',f"Run: `{manifest['run_id']}`",'', 'No full-stage ACCEPT: all non-failing cases are WARN because model-assisted requirements remain unverified.','', '| Case | Verdict | Evidence | Reasoning | Decision |','|---|---|---|---|---|']
-    for v in verdicts:
-        groups=[]
-        for prefix in ('Evidence','Reasoning','Decision'):
-            group=[e.replace('|','/') for e in v['errors'] if e.startswith(prefix)]
-            groups.append('; '.join(group) if group else 'Implemented checks found no violation; semantic completeness unverified')
-        other=[e for e in v['errors'] if not e.startswith(('Evidence','Reasoning','Decision'))]
-        if other:groups[0]+='; '+'; '.join(other)
-        lines.append('| '+v['case_id']+' | '+v['verdict']+' | '+' | '.join(groups)+' |')
-    lines+=['','## Decision Delta','No model-assisted delta measured: no Contract reader, resolver or anomaly model ran.','', '## Failure taxonomy','Raw errors are stored in the run verdicts.json. WARN covers unresolved request semantics, creative interpretation, media, test pricing/deadlines and independent model judgment.','', '## Bugs found and fixes','The checkout runtime rejected read-only ATTACH paths until URI handling was enabled. A/B findings now use recorded arm deliveries, and priced test estimates are checked separately from rollout budget.','', '## Coverage exclusions','No full mutation suite, blind gold, calibrated different-family judge, LLM ablation, hindsight or full acceptance gates. Do not interpret no detected hard violation as truth or completion.']
+    lines = ['# VERDANT evaluation — offline evidence audit', '', f"Run: `{manifest['run_id']}`"]
+    for verdict in verdicts:
+        lines.extend([
+            '', f"## {verdict['case_id']} — {verdict['verdict']}",
+            '', '- Checks run: ' + '; '.join(verdict['checks']),
+            '- Verified evidence IDs: ' + (', '.join(verdict['evidence_ids']) or 'none'),
+            '- Recomputed metrics: `' + json.dumps(verdict['metrics'], separators=(',', ':')) + '`',
+            '- WARN reasons: ' + ' '.join(dict.fromkeys(verdict['warnings'])),
+        ])
+        lines.extend('- FAIL: ' + error for error in verdict['errors'])
+    lines.extend(['', '## Decision Delta', '', 'This offline run has no measured model-assisted delta.'])
     (ROOT/'code/evaluation/evaluation.md').write_text('\n'.join(lines)+'\n')
     fails=sum(v['verdict']=='FAIL' for v in verdicts)
     print(json.dumps({'cases':len(verdicts),'FAIL':fails,'WARN':len(verdicts)-fails,'PASS':0,'stage':a.stage,'stage_accepted':False}))

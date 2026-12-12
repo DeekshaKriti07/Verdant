@@ -56,10 +56,16 @@ The default scored run uses zero model calls. To trial model-assisted test
 design, supply `--model-config /path/to/config.json` and a separate
 `--requests` CSV of at most 10 sample cases. The JSON accepts `provider`,
 `base_url`, `bulk_model`, `strong_model`, and `approved`. The provider key is
-read from `XAI_API_KEY`. Use `--output sample-output.csv --no-evaluate` to keep
-the scored CSV and evaluation reports intact. The model selects one supported
-variable; code handles budget, limits, scope, and fallback. The test suite uses
-a stub client. Live model behavior remains unverified.
+read from `GROQ_API_KEY` in the environment or the Git-ignored repository-root `.env`.
+List accessible Groq models with `python3 code/tools/list_models.py` before
+choosing a model. Use `--output sample-output.csv --no-evaluate` to keep the scored
+CSV and evaluation reports intact. The model selects one supported variable;
+code handles budget, limits, scope, and fallback.
+
+The inference client allows up to two concurrent operations. It retries HTTP
+429 and timeouts up to three times, following `Retry-After` when present or
+using exponential backoff with jitter. Retries stay on the selected model.
+Failed attempts append sanitized metadata to the run's `failures.jsonl`.
 
 ## Inspect and test
 
@@ -111,3 +117,24 @@ mutation matrix, request-content completeness, checkpointed paid run/cost cap,
 independent fresh-context Judge, all acceptance gates and operator final sign-off.
 The hosted session export must be supplied through the tool's supported export
 once the session closes. No code.zip or 500-row CSV establishes completion alone.
+
+## Groq Contract study and fixture build order
+
+Use `python3 code/tools/contract_study.py --cohort pilot` for a no-network
+10-case estimate. `--cohort samples` and `--cohort net_value` estimate the
+37 sample and 52 scored net-value requests, respectively. Once authorized,
+`--approve-live` executes the selected study, and a full cohort additionally
+requires `--approve-full-cohort`. Keep the Groq key in the environment or root
+`.env`. The study writes per-field agreement, disagreements, token usage and
+a conservative review queue under its own run directory. Retrieval and strict
+extraction are separate calls. The adjudicator and different-family judge
+review disagreements without applying unverified figures.
+
+Build a fresh draft with `python3 code/main.py`, then run
+`python3 judging_fixtures.py .`. The fixtures read the current run manifest and
+need no archive. For packaging, run `python3 code/tools/preflight.py --package-draft`
+and pass the emitted archive path to `python3 judging_fixtures.py . --archive PATH`
+to verify its manifest and verdicts against the CSV. Preflight exit 2 denotes an
+unaccepted draft, even when packaging succeeds. Use
+`python3 code/tools/refresh_gates.py` after a scored run to refresh bounded
+checks with command evidence. It never promotes stage acceptance.
