@@ -54,6 +54,10 @@ class Creative(Schema):
     reference:str
 
 class Comparison(Schema):
+    control_ad_id: str | None = None
+    scope_id: str | None = None
+    treatment_overrides: dict[str, str] | None = None
+    minimum_observations_per_arm: int | None = None
     status:Literal['analyzed','proposed']
     comparison_id:str|None
     arms:list[str]

@@ -63,7 +63,7 @@ def main():
                 if required not in z.namelist():errors.append('archive missing '+required)
             if any(n.startswith(('dataset/','.git/','.venv/')) or n.endswith('.zip') for n in z.namelist()):errors.append('forbidden archive members')
     result={'run_id':m['run_id'],'rows':len(rows),'local_artifact_errors':errors,'draft_archive':str(archive) if a.package_draft and not errors else None,'submission_ready':False,
-        'blockers':['live model and semantic requirements unverified','all cases WARN','selftest narrative blind spot','full session export missing','blind gold not supplied','operator final acceptance pending']}
+        'blockers':['live model and semantic requirements unverified','all cases WARN','full session export missing','blind gold not supplied','operator final acceptance pending']}
     (ROOT/'code/evaluation/preflight.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
     return 1 if errors else 2
 if __name__=='__main__':raise SystemExit(main())

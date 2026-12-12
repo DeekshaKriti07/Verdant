@@ -56,6 +56,16 @@ def test_unavailable_media_choice_falls_back():
     assert drafted['fits_budget'] is False
     assert trace['status'] == 'fallback'
 
+    capsule = TestCapsule()
+    capsule.request = dict(capsule.request, question=(
+        'Propose a test that gives buyers a size cue earlier. Require at least 75 observations per arm.'
+    ))
+    sized = proposal(capsule, [], 59, Ledger())
+    assert 'size cue' in sized['arms'][1]
+    assert sized['minimum_observations_per_arm'] == 75
+    assert 'both arms reach 75 observations' in sized['decision_rule']
+
+
 
 def test_local_image_is_decoded_and_fingerprinted(tmp_path: Path):
     path = tmp_path / 'image.png'

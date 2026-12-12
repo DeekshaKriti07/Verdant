@@ -5,6 +5,55 @@ from datetime import date,timedelta
 from pathlib import Path
 import pandas as pd
 ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'code'))
+from contribution_terms import read_contributions
+
+CATALOG = {'copy': 'ad_copy', 'CTA': 'cta', 'media': 'media_path'}
+DIMENSIONS = ('country', 'region', 'audience', 'platform', 'channel', 'device', 'os', 'language', 'age_band')
+PROPOSED_AXES = {'opening copy': 'copy', 'CTA label': 'CTA', 'image crop': 'media', 'video opening': 'media'}
+CAUSAL_LANGUAGE = re.compile(
+    r'\b(?:caused|causes|causal effect|solely responsible|attribut(?:e|es|ed|able)\s+(?:[\w -]+\s+)?to|'
+    r'(?:alone|only)\s+(?:drove|led to|produced|improved)|(?:drove|led to|produced)\s+(?:all|the entire))\b',
+    re.I,
+)
+
+
+def catalog_attributes(ad, scope):
+    return {**{key: ad[field] for key, field in CATALOG.items()},
+            **{key: scope[key] for key in DIMENSIONS}}
+
+
+def comparison_attributes(comparison, designs, ads, scopes, deliveries):
+    if comparison['status'] == 'analyzed':
+        rows = designs.get(comparison['comparison_id'], [])
+        attributes = [catalog_attributes(ads[d['ad_id']], scopes[d['scope_id']])
+                      for record in rows if (d := deliveries.get(record['delivery_id']))]
+        if len(attributes) < 2:
+            raise ValueError('missing recorded comparisons')
+        fixed = {k for k in attributes[0] if len({a[k] for a in attributes}) == 1}
+        varied = set(attributes[0]) - fixed
+        return varied, varied or {'assigned cohorts'}, fixed
+
+    ad_id, scope_id = comparison.get('control_ad_id'), comparison.get('scope_id')
+    if ad_id not in ads or scope_id not in scopes or scopes[scope_id]['eligible'] != 1:
+        raise ValueError('invalid proposed control or scope')
+    if not any(d['ad_id'] == ad_id and d['scope_id'] == scope_id for d in deliveries.values()):
+        raise ValueError('proposed control was never delivered in scope')
+    control = catalog_attributes(ads[ad_id], scopes[scope_id])
+    overrides = comparison.get('treatment_overrides')
+    if not overrides or set(overrides) - CATALOG.keys():
+        raise ValueError('missing or unknown proposed catalog changes')
+    treatment = {**control, **overrides}
+    varied = {key for key in control if control[key] != treatment[key]}
+    choices = comparison['varied']
+    if len(choices) != 1 or {PROPOSED_AXES.get(choices[0])} != varied:
+        raise ValueError('proposed variable disagrees with catalog treatment')
+    if len(comparison['arms']) != 2 or comparison['arms'][1] != next(iter(overrides.values())):
+        raise ValueError('treatment text disagrees with catalog treatment')
+    fixed = {'offer', 'audience', 'placement', 'dates', 'equal arm spend'}
+    fixed.update(label for axis, label in (('CTA', 'CTA label'), ('copy', 'copy'), ('media', 'media')) if axis not in varied)
+    return varied, set(choices), fixed
+
 COLUMNS=['case_id','allocations_json','unallocated_budget_usd','decision_metrics_json','creative_recommendations_json','comparisons_json','evidence_refs_json','rationale']
 
 def load_raw(root):
@@ -27,6 +76,8 @@ def audit_case(r,row,raw):
         deliveries={d['delivery_id']:d for d in records(ds)}
         lookup={r['case_id']:r,**scopes,**ads,**deliveries}
         allowed_comparisons={}
+        designs=defaultdict(list)
+        contribution=read_contributions(r['question'], r['as_of']) if r['objective']=='net_value' else {}
         for name,key in [('outcome_reports','report_id'),('secondary_reports','report_id'),('ad_limits','limit_id'),('video_segment_metrics','segment_report_id'),('ab_tests','comparison_id')]:
             frame=raw[name]
             mask=frame.scope_id.isin(scopes) if name=='ad_limits' else frame.delivery_id.isin(deliveries)
@@ -34,7 +85,9 @@ def audit_case(r,row,raw):
             if name=='ad_limits':frame=frame[frame.effective_on<=r['as_of']]
             for rec in records(frame):
                 lookup[rec[key]]=rec
-                if name=='ab_tests':allowed_comparisons.setdefault(rec['comparison_id'],set()).add(rec['arm_id'])
+                if name=='ab_tests':
+                    allowed_comparisons.setdefault(rec['comparison_id'],set()).add(rec['arm_id'])
+                    designs[rec['comparison_id']].append(rec)
         for ref in row['evidence_refs_json']:check(ref.get('source_id') in lookup,'Evidence: source absent/foreign/future '+str(ref.get('source_id')))
         by_scope=defaultdict(float);by_pair=defaultdict(float)
         for a in row['allocations_json']:
@@ -66,6 +119,7 @@ def audit_case(r,row,raw):
             if count is not None:
                 if r['objective']=='cost_per_outcome':value=spend/count if count else None
                 elif r['objective']=='max_confirmed_outcomes':value=count
+                elif ad in contribution:value=count*float(contribution[ad][0])-spend
                 elif r['outcome_value_usd'].strip():value=count*(float(r['outcome_value_usd'])-float(r['incentive_cost_usd'] or 0))-spend
             rate=100*sum(x['numerator'] for x in ss)/sum(x['denominator'] for x in ss) if sc else None
             closed=sc and all((not x['settles_on'] or x['settles_on']<=r['as_of']) and date.fromisoformat(deliveries[x['delivery_id']]['delivery_date'])+timedelta(days=int(x['window_days']))<=date.fromisoformat(r['as_of']) for x in ss)
@@ -84,7 +138,23 @@ def audit_case(r,row,raw):
                     if lim['max_spend_usd'] is not None:check(by_pair[pair]<=lim['max_spend_usd']+.011,'Decision: ad/scope cap')
                     if lim['remaining_capacity'] is not None:check(count is not None and count>0 and by_pair[pair]<=lim['remaining_capacity']*spend/count+.011,'Decision: capacity cap')
         for pair in by_pair:check(pair in metrics,'Evidence: funded pair lacks metric')
+        causal_context = False
+        multivariate = False
         for c in row['comparisons_json']:
+            try:
+                changed, expected_varied, expected_fixed = comparison_attributes(c, designs, ads, scopes, deliveries)
+            except (ValueError, KeyError) as exc:
+                errors.append(f'Reasoning: comparison catalog verification: {exc}')
+            else:
+                check(set(c['varied']) == expected_varied and set(c['held_fixed']) == expected_fixed,
+                      'Reasoning: varied or held_fixed disagrees with catalog')
+                causal_context |= c['status'] == 'analyzed' and len(changed) == 1
+                multivariate |= len(changed) > 1
+                for text in (c.get('finding'), c.get('decision_rule')):
+                    if text and CAUSAL_LANGUAGE.search(text):
+                        check(c['status'] == 'analyzed' and len(changed) == 1,
+                              'Reasoning: unsupported causal claim in comparison')
+
             if c['status']=='analyzed':check(c['comparison_id'] in allowed_comparisons and len(c['arms'])>=2 and set(c['arms'])==allowed_comparisons[c['comparison_id']],'Evidence: composite comparison-arm identity')
             if c['status']=='proposed':
                 check(c['comparison_id'] is None and bool(c.get('decision_rule')),'Reasoning: proposed comparison schema')
@@ -97,6 +167,8 @@ def audit_case(r,row,raw):
                         per_arm = float(quoted_amounts[0].replace(',', ''))
                         fee = sum(float(amount.replace(',', '')) for amount in setup_costs)
                         check(abs(c['estimated_cost_usd'] - (2 * per_arm + fee)) < .01, 'Reasoning: priced test arithmetic')
+        if CAUSAL_LANGUAGE.search(row['rationale']):
+            check(causal_context and not multivariate, 'Reasoning: unsupported causal claim in rationale')
         for c in row['creative_recommendations_json']:
             check(c['ad_variant_id'] is None or c['ad_variant_id'] in ads,'Evidence: foreign creative ad')
             check(bool(c.get('reference')),'Reasoning: creative lacks reference')

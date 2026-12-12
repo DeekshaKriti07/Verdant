@@ -17,7 +17,7 @@ class Arm:
         return self.capsule.rows(table)
 
 
-def comparisons(cap, allocations, ledger):
+def comparisons(cap, allocations, ledger, contract=None):
     deliveries = {d['delivery_id']: d for d in cap.rows('delivery_report')}
     ads = {a['ad_id']: a for a in cap.rows('ads')}
     scopes = {s['scope_id']: s for s in cap.rows('case_scopes')}
@@ -37,7 +37,7 @@ def comparisons(cap, allocations, ledger):
             arm_deliveries = [deliveries[i] for i in ids]
             if any(d['ad_id'] not in ads or scopes[d['scope_id']]['eligible'] != 1 for d in arm_deliveries):
                 break
-            metrics = compute(Arm(cap, arm_deliveries), evidence)
+            metrics = compute(Arm(cap, arm_deliveries), evidence, contract)
             for metric in metrics:
                 scope_id = metric.scope.scope_id
                 ad = ads[metric.ad_variant_id]

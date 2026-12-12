@@ -84,7 +84,19 @@ def proposal(cap, allocations, left, ledger, client=None, brief=None, model_trac
         else:
             variable = choice.variable
             model_trace.update(status='selected', variable=variable)
+    # Reuse a concrete cue stated in the request when the treatment changes copy.
+    cue = re.search(r'\b(?:gives?|shows?|adds?|includes?)\s+(?:\w+\s+){0,4}?(?:a|an|the)\s+([\w -]+? cue)\b', question, re.I)
     treatment = options[variable]
+    if cue and variable == 'opening copy':
+        treatment = f'Show the {cue[1]} in the opening line'
+    minimum = re.search(
+        r'\b(?:at least|a minimum of)\s+([\d,]+)\s+'
+        r'(observations|qualifying outcomes|confirmed outcomes|viewers)\s+per arm\b',
+        question, re.I,
+    )
+    minimum_per_arm = int(minimum[1].replace(',', '')) if minimum else None
+    sample_gate = f' and both arms reach {minimum_per_arm} {minimum[2]}' if minimum else ''
+    axis = {'opening copy': 'copy', 'CTA label': 'CTA', 'image crop': 'media', 'video opening': 'media'}[variable]
     fixed = ['offer', 'audience', 'placement', 'dates', 'equal arm spend']
     if variable != 'CTA label':
         fixed.append('CTA label')
@@ -108,11 +120,15 @@ def proposal(cap, allocations, left, ledger, client=None, brief=None, model_trac
         'arms': [f'Control {control["ad_id"]}', treatment],
         'varied': [variable], 'held_fixed': fixed,
         'decision_rule': (
-            f'Randomize eligible viewers in {scope["scope_id"]}. Switch only after the reporting windows close '
-            f'and the treatment improves {request["objective"]} while meeting {request["secondary_metric"]} '
+            f'Randomize eligible viewers in {scope["scope_id"]}. Switch only after the reporting windows close'
+            f'{sample_gate} and the treatment improves {request["objective"]} while meeting {request["secondary_metric"]} '
             f'{request["secondary_operator"]} {request["secondary_limit_pct"]} percent. Otherwise retain the control.'
             + timing
         ),
+        'control_ad_id': control['ad_id'],
+        'scope_id': scope['scope_id'],
+        'treatment_overrides': {axis: treatment},
+        'minimum_observations_per_arm': minimum_per_arm,
         'estimated_cost_usd': float(cost) if cost is not None else None,
         'available_for_test_usd': left,
         'fits_budget': cost <= Decimal(str(left)) if cost is not None else None,

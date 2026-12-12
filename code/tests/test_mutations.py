@@ -71,3 +71,16 @@ def test_quote_verifier():
     assert verify_quote('minimum TEN','A minimum ten outcomes.')
     assert not verify_quote('','text')
     assert not verify_quote('eleven outcomes','ten outcomes')
+    from agent.contract import read_contract
+
+    request = {
+        'case_id': 'example', 'objective': 'net_value', 'as_of': '2026-12-16',
+        'question': (
+            'The signed contribution terms published and effective on 2026-12-15 '
+            'are -$12.50 per qualifying unit for ad_123 and $+4 for ad_456.'
+        ),
+    }
+    result = read_contract(request)
+    assert [term.value for term in result.overrides] == ['-12.50', '4']
+    assert all(term.quote == request['question'] for term in result.overrides)
+    assert not read_contract(dict(request, as_of='2026-12-14')).overrides

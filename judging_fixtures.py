@@ -45,7 +45,8 @@ def proposed(row):
     return next((c for c in row["comparisons_json"] if c["status"] == "proposed"), {})
 
 
-def audit_mutations(root, request, clean):
+def audit_mutations(root, requests, clean, rows):
+    request = requests[clean["case_id"]]
     spec = importlib.util.spec_from_file_location("verdant_evaluator", root / "code/evaluation/accept.py")
     evaluator = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(evaluator)
@@ -56,11 +57,24 @@ def audit_mutations(root, request, clean):
     fabricated["evidence_refs_json"].append({"source_id": "fixture_future_report", "detail": "Unverified outcome"})
     causal = deepcopy(clean)
     causal["rationale"] += " The opening alone caused the entire improvement."
+    comparison_row = deepcopy(next(row for row in rows if any(
+        c['status'] == 'analyzed' and len(c['varied']) > 1 for c in row['comparisons_json']
+    )))
+    comparison = next(c for c in comparison_row['comparisons_json']
+                      if c['status'] == 'analyzed' and len(c['varied']) > 1)
+    comparison['finding'] += ' The copy alone caused the improvement.'
+    comparison['varied'] = ['copy']
+    multivariate_errors, _ = evaluator.audit_case(requests[comparison_row["case_id"]], comparison_row, raw)
+    causal_errors, _ = evaluator.audit_case(request, causal, raw)
+    print(f"Original causal mutation {clean['case_id']}: {causal_errors}")
+    print(f"Masked multivariate mutation {comparison_row['case_id']}: {multivariate_errors}")
     return [
         ("clean evaluator control", not evaluator.audit_case(request, clean, raw)[0]),
         ("foreign scope rejected", any("foreign allocation" in e for e in evaluator.audit_case(request, bad_scope, raw)[0])),
         ("fabricated evidence rejected", any("fixture_future_report" in e for e in evaluator.audit_case(request, fabricated, raw)[0])),
-        ("unsupported causal claim rejected", bool(evaluator.audit_case(request, causal, raw)[0])),
+        ("unsupported causal claim rejected", any("unsupported causal claim in rationale" in error for error in causal_errors)
+         and any("unsupported causal claim in comparison" in error for error in multivariate_errors)
+         and any("disagrees with catalog" in error for error in multivariate_errors)),
     ]
 
 
@@ -104,7 +118,7 @@ def main():
          metric(by_id["case_36"], "ad_09", "scope_1379").get("primary", {}).get("value") == 4819.36
          and metric(by_id["case_36"], "ad_11", "scope_1379").get("primary", {}).get("value") == 4259.36),
     ]
-    checks.extend(audit_mutations(root, request_by_id["case_37"], by_id["case_37"]))
+    checks.extend(audit_mutations(root, request_by_id, by_id["case_37"], rows))
     for name, passed in checks:
         print(f"{'PASS' if passed else 'FAIL'}  {name}")
     print(f"{sum(passed for _, passed in checks)}/{len(checks)} fixture checks passed")

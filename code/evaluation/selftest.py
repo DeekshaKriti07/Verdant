@@ -25,7 +25,7 @@ def main():
     for name,mutated in mutations.items():
         errors,_=audit_case(request,mutated,raw);detected=bool(errors)
         results.append({'fault':name,'detected':detected,'errors':errors});lines.append(f'| {name} | {detected} | '+('; '.join(errors).replace('|','/') or 'BLIND SPOT')+' |')
-    lines+=['',f'Unmodified row hard-check errors: {len(clean_errors)}','Rationale causal-overreach requires semantic audit; no model judge ran. This self-test is incomplete relative to A16.']
+    lines+=['',f'Unmodified row hard-check errors: {len(clean_errors)}','The causal-language guard covers the injected claim. These mutations do not establish coverage of every semantic claim.']
     (ROOT/'code/evaluation/selftest.md').write_text('\n'.join(lines)+'\n');(run/'selftest.json').write_text(json.dumps(results,indent=2)+'\n')
     print(json.dumps({'clean_errors':clean_errors,'detected':sum(r['detected'] for r in results),'injected':len(results),'all_caught':all(r['detected'] for r in results)}))
 if __name__=='__main__':main()

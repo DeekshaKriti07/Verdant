@@ -13,7 +13,9 @@ def latest(rows,key):
 
 def settled(row,cutoff):return row.get('settles_on') is None or row['settles_on']<=cutoff
 
-def compute(cap,ledger):
+def compute(cap,ledger,contract=None):
+    contribution = {o.field.removeprefix('net_contribution_per_unit.'): Decimal(o.value)
+                    for o in contract.overrides} if contract else {}
     r=cap.request;cutoff=r['as_of'];ads={a['ad_id']:a for a in cap.rows('ads')}
     scopes={s['scope_id']:s for s in cap.rows('case_scopes')}
     outcomes=latest([o for o in cap.rows('outcome_reports') if o['event']==r['success_event'] and o['stage']=='outcome'],lambda o:o['delivery_id'])
@@ -40,6 +42,8 @@ def compute(cap,ledger):
         if count is not None:
             if name=='cost_per_outcome':value=float(spend/count) if count>0 else None
             elif name=='max_confirmed_outcomes':value=count;unit='count'
+            elif name=='net_value' and ad_id in contribution:
+                value=float(Decimal(count)*contribution[ad_id]-spend)
             elif name=='net_value' and r['outcome_value_usd'].strip():
                 value=float(Decimal(count)*(Decimal(r['outcome_value_usd'])-Decimal(r['incentive_cost_usd'] or '0'))-spend)
             else:gaps.append('contract value terms unresolved')
@@ -53,7 +57,8 @@ def compute(cap,ledger):
             primary=Metric(name=name,value=round(value,2) if value is not None else None,unit=unit,status=pstatus),
             secondary=Secondary(numerator=n,denominator=den,name=r['secondary_metric'],value=round(rate,2) if rate is not None else None,unit='percent',status=sstatus,operator=op,limit=limit,meets_limit=meets))
         recipe=Recipe(ad_id=ad_id,scope_id=scope_id,deliveries=[d['delivery_id'] for d in deliveries],outcome_reports=[o['report_id'] for o in os if o],secondary_reports=[s['report_id'] for s in ss if s],spend_usd=float(spend),outcomes=count,numerator=n,denominator=den,
-            formulas={'cost_per_outcome':'sum(spend) / sum(outcome_count)','secondary':'100 * sum(numerator) / sum(denominator)','net_value':'sum(outcome_count) * (outcome_value - incentive_cost) - sum(spend)'},gaps=gaps)
+            formulas={'cost_per_outcome':'sum(spend) / sum(outcome_count)','secondary':'100 * sum(numerator) / sum(denominator)','net_value':('sum(outcome_count) * signed_net_contribution_per_unit - sum(spend)'
+                         if ad_id in contribution else 'sum(outcome_count) * (outcome_value - incentive_cost) - sum(spend)')},gaps=gaps)
         ledger.recipes.append(recipe.model_dump())
         for d in deliveries:ledger.cite(d['delivery_id'],'Delivery input: '+str(d['spend_usd'])+' USD; '+d['ad_id']+' @ '+scope_id)
         for o in os:
