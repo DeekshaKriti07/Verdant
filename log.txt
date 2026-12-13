@@ -477,3 +477,35 @@ Context:
 tool=ChatGPT Work / Codex
 model=exact runtime identifier unavailable
 Worktree: verdant-regression. All 35 tests passed; audit still NOT READY. Operator intends submission, but required artifacts and live evidence remain incomplete.
+
+## [2026-12-13T04:19:35.513858+00:00] Fix hardwired WARN verdicts and bind semantic judge responses
+
+User Prompt:
+fix it now
+
+Agent Response Summary:
+Found and repaired a code-level gap: accept.py hardcoded every error-free case to WARN and had no path to validate a live judge result. Added an optional, independently modeled semantic judge stage and response provenance verification. This is not evidence of a live judge run. The unavailable Groq credential still prevents the remaining live fixtures and model-authored treatment. Continuing the operator's earlier push-everything request with the verified code correction; no submission upload.
+
+Actions:
+- Added --semantic-judge, requiring explicit model approval, Free tier, quota enforcement and a configured different model family. It is disabled by default and makes no automatic live call.
+- Added versioned semantic_judge.v1.txt and a case-scoped source packet; judgments do not change plans.
+- Added parsed_response_sha256 to actual call records and bound each judgment to its exact row hash, case identity, configured model and prompt hash.
+- Evaluator rejects stale, foreign, malformed, same-family and unmetered judgment records. A verified judge PASS can only promote a case with no deterministic errors or specific open review warnings. A judge cannot suppress cap failures or reader conflicts.
+- pytest: 40 passed in 12.74s. Transport and adversarial binding controls use explicitly synthetic responses and no network.
+- accept.py exit 0: 500 cases, 0 FAIL / 500 WARN / 0 PASS. No live response exists in the actual run, so no verdict was promoted.
+- audit_all.py exit 1: 41 pass / 2 warn / 1 fail / 5 blockers. Immutable audit/package scripts are unchanged.
+- Rechecked Groq credential availability=False and genuine local Codex exports=0. No key content was printed.
+- Remaining size-cue fixture is still FAIL; four live checks remain SKIP. No filler treatment, fake model output, blind gold or session export was manufactured. No archives created through a bypass.
+
+Correction Record:
+case_id=all; field=evaluator verdict; expected=PASS possible only after deterministic checks and a verified independent judge PASS, WARN for specific open reasons; actual=hardcoded WARN even if a judge might later run; hypothesis=offline baseline evaluator never integrated judgment records; minimal change=optional metered judge stage, parsed response and output-row hash binding, guarded verdict finalization; re-check conditions=synthetic valid control reaches PASS, stale/forged/unmetered/same-family/foreign controls FAIL, real deterministic errors remain FAIL and review gaps remain WARN. These mechanics pass offline tests; live effectiveness and calibration remain unverified.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+Worktree: verdant-regression. Summarized interaction; genuine raw session export remains unavailable. Previously published main: b88faea531669ef7a5cfa8ba219ab07d8f0e1d4d. Readiness remains false.
+
+Verification addendum for this interaction: final code tests 40 passed in 13.72s. Immutable audit rerun exit 1: 41 pass, 2 warn, 1 fail, 5 blockers. refresh_gates.py exit 1; self-test detects 7/7 injected faults, fixtures now truthfully recorded as 21/26 passed instead of stale 18/18. Output SHA-256 remains 92cd338cc31988eaceade0d717865b978874cb31bf2b95d6e602f7e15a854653. Publishing this correction under the preceding explicit push-everything instruction. This addendum records authorization and measured results, not an unverified publication success.
+
+Correction Record:
+case_id=gate manifest; field=fixtures summary in acceptance.yaml; expected=current command results; actual=stale 18/18; hypothesis=gate refresh was not invoked after fixture additions; minimal change=run refresh_gates.py without altering its checks; re-check conditions=exit 1, fixture summary 21/26, A16 evidence 7/7 injected faults caught, A19 remains blocked.

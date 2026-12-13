@@ -21,7 +21,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_38, delivery_814, outcome-report_1628, secondary-report_883, scope_329, delivery_815, outcome-report_1630, secondary-report_884
 - Recomputed metrics: `[{"pair":"ad_67@scope_329","spend_usd":1007.36,"outcomes":384,"primary":2.62,"secondary_pct":8.0,"secondary_meets_limit":true},{"pair":"ad_68@scope_329","spend_usd":1007.36,"outcomes":304,"primary":3.31,"secondary_pct":6.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_67@scope_329 Open review: REVIEW_PENDING:ad_68@scope_329
 
 ## case_41 — WARN
 
@@ -98,7 +98,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_55, delivery_828, outcome-report_1661, secondary-report_897, scope_338, delivery_829, outcome-report_1659, secondary-report_898, ad-limit_72, ad_47
 - Recomputed metrics: `[{"pair":"ad_46@scope_338","spend_usd":266.9,"outcomes":0,"primary":null,"secondary_pct":5.52,"secondary_meets_limit":true},{"pair":"ad_47@scope_338","spend_usd":316.95,"outcomes":60,"primary":5.28,"secondary_pct":5.31,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_47: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_47: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: EVIDENCE_GAP:ad_46@scope_338 Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_57 — WARN
 
@@ -112,7 +112,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_58, delivery_697, outcome-report_1450, secondary-report_795, scope_241, delivery_698, delivery_699, outcome-report_5213, outcome-report_5215, secondary-report_796, secondary-report_797, ab-test_58
 - Recomputed metrics: `[{"pair":"ad_131@scope_241","spend_usd":615.9,"outcomes":55,"primary":11.2,"secondary_pct":8.89,"secondary_meets_limit":true},{"pair":"ad_184@scope_241","spend_usd":615.9,"outcomes":null,"primary":null,"secondary_pct":8.77,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: EVIDENCE_GAP:ad_184@scope_241
 
 ## case_59 — WARN
 
@@ -147,7 +147,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_63, delivery_837, outcome-report_1682, secondary-report_906, scope_345, delivery_838, outcome-report_1681, secondary-report_907, ad-limit_709, ad-limit_707
 - Recomputed metrics: `[{"pair":"ad_28@scope_345","spend_usd":414.16,"outcomes":48,"primary":48,"secondary_pct":7.69,"secondary_meets_limit":true},{"pair":"ad_29@scope_345","spend_usd":414.16,"outcomes":64,"primary":64,"secondary_pct":7.46,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_29@scope_345 Open review: REVIEW_PENDING:ad_28@scope_345
 
 ## case_64 — WARN
 
@@ -182,14 +182,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_70, delivery_846, outcome-report_1703, secondary-report_915, scope_351, delivery_847, outcome-report_1701, secondary-report_916, ad-limit_73
 - Recomputed metrics: `[{"pair":"ad_92@scope_351","spend_usd":79.45,"outcomes":19,"primary":4.18,"secondary_pct":7.89,"secondary_meets_limit":true},{"pair":"ad_93@scope_351","spend_usd":79.45,"outcomes":10,"primary":7.95,"secondary_pct":7.69,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_92@scope_351 Open review: REVIEW_PENDING:ad_93@scope_351
 
 ## case_71 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_71, delivery_1978, outcome-report_5234, secondary-report_2044, scope_1094, delivery_1979, outcome-report_5235, secondary-report_2045, ad-limit_820, ad-limit_819, ab-test_71, ad_201, video-segment_558, video-segment_559
 - Recomputed metrics: `[{"pair":"ad_200@scope_1094","spend_usd":685.71,"outcomes":51,"primary":13.45,"secondary_pct":6.67,"secondary_meets_limit":true},{"pair":"ad_201@scope_1094","spend_usd":685.71,"outcomes":69,"primary":9.94,"secondary_pct":6.35,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_201: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_201: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_72 — WARN
 
@@ -210,7 +210,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_74, delivery_848, outcome-report_1708, secondary-report_917, scope_352, delivery_849, outcome-report_1706, secondary-report_918, ad-limit_74
 - Recomputed metrics: `[{"pair":"ad_127@scope_352","spend_usd":77.56,"outcomes":22,"primary":3.53,"secondary_pct":7.27,"secondary_meets_limit":true},{"pair":"ad_128@scope_352","spend_usd":77.56,"outcomes":13,"primary":5.97,"secondary_pct":8.11,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_127@scope_352 Open review: REVIEW_PENDING:ad_128@scope_352
 
 ## case_75 — WARN
 
@@ -238,7 +238,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_78, delivery_1992, outcome-report_5270, secondary-report_2056, scope_1104, delivery_1993, outcome-report_5271, secondary-report_2057, ad-limit_927, ad-limit_928, ab-test_78, ad_219
 - Recomputed metrics: `[{"pair":"ad_219@scope_1104","spend_usd":518.14,"outcomes":93,"primary":5.57,"secondary_pct":7.02,"secondary_meets_limit":true},{"pair":"ad_218@scope_1104","spend_usd":518.14,"outcomes":69,"primary":7.51,"secondary_pct":7.14,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_219: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_219: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_80 — WARN
 
@@ -259,35 +259,35 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_82, delivery_2376, outcome-report_4988, secondary-report_2387, scope_1381, delivery_2377, outcome-report_4990, secondary-report_2388, scope_1382, ad-limit_490, ad-limit_491, ad_135, ad_136
 - Recomputed metrics: `[{"pair":"ad_135@scope_1381","spend_usd":407.45,"outcomes":80,"primary":5.09,"secondary_pct":9.09,"secondary_meets_limit":true},{"pair":"ad_136@scope_1382","spend_usd":407.45,"outcomes":50,"primary":8.15,"secondary_pct":10.47,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_135: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_135: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_83 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_83, delivery_855, outcome-report_1724, secondary-report_924, scope_356, delivery_856, outcome-report_1723, secondary-report_925, ad-limit_76, ad_76
 - Recomputed metrics: `[{"pair":"ad_75@scope_356","spend_usd":643.86,"outcomes":null,"primary":null,"secondary_pct":15.57,"secondary_meets_limit":true},{"pair":"ad_76@scope_356","spend_usd":764.64,"outcomes":66,"primary":11.59,"secondary_pct":15.93,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_76: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_76: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: EVIDENCE_GAP:ad_75@scope_356 Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_85 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_85, delivery_654, outcome-report_1364, secondary-report_748, scope_213, delivery_655, outcome-report_1366, secondary-report_749, ab-test_85
 - Recomputed metrics: `[{"pair":"ad_97@scope_213","spend_usd":476.84,"outcomes":84,"primary":5.68,"secondary_pct":9.47,"secondary_meets_limit":true},{"pair":"ad_174@scope_213","spend_usd":476.84,"outcomes":147,"primary":3.24,"secondary_pct":null,"secondary_meets_limit":null}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. ad_174@scope_213: secondary window is unresolved.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. ad_174@scope_213: secondary window is unresolved. Open review: LIMIT_UNESTABLISHED:ad_174@scope_213
 
 ## case_86 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_86, delivery_1995, outcome-report_5250, secondary-report_2059, scope_1106, delivery_1996, outcome-report_5251, secondary-report_2060, ad-limit_867, ad-limit_868, ab-test_86, ad_208, video-segment_606, video-segment_607
 - Recomputed metrics: `[{"pair":"ad_208@scope_1106","spend_usd":791.44,"outcomes":101,"primary":7.84,"secondary_pct":6.52,"secondary_meets_limit":true},{"pair":"ad_209@scope_1106","spend_usd":791.44,"outcomes":75,"primary":10.55,"secondary_pct":7.41,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_208: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_208: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_87 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_87, delivery_861, outcome-report_1738, secondary-report_930, scope_360, delivery_862, outcome-report_1737, secondary-report_931, ad-limit_77
 - Recomputed metrics: `[{"pair":"ad_13@scope_360","spend_usd":77.87,"outcomes":null,"primary":null,"secondary_pct":7.38,"secondary_meets_limit":true},{"pair":"ad_12@scope_360","spend_usd":77.87,"outcomes":13,"primary":5.99,"secondary_pct":7.84,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: EVIDENCE_GAP:ad_13@scope_360
 
 ## case_88 — WARN
 
@@ -301,7 +301,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_89, delivery_564, outcome-report_1184, secondary-report_654, scope_154, delivery_565, outcome-report_1186, secondary-report_655, ab-test_89
 - Recomputed metrics: `[{"pair":"ad_33@scope_154","spend_usd":686.16,"outcomes":84,"primary":8.17,"secondary_pct":8.74,"secondary_meets_limit":true},{"pair":"ad_153@scope_154","spend_usd":686.16,"outcomes":138,"primary":4.97,"secondary_pct":null,"secondary_meets_limit":null}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. ad_153@scope_154: secondary window is unresolved.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. ad_153@scope_154: secondary window is unresolved. Open review: LIMIT_UNESTABLISHED:ad_153@scope_154
 
 ## case_90 — WARN
 
@@ -315,14 +315,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_91, delivery_789, outcome-report_1577, secondary-report_858, scope_313, delivery_790, outcome-report_1579, secondary-report_859, scope_314, delivery_791, outcome-report_1581, secondary-report_860, ad-limit_49, ad_58
 - Recomputed metrics: `[{"pair":"ad_58@scope_313","spend_usd":109.0,"outcomes":26,"primary":4.19,"secondary_pct":9.43,"secondary_meets_limit":true},{"pair":"ad_61@scope_314","spend_usd":109.0,"outcomes":20,"primary":5.45,"secondary_pct":10.0,"secondary_meets_limit":true},{"pair":"ad_61@scope_313","spend_usd":109.0,"outcomes":33,"primary":3.3,"secondary_pct":14.75,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_58: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_58: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_93 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_93, delivery_1998, outcome-report_5262, secondary-report_2062, scope_1108, delivery_1999, outcome-report_5263, secondary-report_2063, ad-limit_904, ad-limit_903, ab-test_93, ad_215
 - Recomputed metrics: `[{"pair":"ad_214@scope_1108","spend_usd":703.52,"outcomes":74,"primary":9.51,"secondary_pct":4.76,"secondary_meets_limit":true},{"pair":"ad_215@scope_1108","spend_usd":703.52,"outcomes":100,"primary":7.04,"secondary_pct":5.97,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_215: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_215: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_94 — WARN
 
@@ -343,7 +343,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_100, delivery_2378, outcome-report_4992, secondary-report_2389, scope_1383, delivery_2379, outcome-report_4994, secondary-report_2390, scope_1384, delivery_2380, outcome-report_4996, secondary-report_2391, ad-limit_494, ad-limit_495, ad_127, ad_128
 - Recomputed metrics: `[{"pair":"ad_127@scope_1383","spend_usd":661.71,"outcomes":140,"primary":4.73,"secondary_pct":7.98,"secondary_meets_limit":true},{"pair":"ad_128@scope_1384","spend_usd":661.71,"outcomes":91,"primary":7.27,"secondary_pct":7.62,"secondary_meets_limit":true},{"pair":"ad_129@scope_1383","spend_usd":661.71,"outcomes":196,"primary":3.38,"secondary_pct":15.38,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_101 — WARN
 
@@ -385,7 +385,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_109, delivery_871, outcome-report_1762, secondary-report_940, scope_366, delivery_872, outcome-report_1760, secondary-report_941, ad-limit_79, ad_58
 - Recomputed metrics: `[{"pair":"ad_58@scope_366","spend_usd":271.52,"outcomes":0,"primary":null,"secondary_pct":10.32,"secondary_meets_limit":true},{"pair":"ad_61@scope_366","spend_usd":322.44,"outcomes":44,"primary":7.33,"secondary_pct":10.11,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_58: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_58: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: REVIEW_PENDING:ad_61@scope_366 Open review: EVIDENCE_GAP:ad_58@scope_366 Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_111 — WARN
 
@@ -406,7 +406,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_113, delivery_786, outcome-report_1571, secondary-report_855, scope_311, delivery_787, outcome-report_1573, secondary-report_856, scope_312, delivery_788, outcome-report_1575, secondary-report_857, ad-limit_46, ad_58
 - Recomputed metrics: `[{"pair":"ad_58@scope_311","spend_usd":109.0,"outcomes":26,"primary":4.19,"secondary_pct":9.43,"secondary_meets_limit":true},{"pair":"ad_61@scope_312","spend_usd":109.0,"outcomes":20,"primary":5.45,"secondary_pct":10.0,"secondary_meets_limit":true},{"pair":"ad_61@scope_311","spend_usd":109.0,"outcomes":33,"primary":3.3,"secondary_pct":14.75,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_58: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_58: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_114 — WARN
 
@@ -420,14 +420,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_115, delivery_1391, outcome-report_2930, secondary-report_1460, scope_704, delivery_1392, outcome-report_2932, secondary-report_1461, scope_705, ad-limit_155, ad-limit_157
 - Recomputed metrics: `[{"pair":"ad_09@scope_704","spend_usd":801.44,"outcomes":128,"primary":128,"secondary_pct":1.96,"secondary_meets_limit":true},{"pair":"ad_11@scope_705","spend_usd":801.44,"outcomes":80,"primary":80,"secondary_pct":2.53,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_09@scope_704 Open review: REVIEW_PENDING:ad_11@scope_705
 
 ## case_116 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_116, delivery_882, outcome-report_1785, secondary-report_951, scope_373, delivery_883, outcome-report_1787, secondary-report_952, scope_374
 - Recomputed metrics: `[{"pair":"ad_72@scope_373","spend_usd":586.98,"outcomes":90,"primary":6.52,"secondary_pct":10.0,"secondary_meets_limit":true},{"pair":"ad_71@scope_374","spend_usd":586.98,"outcomes":60,"primary":9.78,"secondary_pct":8.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_72@scope_373
 
 ## case_117 — WARN
 
@@ -441,28 +441,28 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_118, delivery_885, outcome-report_1793, secondary-report_954, scope_376, delivery_886, outcome-report_1792, secondary-report_955, ad-limit_81
 - Recomputed metrics: `[{"pair":"ad_37@scope_376","spend_usd":103.95,"outcomes":null,"primary":null,"secondary_pct":6.19,"secondary_meets_limit":true},{"pair":"ad_38@scope_376","spend_usd":103.95,"outcomes":10,"primary":10.39,"secondary_pct":5.49,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_38@scope_376 Open review: EVIDENCE_GAP:ad_37@scope_376
 
 ## case_119 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_119, delivery_887, outcome-report_1799, secondary-report_956, scope_377, delivery_888, outcome-report_1797, secondary-report_957, ad-limit_82, ad_54
 - Recomputed metrics: `[{"pair":"ad_54@scope_377","spend_usd":268.44,"outcomes":0,"primary":null,"secondary_pct":17.65,"secondary_meets_limit":true},{"pair":"ad_55@scope_377","spend_usd":318.78,"outcomes":30,"primary":10.63,"secondary_pct":18.06,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_54: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_54: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: REVIEW_PENDING:ad_55@scope_377 Open review: EVIDENCE_GAP:ad_54@scope_377 Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_121 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_121, delivery_798, outcome-report_1595, secondary-report_867, scope_319, delivery_799, outcome-report_1597, secondary-report_868, scope_320, delivery_800, outcome-report_1599, secondary-report_869, ad-limit_58, ad_92
 - Recomputed metrics: `[{"pair":"ad_92@scope_319","spend_usd":92.0,"outcomes":26,"primary":3.54,"secondary_pct":7.55,"secondary_meets_limit":true},{"pair":"ad_93@scope_320","spend_usd":92.0,"outcomes":19,"primary":4.84,"secondary_pct":8.16,"secondary_meets_limit":true},{"pair":"ad_93@scope_319","spend_usd":92.0,"outcomes":33,"primary":2.79,"secondary_pct":13.11,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_92: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_92: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_122 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_122, delivery_807, outcome-report_1613, secondary-report_876, scope_325, delivery_808, outcome-report_1615, secondary-report_877, scope_326, delivery_809, outcome-report_1617, secondary-report_878, ad-limit_67, ad_102, ad_101
 - Recomputed metrics: `[{"pair":"ad_102@scope_325","spend_usd":106.0,"outcomes":21,"primary":5.05,"secondary_pct":4.17,"secondary_meets_limit":true},{"pair":"ad_101@scope_326","spend_usd":106.0,"outcomes":15,"primary":7.07,"secondary_pct":6.67,"secondary_meets_limit":true},{"pair":"ad_101@scope_325","spend_usd":106.0,"outcomes":28,"primary":3.79,"secondary_pct":10.71,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_102: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_102: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_123 — WARN
 
@@ -476,35 +476,35 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_124, delivery_893, outcome-report_1813, secondary-report_962, scope_381, delivery_894, outcome-report_1811, secondary-report_963, ad-limit_83, ad_114
 - Recomputed metrics: `[{"pair":"ad_113@scope_381","spend_usd":383.05,"outcomes":0,"primary":null,"secondary_pct":7.41,"secondary_meets_limit":true},{"pair":"ad_114@scope_381","spend_usd":454.85,"outcomes":50,"primary":9.1,"secondary_pct":7.48,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_114: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_114: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: EVIDENCE_GAP:ad_113@scope_381 Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_126 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_126, delivery_2015, outcome-report_5230, secondary-report_2077, scope_1120, delivery_2016, outcome-report_5231, secondary-report_2078, ad-limit_807, ad-limit_808, ab-test_126, ad_199, video-segment_546, video-segment_547
 - Recomputed metrics: `[{"pair":"ad_199@scope_1120","spend_usd":801.9,"outcomes":53,"primary":15.13,"secondary_pct":6.45,"secondary_meets_limit":true},{"pair":"ad_198@scope_1120","spend_usd":801.9,"outcomes":39,"primary":20.56,"secondary_pct":7.35,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_199: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_199: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_127 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_127, delivery_2018, outcome-report_5226, secondary-report_2080, scope_1122, delivery_2019, outcome-report_5227, secondary-report_2081, ad-limit_796, ad-limit_795, ab-test_127, ad_197, video-segment_534, video-segment_535
 - Recomputed metrics: `[{"pair":"ad_196@scope_1122","spend_usd":599.76,"outcomes":19,"primary":31.57,"secondary_pct":7.35,"secondary_meets_limit":true},{"pair":"ad_197@scope_1122","spend_usd":599.76,"outcomes":26,"primary":23.07,"secondary_pct":6.45,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_197: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_197: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_128 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_128, delivery_532, outcome-report_1120, secondary-report_621, scope_133, delivery_533, outcome-report_1122, secondary-report_622, ab-test_128
 - Recomputed metrics: `[{"pair":"ad_09@scope_133","spend_usd":814.87,"outcomes":91,"primary":91,"secondary_pct":5.49,"secondary_meets_limit":true},{"pair":"ad_145@scope_133","spend_usd":814.87,"outcomes":154,"primary":154,"secondary_pct":null,"secondary_meets_limit":null}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. ad_145@scope_133: secondary window is unresolved.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. ad_145@scope_133: secondary window is unresolved. Open review: LIMIT_UNESTABLISHED:ad_145@scope_133
 
 ## case_129 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_129, delivery_896, outcome-report_1820, secondary-report_965, scope_383, delivery_897, outcome-report_1819, secondary-report_966, ad-limit_84
 - Recomputed metrics: `[{"pair":"ad_24@scope_383","spend_usd":108.27,"outcomes":null,"primary":null,"secondary_pct":5.83,"secondary_meets_limit":true},{"pair":"ad_25@scope_383","spend_usd":108.27,"outcomes":11,"primary":9.84,"secondary_pct":5.83,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: EVIDENCE_GAP:ad_24@scope_383
 
 ## case_131 — WARN
 
@@ -553,7 +553,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_139, delivery_901, outcome-report_1832, secondary-report_970, scope_386, delivery_902, outcome-report_1831, secondary-report_971, ad-limit_85
 - Recomputed metrics: `[{"pair":"ad_41@scope_386","spend_usd":72.82,"outcomes":null,"primary":null,"secondary_pct":7.14,"secondary_meets_limit":true},{"pair":"ad_42@scope_386","spend_usd":72.82,"outcomes":11,"primary":6.62,"secondary_pct":7.41,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: EVIDENCE_GAP:ad_41@scope_386
 
 ## case_140 — WARN
 
@@ -581,7 +581,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_143, delivery_2381, outcome-report_4998, secondary-report_2392, scope_1385, delivery_2382, outcome-report_5000, secondary-report_2393, scope_1386, ad-limit_498, ad-limit_499, ad_113, ad_114
 - Recomputed metrics: `[{"pair":"ad_113@scope_1385","spend_usd":516.95,"outcomes":85,"primary":6.08,"secondary_pct":7.69,"secondary_meets_limit":true},{"pair":"ad_114@scope_1386","spend_usd":516.95,"outcomes":55,"primary":9.4,"secondary_pct":7.45,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_145 — WARN
 
@@ -637,7 +637,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_153, delivery_783, outcome-report_1565, secondary-report_852, scope_309, delivery_784, outcome-report_1567, secondary-report_853, scope_310, delivery_785, outcome-report_1569, secondary-report_854, ad-limit_43, ad_54
 - Recomputed metrics: `[{"pair":"ad_54@scope_309","spend_usd":102.0,"outcomes":25,"primary":4.08,"secondary_pct":17.31,"secondary_meets_limit":true},{"pair":"ad_55@scope_310","spend_usd":102.0,"outcomes":20,"primary":5.1,"secondary_pct":18.0,"secondary_meets_limit":true},{"pair":"ad_55@scope_309","spend_usd":102.0,"outcomes":32,"primary":3.19,"secondary_pct":23.33,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_54: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_54: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_155 — WARN
 
@@ -679,7 +679,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_161, delivery_647, outcome-report_1350, secondary-report_741, scope_208, delivery_648, delivery_649, outcome-report_1352, outcome-report_5217, secondary-report_742, secondary-report_2500, ab-test_161, ad_92
 - Recomputed metrics: `[{"pair":"ad_92@scope_208","spend_usd":638.85,"outcomes":65,"primary":9.83,"secondary_pct":9.35,"secondary_meets_limit":true},{"pair":"ad_173@scope_208","spend_usd":638.85,"outcomes":113,"primary":5.65,"secondary_pct":10.46,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_92: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_92: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_162 — WARN
 
@@ -700,7 +700,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_165, delivery_2385, outcome-report_5006, secondary-report_2396, scope_1388, delivery_2386, outcome-report_5008, secondary-report_2397, scope_1389, ad-limit_502, ad-limit_503, ad_135, ad_136
 - Recomputed metrics: `[{"pair":"ad_135@scope_1388","spend_usd":438.06,"outcomes":96,"primary":4.56,"secondary_pct":9.09,"secondary_meets_limit":true},{"pair":"ad_136@scope_1389","spend_usd":438.06,"outcomes":60,"primary":7.3,"secondary_pct":10.47,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_135: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_135: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_166 — WARN
 
@@ -714,7 +714,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_168, delivery_929, outcome-report_1895, secondary-report_998, scope_404, delivery_930, outcome-report_1893, secondary-report_999, ad-limit_87, ad_28
 - Recomputed metrics: `[{"pair":"ad_28@scope_404","spend_usd":470.7,"outcomes":0,"primary":null,"secondary_pct":7.87,"secondary_meets_limit":true},{"pair":"ad_29@scope_404","spend_usd":558.95,"outcomes":60,"primary":9.32,"secondary_pct":7.55,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_28: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_28: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: REVIEW_PENDING:ad_29@scope_404 Open review: EVIDENCE_GAP:ad_28@scope_404 Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_169 — WARN
 
@@ -742,7 +742,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_172, delivery_932, outcome-report_1903, secondary-report_1001, scope_406, delivery_933, outcome-report_1901, secondary-report_1002, ad-limit_88, ad_76
 - Recomputed metrics: `[{"pair":"ad_75@scope_406","spend_usd":448.88,"outcomes":0,"primary":null,"secondary_pct":15.57,"secondary_meets_limit":true},{"pair":"ad_76@scope_406","spend_usd":533.04,"outcomes":44,"primary":12.11,"secondary_pct":15.93,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_76: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_76: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: EVIDENCE_GAP:ad_75@scope_406 Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_173 — WARN
 
@@ -784,7 +784,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_179, delivery_937, outcome-report_1913, secondary-report_1006, scope_409, delivery_938, outcome-report_1915, secondary-report_1007
 - Recomputed metrics: `[{"pair":"ad_09@scope_409","spend_usd":870.39,"outcomes":198,"primary":198,"secondary_pct":6.0,"secondary_meets_limit":true},{"pair":"ad_11@scope_409","spend_usd":870.39,"outcomes":153,"primary":153,"secondary_pct":4.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_09@scope_409 Open review: REVIEW_PENDING:ad_11@scope_409
 
 ## case_180 — WARN
 
@@ -798,7 +798,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_182, delivery_780, outcome-report_1559, secondary-report_849, scope_307, delivery_781, outcome-report_1561, secondary-report_850, scope_308, delivery_782, outcome-report_1563, secondary-report_851, ad-limit_40, ad_54
 - Recomputed metrics: `[{"pair":"ad_54@scope_307","spend_usd":102.0,"outcomes":25,"primary":4.08,"secondary_pct":17.31,"secondary_meets_limit":true},{"pair":"ad_55@scope_308","spend_usd":102.0,"outcomes":20,"primary":5.1,"secondary_pct":18.0,"secondary_meets_limit":true},{"pair":"ad_55@scope_307","spend_usd":102.0,"outcomes":32,"primary":3.19,"secondary_pct":23.33,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_54: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_54: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_183 — WARN
 
@@ -826,7 +826,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_189, delivery_946, outcome-report_1934, secondary-report_2516, scope_415, delivery_947, outcome-report_1933, secondary-report_2517
 - Recomputed metrics: `[{"pair":"ad_139@scope_415","spend_usd":559.38,"outcomes":84,"primary":6.66,"secondary_pct":83.33,"secondary_meets_limit":true},{"pair":"ad_140@scope_415","spend_usd":559.38,"outcomes":108,"primary":5.18,"secondary_pct":null,"secondary_meets_limit":null}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. ad_140@scope_415: secondary window is unresolved.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. ad_140@scope_415: secondary window is unresolved. Open review: LIMIT_UNESTABLISHED:ad_140@scope_415
 
 ## case_190 — WARN
 
@@ -840,14 +840,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_191, delivery_1472, outcome-report_3097, secondary-report_1541, scope_756, delivery_1473, outcome-report_3099, secondary-report_1542, scope_757, ad-limit_201, ad-limit_203
 - Recomputed metrics: `[{"pair":"ad_117@scope_756","spend_usd":971.3,"outcomes":231,"primary":4.2,"secondary_pct":7.41,"secondary_meets_limit":true},{"pair":"ad_118@scope_757","spend_usd":971.3,"outcomes":165,"primary":5.89,"secondary_pct":4.76,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_118@scope_757
 
 ## case_192 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_192, delivery_2072, outcome-report_5236, secondary-report_2125, scope_1161, delivery_2073, outcome-report_5237, secondary-report_2126, ad-limit_826, ad-limit_825, ab-test_192, ad_201, video-segment_561, video-segment_562
 - Recomputed metrics: `[{"pair":"ad_200@scope_1161","spend_usd":685.71,"outcomes":51,"primary":13.45,"secondary_pct":6.67,"secondary_meets_limit":true},{"pair":"ad_201@scope_1161","spend_usd":685.71,"outcomes":69,"primary":9.94,"secondary_pct":6.35,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_201: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_201: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_193 — WARN
 
@@ -861,7 +861,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_195, delivery_2387, outcome-report_5010, secondary-report_2398, scope_1390, delivery_2388, outcome-report_5012, secondary-report_2399, scope_1391, delivery_2389, outcome-report_5014, secondary-report_2400, ad-limit_506, ad-limit_507, ad_127, ad_128
 - Recomputed metrics: `[{"pair":"ad_127@scope_1390","spend_usd":1593.44,"outcomes":320,"primary":4.98,"secondary_pct":7.98,"secondary_meets_limit":true},{"pair":"ad_128@scope_1391","spend_usd":1593.44,"outcomes":208,"primary":7.66,"secondary_pct":7.62,"secondary_meets_limit":true},{"pair":"ad_129@scope_1390","spend_usd":1593.44,"outcomes":448,"primary":3.56,"secondary_pct":15.38,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_196 — WARN
 
@@ -875,7 +875,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_197, delivery_949, outcome-report_1938, secondary-report_1018, scope_417, delivery_950, outcome-report_1940, secondary-report_1019, ad-limit_725, ad-limit_727
 - Recomputed metrics: `[{"pair":"ad_75@scope_417","spend_usd":432.6,"outcomes":130,"primary":130,"secondary_pct":15.66,"secondary_meets_limit":true},{"pair":"ad_76@scope_417","spend_usd":432.6,"outcomes":100,"primary":100,"secondary_pct":15.31,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_75@scope_417 Open review: REVIEW_PENDING:ad_76@scope_417
 
 ## case_198 — WARN
 
@@ -896,7 +896,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_200, delivery_634, outcome-report_1324, secondary-report_727, scope_200, delivery_635, outcome-report_1326, secondary-report_728, ab-test_200
 - Recomputed metrics: `[{"pair":"ad_81@scope_200","spend_usd":790.32,"outcomes":78,"primary":10.13,"secondary_pct":8.85,"secondary_meets_limit":true},{"pair":"ad_170@scope_200","spend_usd":790.32,"outcomes":132,"primary":5.99,"secondary_pct":null,"secondary_meets_limit":null}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. ad_170@scope_200: secondary window is unresolved.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. ad_170@scope_200: secondary window is unresolved. Open review: LIMIT_UNESTABLISHED:ad_170@scope_200
 
 ## case_201 — WARN
 
@@ -917,14 +917,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_205, delivery_2390, outcome-report_5016, secondary-report_2401, scope_1392, delivery_2391, outcome-report_5018, secondary-report_2402, scope_1393, delivery_2392, outcome-report_5020, secondary-report_2403, ad-limit_510, ad-limit_511, ad_63
 - Recomputed metrics: `[{"pair":"ad_63@scope_1392","spend_usd":860.97,"outcomes":275,"primary":3.13,"secondary_pct":2.8,"secondary_meets_limit":true},{"pair":"ad_64@scope_1393","spend_usd":860.97,"outcomes":198,"primary":4.35,"secondary_pct":2.65,"secondary_meets_limit":true},{"pair":"ad_164@scope_1392","spend_usd":860.97,"outcomes":363,"primary":2.37,"secondary_pct":9.57,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: REVIEW_PENDING:ad_64@scope_1393 Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_207 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_207, delivery_2393, outcome-report_5022, secondary-report_2404, scope_1394, delivery_2394, outcome-report_5024, secondary-report_2405, scope_1395, ad-limit_514, ad-limit_515, ad_131, ad_132
 - Recomputed metrics: `[{"pair":"ad_131@scope_1394","spend_usd":733.8,"outcomes":126,"primary":5.82,"secondary_pct":8.33,"secondary_meets_limit":true},{"pair":"ad_132@scope_1395","spend_usd":733.8,"outcomes":90,"primary":8.15,"secondary_pct":6.94,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_208 — WARN
 
@@ -945,7 +945,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_210, delivery_964, outcome-report_1975, secondary-report_1033, scope_427, delivery_965, outcome-report_1974, secondary-report_1034, ad-limit_90, ad_135
 - Recomputed metrics: `[{"pair":"ad_135@scope_427","spend_usd":587.85,"outcomes":null,"primary":null,"secondary_pct":10.16,"secondary_meets_limit":true},{"pair":"ad_136@scope_427","spend_usd":698.05,"outcomes":55,"primary":12.69,"secondary_pct":10.47,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_135: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_135: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: REVIEW_PENDING:ad_136@scope_427 Open review: EVIDENCE_GAP:ad_135@scope_427 Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_211 — WARN
 
@@ -987,7 +987,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_216, delivery_2083, outcome-report_5222, secondary-report_2134, scope_1169, delivery_2084, outcome-report_5223, secondary-report_2135, ad-limit_783, ad-limit_784, ab-test_216, ad_195, video-segment_522, video-segment_523
 - Recomputed metrics: `[{"pair":"ad_195@scope_1169","spend_usd":775.44,"outcomes":93,"primary":8.34,"secondary_pct":6.56,"secondary_meets_limit":true},{"pair":"ad_194@scope_1169","spend_usd":775.44,"outcomes":69,"primary":11.24,"secondary_pct":7.46,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_195: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_195: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_217 — WARN
 
@@ -1015,28 +1015,28 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_221, delivery_2395, outcome-report_5026, secondary-report_2406, scope_1396, delivery_2396, outcome-report_5028, secondary-report_2407, scope_1397, ad-limit_518, ad-limit_519, ad_139, ad_140
 - Recomputed metrics: `[{"pair":"ad_139@scope_1396","spend_usd":717.0,"outcomes":120,"primary":5.97,"secondary_pct":9.15,"secondary_meets_limit":true},{"pair":"ad_140@scope_1397","spend_usd":717.0,"outcomes":90,"primary":7.97,"secondary_pct":8.93,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_222 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_222, delivery_590, outcome-report_1236, secondary-report_681, scope_171, delivery_591, outcome-report_1238, secondary-report_682, ab-test_222
 - Recomputed metrics: `[{"pair":"ad_50@scope_171","spend_usd":742.62,"outcomes":84,"primary":1441.38,"secondary_pct":7.14,"secondary_meets_limit":true},{"pair":"ad_159@scope_171","spend_usd":742.62,"outcomes":138,"primary":2845.38,"secondary_pct":null,"secondary_meets_limit":null}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Free-text economic completeness needs review for this net-value request. ad_159@scope_171: secondary window is unresolved.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Free-text economic completeness needs review for this net-value request. ad_159@scope_171: secondary window is unresolved. Open review: LIMIT_UNESTABLISHED:ad_159@scope_171
 
 ## case_224 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_224, delivery_2397, outcome-report_5030, secondary-report_2408, scope_1398, delivery_2398, outcome-report_5032, secondary-report_2409, scope_1399, delivery_2399, outcome-report_5034, secondary-report_2410, ad-limit_522, ad-limit_523, ad_98
 - Recomputed metrics: `[{"pair":"ad_97@scope_1398","spend_usd":880.64,"outcomes":160,"primary":5.5,"secondary_pct":7.69,"secondary_meets_limit":true},{"pair":"ad_98@scope_1399","spend_usd":880.64,"outcomes":104,"primary":8.47,"secondary_pct":6.76,"secondary_meets_limit":true},{"pair":"ad_99@scope_1398","spend_usd":880.64,"outcomes":224,"primary":3.93,"secondary_pct":15.0,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: REVIEW_PENDING:ad_97@scope_1398 Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_225 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_225, delivery_970, outcome-report_1989, secondary-report_1039, scope_431, delivery_971, outcome-report_1988, secondary-report_1040, scope_432, ad-limit_91
 - Recomputed metrics: `[{"pair":"ad_72@scope_431","spend_usd":67.94,"outcomes":null,"primary":null,"secondary_pct":7.56,"secondary_meets_limit":true},{"pair":"ad_71@scope_432","spend_usd":67.94,"outcomes":10,"primary":6.79,"secondary_pct":7.96,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: EVIDENCE_GAP:ad_72@scope_431
 
 ## case_226 — WARN
 
@@ -1050,14 +1050,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_227, delivery_975, outcome-report_2000, secondary-report_1044, scope_435, delivery_976, outcome-report_1999, secondary-report_1045, ad-limit_92
 - Recomputed metrics: `[{"pair":"ad_123@scope_435","spend_usd":94.21,"outcomes":null,"primary":null,"secondary_pct":5.56,"secondary_meets_limit":true},{"pair":"ad_124@scope_435","spend_usd":94.21,"outcomes":12,"primary":409.79,"secondary_pct":5.83,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Free-text economic completeness needs review for this net-value request.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Free-text economic completeness needs review for this net-value request. Open review: EVIDENCE_GAP:ad_123@scope_435
 
 ## case_228 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_228, delivery_2090, outcome-report_5232, secondary-report_2140, scope_1174, delivery_2091, outcome-report_5233, secondary-report_2141, ad-limit_813, ad-limit_814, ab-test_228, ad_199, video-segment_552, video-segment_553
 - Recomputed metrics: `[{"pair":"ad_199@scope_1174","spend_usd":801.9,"outcomes":53,"primary":15.13,"secondary_pct":6.45,"secondary_meets_limit":true},{"pair":"ad_198@scope_1174","spend_usd":801.9,"outcomes":39,"primary":20.56,"secondary_pct":7.35,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_199: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_199: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_229 — WARN
 
@@ -1071,21 +1071,21 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_231, delivery_980, outcome-report_2010, secondary-report_1049, scope_438, delivery_981, outcome-report_2012, secondary-report_1050
 - Recomputed metrics: `[{"pair":"ad_24@scope_438","spend_usd":251.19,"outcomes":63,"primary":3.99,"secondary_pct":9.0,"secondary_meets_limit":false},{"pair":"ad_25@scope_438","spend_usd":251.19,"outcomes":48,"primary":5.23,"secondary_pct":6.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_25@scope_438
 
 ## case_232 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_232, delivery_983, outcome-report_2018, secondary-report_1052, scope_440, delivery_984, outcome-report_2017, secondary-report_1053, ad-limit_93, ad_101
 - Recomputed metrics: `[{"pair":"ad_102@scope_440","spend_usd":404.64,"outcomes":null,"primary":null,"secondary_pct":5.56,"secondary_meets_limit":true},{"pair":"ad_101@scope_440","spend_usd":480.52,"outcomes":48,"primary":10.01,"secondary_pct":5.94,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_101: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_101: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: EVIDENCE_GAP:ad_102@scope_440 Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_233 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_233, delivery_771, outcome-report_1541, secondary-report_840, scope_301, delivery_772, outcome-report_1543, secondary-report_841, scope_302, delivery_773, outcome-report_1545, secondary-report_842, ad-limit_31, ad_28
 - Recomputed metrics: `[{"pair":"ad_28@scope_301","spend_usd":93.0,"outcomes":26,"primary":3.58,"secondary_pct":7.55,"secondary_meets_limit":true},{"pair":"ad_29@scope_302","spend_usd":93.0,"outcomes":21,"primary":4.43,"secondary_pct":7.84,"secondary_meets_limit":true},{"pair":"ad_29@scope_301","spend_usd":93.0,"outcomes":33,"primary":2.82,"secondary_pct":13.11,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_28: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_28: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_234 — WARN
 
@@ -1099,14 +1099,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_235, delivery_986, outcome-report_2026, secondary-report_1055, scope_442, delivery_987, outcome-report_2025, secondary-report_1056, ad-limit_94, ad_54
 - Recomputed metrics: `[{"pair":"ad_54@scope_442","spend_usd":415.25,"outcomes":null,"primary":null,"secondary_pct":17.65,"secondary_meets_limit":true},{"pair":"ad_55@scope_442","spend_usd":493.1,"outcomes":50,"primary":9.86,"secondary_pct":18.06,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_54: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_54: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: REVIEW_PENDING:ad_55@scope_442 Open review: EVIDENCE_GAP:ad_54@scope_442 Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_236 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_236, delivery_2097, outcome-report_4406, secondary-report_2146, scope_1179, delivery_2098, outcome-report_4408, secondary-report_2147, ad-limit_626, ad-limit_629, ad_13, video-segment_449, video-segment_450, ad_12
 - Recomputed metrics: `[{"pair":"ad_13@scope_1179","spend_usd":666.32,"outcomes":104,"primary":6.41,"secondary_pct":7.84,"secondary_meets_limit":true},{"pair":"ad_12@scope_1179","spend_usd":666.32,"outcomes":104,"primary":6.41,"secondary_pct":6.52,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_13: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_13: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_237 — WARN
 
@@ -1134,7 +1134,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_241, delivery_2107, outcome-report_5254, secondary-report_2155, scope_1186, delivery_2108, outcome-report_5255, secondary-report_2156, ad-limit_880, ad-limit_879, ab-test_241, ad_210
 - Recomputed metrics: `[{"pair":"ad_211@scope_1186","spend_usd":558.46,"outcomes":68,"primary":8.21,"secondary_pct":5.56,"secondary_meets_limit":true},{"pair":"ad_210@scope_1186","spend_usd":558.46,"outcomes":92,"primary":6.07,"secondary_pct":5.88,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_210: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_210: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_242 — WARN
 
@@ -1169,7 +1169,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_246, delivery_2113, outcome-report_5246, secondary-report_2161, scope_1190, delivery_2114, outcome-report_5247, secondary-report_2162, ad-limit_856, ad-limit_855, ab-test_246, ad_207, video-segment_591, video-segment_592
 - Recomputed metrics: `[{"pair":"ad_206@scope_1190","spend_usd":473.16,"outcomes":31,"primary":15.26,"secondary_pct":8.96,"secondary_meets_limit":true},{"pair":"ad_207@scope_1190","spend_usd":473.16,"outcomes":42,"primary":11.27,"secondary_pct":8.7,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_207: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_207: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_247 — WARN
 
@@ -1183,7 +1183,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_249, delivery_1531, outcome-report_5218, secondary-report_1600, scope_792, delivery_1532, outcome-report_5219, secondary-report_1601, ad-limit_772, ad-limit_771, ab-test_249, ad_193, video-segment_510, video-segment_511
 - Recomputed metrics: `[{"pair":"ad_192@scope_792","spend_usd":593.44,"outcomes":28,"primary":21.19,"secondary_pct":5.13,"secondary_meets_limit":true},{"pair":"ad_193@scope_792","spend_usd":593.44,"outcomes":38,"primary":15.62,"secondary_pct":6.54,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_193: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_193: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_250 — WARN
 
@@ -1211,7 +1211,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_254, delivery_1005, outcome-report_2070, secondary-report_1074, scope_454, delivery_1006, outcome-report_2069, secondary-report_1075, ad-limit_97
 - Recomputed metrics: `[{"pair":"ad_127@scope_454","spend_usd":81.74,"outcomes":null,"primary":null,"secondary_pct":7.27,"secondary_meets_limit":true},{"pair":"ad_128@scope_454","spend_usd":81.74,"outcomes":13,"primary":6.29,"secondary_pct":8.11,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_128@scope_454 Open review: EVIDENCE_GAP:ad_127@scope_454
 
 ## case_255 — WARN
 
@@ -1246,7 +1246,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_260, delivery_1010, outcome-report_2082, secondary-report_1079, scope_457, delivery_1011, outcome-report_2081, secondary-report_1080, ad-limit_98, ad_47
 - Recomputed metrics: `[{"pair":"ad_46@scope_457","spend_usd":160.35,"outcomes":null,"primary":null,"secondary_pct":5.52,"secondary_meets_limit":true},{"pair":"ad_47@scope_457","spend_usd":190.41,"outcomes":36,"primary":5.29,"secondary_pct":5.31,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_47: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_47: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: EVIDENCE_GAP:ad_46@scope_457 Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_261 — WARN
 
@@ -1260,14 +1260,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_263, delivery_1013, outcome-report_2090, secondary-report_1082, scope_459, delivery_1014, outcome-report_2089, secondary-report_1083, ad-limit_99, ad_58
 - Recomputed metrics: `[{"pair":"ad_58@scope_459","spend_usd":265.16,"outcomes":null,"primary":null,"secondary_pct":10.32,"secondary_meets_limit":true},{"pair":"ad_61@scope_459","spend_usd":314.84,"outcomes":44,"primary":7.16,"secondary_pct":10.11,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_58: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_58: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: REVIEW_PENDING:ad_61@scope_459 Open review: EVIDENCE_GAP:ad_58@scope_459 Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_264 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_264, delivery_2400, outcome-report_5036, secondary-report_2411, scope_1400, delivery_2401, outcome-report_5038, secondary-report_2412, scope_1401, ad-limit_526, ad-limit_527, ad_24, ad_25
 - Recomputed metrics: `[{"pair":"ad_24@scope_1400","spend_usd":336.12,"outcomes":60,"primary":5.6,"secondary_pct":4.6,"secondary_meets_limit":true},{"pair":"ad_25@scope_1401","spend_usd":336.12,"outcomes":42,"primary":8.0,"secondary_pct":5.68,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_265 — WARN
 
@@ -1295,7 +1295,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_268, delivery_2122, outcome-report_5238, secondary-report_2170, scope_1196, delivery_2123, outcome-report_5239, secondary-report_2171, ad-limit_832, ad-limit_831, ab-test_268, ad_203, video-segment_567, video-segment_568
 - Recomputed metrics: `[{"pair":"ad_202@scope_1196","spend_usd":419.46,"outcomes":47,"primary":8.92,"secondary_pct":8.2,"secondary_meets_limit":true},{"pair":"ad_203@scope_1196","spend_usd":419.46,"outcomes":64,"primary":6.55,"secondary_pct":8.16,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_203: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_203: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_270 — WARN
 
@@ -1351,7 +1351,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_281, delivery_1028, outcome-report_2125, secondary-report_1097, scope_469, delivery_1029, outcome-report_2123, secondary-report_1098, ad-limit_100, ad_135
 - Recomputed metrics: `[{"pair":"ad_135@scope_469","spend_usd":440.28,"outcomes":0,"primary":null,"secondary_pct":10.16,"secondary_meets_limit":true},{"pair":"ad_136@scope_469","spend_usd":522.84,"outcomes":44,"primary":11.88,"secondary_pct":10.47,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_135: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_135: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: REVIEW_PENDING:ad_136@scope_469 Open review: EVIDENCE_GAP:ad_135@scope_469 Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_282 — WARN
 
@@ -1449,7 +1449,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_298, delivery_1040, outcome-report_2152, secondary-report_1109, scope_477, delivery_1041, outcome-report_2151, secondary-report_1110, ad-limit_101
 - Recomputed metrics: `[{"pair":"ad_33@scope_477","spend_usd":115.66,"outcomes":null,"primary":null,"secondary_pct":7.41,"secondary_meets_limit":true},{"pair":"ad_34@scope_477","spend_usd":115.66,"outcomes":13,"primary":8.9,"secondary_pct":8.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_34@scope_477 Open review: EVIDENCE_GAP:ad_33@scope_477
 
 ## case_299 — WARN
 
@@ -1470,7 +1470,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_302, delivery_678, outcome-report_1412, secondary-report_773, scope_229, delivery_679, outcome-report_1414, secondary-report_774, ab-test_302
 - Recomputed metrics: `[{"pair":"ad_117@scope_229","spend_usd":896.07,"outcomes":84,"primary":10.67,"secondary_pct":9.32,"secondary_meets_limit":true},{"pair":"ad_181@scope_229","spend_usd":896.07,"outcomes":147,"primary":6.1,"secondary_pct":null,"secondary_meets_limit":null}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. ad_181@scope_229: secondary window is unresolved.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. ad_181@scope_229: secondary window is unresolved. Open review: LIMIT_UNESTABLISHED:ad_181@scope_229
 
 ## case_303 — WARN
 
@@ -1491,7 +1491,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_305, delivery_2166, outcome-report_5258, secondary-report_2206, scope_1229, delivery_2167, outcome-report_5259, secondary-report_2207, ad-limit_891, ad-limit_892, ab-test_305, ad_213
 - Recomputed metrics: `[{"pair":"ad_213@scope_1229","spend_usd":689.43,"outcomes":49,"primary":14.07,"secondary_pct":8.82,"secondary_meets_limit":true},{"pair":"ad_212@scope_1229","spend_usd":689.43,"outcomes":36,"primary":19.15,"secondary_pct":9.8,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_213: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_213: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_306 — WARN
 
@@ -1526,21 +1526,21 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_311, delivery_1054, outcome-report_2183, secondary-report_1123, scope_486, delivery_1055, outcome-report_2182, secondary-report_1124, ad-limit_102
 - Recomputed metrics: `[{"pair":"ad_131@scope_486","spend_usd":104.7,"outcomes":null,"primary":null,"secondary_pct":7.28,"secondary_meets_limit":true},{"pair":"ad_132@scope_486","spend_usd":104.7,"outcomes":10,"primary":10.47,"secondary_pct":8.14,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: EVIDENCE_GAP:ad_131@scope_486
 
 ## case_312 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_312, delivery_1602, outcome-report_3369, secondary-report_1671, scope_838, delivery_1603, outcome-report_3371, secondary-report_1672, scope_839, ad-limit_269, ad-limit_271
 - Recomputed metrics: `[{"pair":"ad_67@scope_838","spend_usd":941.05,"outcomes":198,"primary":4.75,"secondary_pct":5.56,"secondary_meets_limit":true},{"pair":"ad_68@scope_839","spend_usd":941.05,"outcomes":132,"primary":7.13,"secondary_pct":6.35,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_67@scope_838 Open review: REVIEW_PENDING:ad_68@scope_839
 
 ## case_313 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_313, delivery_2404, outcome-report_5044, secondary-report_2415, scope_1403, delivery_2405, outcome-report_5046, secondary-report_2416, scope_1404, delivery_2406, outcome-report_5048, secondary-report_2417, ad-limit_530, ad-limit_531, ad_81, ad_82
 - Recomputed metrics: `[{"pair":"ad_81@scope_1403","spend_usd":1321.46,"outcomes":322,"primary":4.1,"secondary_pct":6.67,"secondary_meets_limit":true},{"pair":"ad_82@scope_1404","spend_usd":1321.46,"outcomes":224,"primary":5.9,"secondary_pct":7.89,"secondary_meets_limit":true},{"pair":"ad_84@scope_1403","spend_usd":1321.46,"outcomes":434,"primary":3.04,"secondary_pct":14.95,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_314 — WARN
 
@@ -1582,14 +1582,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_319, delivery_2407, outcome-report_5050, secondary-report_2418, scope_1405, delivery_2408, outcome-report_5052, secondary-report_2419, scope_1406, delivery_2409, outcome-report_5054, secondary-report_2420, ad-limit_534, ad-limit_535, ad_37
 - Recomputed metrics: `[{"pair":"ad_37@scope_1405","spend_usd":1084.09,"outcomes":133,"primary":8.15,"secondary_pct":6.25,"secondary_meets_limit":true},{"pair":"ad_38@scope_1406","spend_usd":1084.09,"outcomes":84,"primary":12.91,"secondary_pct":5.59,"secondary_meets_limit":true},{"pair":"ad_154@scope_1405","spend_usd":1084.09,"outcomes":189,"primary":5.74,"secondary_pct":13.4,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: REVIEW_PENDING:ad_38@scope_1406 Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_320 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_320, delivery_2410, outcome-report_5056, secondary-report_2421, scope_1407, delivery_2411, outcome-report_5058, secondary-report_2422, scope_1408, delivery_2412, outcome-report_5060, secondary-report_2423, ad-limit_538, ad-limit_539, ad_118
 - Recomputed metrics: `[{"pair":"ad_117@scope_1407","spend_usd":349.35,"outcomes":110,"primary":3.18,"secondary_pct":6.45,"secondary_meets_limit":true},{"pair":"ad_118@scope_1408","spend_usd":349.35,"outcomes":75,"primary":4.66,"secondary_pct":6.67,"secondary_meets_limit":true},{"pair":"ad_121@scope_1407","spend_usd":349.35,"outcomes":150,"primary":2.33,"secondary_pct":14.94,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: REVIEW_PENDING:ad_117@scope_1407 Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_322 — WARN
 
@@ -1624,21 +1624,21 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_327, delivery_1064, outcome-report_2206, secondary-report_1133, scope_492, delivery_1065, outcome-report_2205, secondary-report_1134, ad-limit_104
 - Recomputed metrics: `[{"pair":"ad_85@scope_492","spend_usd":82.23,"outcomes":null,"primary":null,"secondary_pct":7.08,"secondary_meets_limit":true},{"pair":"ad_86@scope_492","spend_usd":82.23,"outcomes":13,"primary":6.33,"secondary_pct":8.22,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: EVIDENCE_GAP:ad_85@scope_492
 
 ## case_328 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_328, delivery_2413, outcome-report_5062, secondary-report_2424, scope_1409, delivery_2414, outcome-report_5064, secondary-report_2425, scope_1410, delivery_2415, outcome-report_5066, secondary-report_2426, ad-limit_542, ad-limit_543, ad_118
 - Recomputed metrics: `[{"pair":"ad_117@scope_1409","spend_usd":751.77,"outcomes":198,"primary":3.8,"secondary_pct":6.45,"secondary_meets_limit":true},{"pair":"ad_118@scope_1410","spend_usd":751.77,"outcomes":135,"primary":5.57,"secondary_pct":6.67,"secondary_meets_limit":true},{"pair":"ad_121@scope_1409","spend_usd":751.77,"outcomes":270,"primary":2.78,"secondary_pct":14.94,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: REVIEW_PENDING:ad_117@scope_1409 Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_329 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_329, delivery_1066, outcome-report_2209, secondary-report_1135, scope_493, delivery_1067, outcome-report_2211, secondary-report_1136, scope_494
 - Recomputed metrics: `[{"pair":"ad_72@scope_493","spend_usd":335.76,"outcomes":120,"primary":2.8,"secondary_pct":8.0,"secondary_meets_limit":true},{"pair":"ad_71@scope_494","spend_usd":335.76,"outcomes":84,"primary":4.0,"secondary_pct":6.67,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_71@scope_494
 
 ## case_330 — WARN
 
@@ -1659,14 +1659,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_332, delivery_2416, outcome-report_5068, secondary-report_2427, scope_1411, delivery_2417, outcome-report_5070, secondary-report_2428, scope_1412, ad-limit_546, ad-limit_547, ad_46, ad_47
 - Recomputed metrics: `[{"pair":"ad_46@scope_1411","spend_usd":464.12,"outcomes":96,"primary":4.83,"secondary_pct":3.03,"secondary_meets_limit":true},{"pair":"ad_47@scope_1412","spend_usd":464.12,"outcomes":72,"primary":6.45,"secondary_pct":5.26,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_333 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_333, delivery_2418, outcome-report_5072, secondary-report_2429, scope_1413, delivery_2419, outcome-report_5074, secondary-report_2430, scope_1414, ad-limit_550, ad-limit_551, ad_71
 - Recomputed metrics: `[{"pair":"ad_72@scope_1413","spend_usd":677.65,"outcomes":130,"primary":5.21,"secondary_pct":8.0,"secondary_meets_limit":true},{"pair":"ad_71@scope_1414","spend_usd":677.65,"outcomes":100,"primary":6.78,"secondary_pct":9.09,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: REVIEW_PENDING:ad_72@scope_1413 Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_334 — WARN
 
@@ -1743,7 +1743,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_348, delivery_1084, outcome-report_2254, secondary-report_1153, scope_506, delivery_1085, outcome-report_2252, secondary-report_1154, ad-limit_105
 - Recomputed metrics: `[{"pair":"ad_33@scope_506","spend_usd":135.61,"outcomes":22,"primary":6.16,"secondary_pct":7.41,"secondary_meets_limit":true},{"pair":"ad_34@scope_506","spend_usd":135.61,"outcomes":13,"primary":10.43,"secondary_pct":8.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_33@scope_506 Open review: REVIEW_PENDING:ad_34@scope_506
 
 ## case_349 — WARN
 
@@ -1771,7 +1771,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_352, delivery_768, outcome-report_1535, secondary-report_837, scope_299, delivery_769, outcome-report_1537, secondary-report_838, scope_300, delivery_770, outcome-report_1539, secondary-report_839, ad-limit_28, ad_28
 - Recomputed metrics: `[{"pair":"ad_28@scope_299","spend_usd":93.0,"outcomes":26,"primary":3.58,"secondary_pct":7.55,"secondary_meets_limit":true},{"pair":"ad_29@scope_300","spend_usd":93.0,"outcomes":21,"primary":4.43,"secondary_pct":7.84,"secondary_meets_limit":true},{"pair":"ad_29@scope_299","spend_usd":93.0,"outcomes":33,"primary":2.82,"secondary_pct":13.11,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_28: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_28: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_353 — WARN
 
@@ -1813,7 +1813,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_360, delivery_1092, outcome-report_2270, secondary-report_1161, scope_511, delivery_1093, outcome-report_2272, secondary-report_1162
 - Recomputed metrics: `[{"pair":"ad_67@scope_511","spend_usd":786.76,"outcomes":312,"primary":2.52,"secondary_pct":9.0,"secondary_meets_limit":false},{"pair":"ad_68@scope_511","spend_usd":786.76,"outcomes":247,"primary":3.19,"secondary_pct":6.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_68@scope_511
 
 ## case_361 — WARN
 
@@ -1848,7 +1848,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_366, delivery_1101, outcome-report_2291, secondary-report_1170, scope_517, delivery_1102, outcome-report_2290, secondary-report_1171, ad-limit_106, ad_28
 - Recomputed metrics: `[{"pair":"ad_28@scope_517","spend_usd":518.6,"outcomes":null,"primary":null,"secondary_pct":7.87,"secondary_meets_limit":true},{"pair":"ad_29@scope_517","spend_usd":615.8,"outcomes":60,"primary":10.26,"secondary_pct":7.55,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_28: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_28: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: REVIEW_PENDING:ad_29@scope_517 Open review: EVIDENCE_GAP:ad_28@scope_517 Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_367 — WARN
 
@@ -1862,7 +1862,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_370, delivery_1668, outcome-report_3507, secondary-report_1737, scope_883, delivery_1669, outcome-report_3509, secondary-report_1738, scope_884, ad-limit_309, ad-limit_311
 - Recomputed metrics: `[{"pair":"ad_41@scope_883","spend_usd":679.84,"outcomes":168,"primary":4.05,"secondary_pct":7.94,"secondary_meets_limit":true},{"pair":"ad_42@scope_884","spend_usd":679.84,"outcomes":120,"primary":5.67,"secondary_pct":4.88,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_41@scope_883 Open review: REVIEW_PENDING:ad_42@scope_884
 
 ## case_371 — WARN
 
@@ -1883,21 +1883,21 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_374, delivery_777, outcome-report_1553, secondary-report_846, scope_305, delivery_778, outcome-report_1555, secondary-report_847, scope_306, delivery_779, outcome-report_1557, secondary-report_848, ad-limit_37, ad_33
 - Recomputed metrics: `[{"pair":"ad_33@scope_305","spend_usd":100.0,"outcomes":20,"primary":5.0,"secondary_pct":6.38,"secondary_meets_limit":true},{"pair":"ad_34@scope_306","spend_usd":100.0,"outcomes":14,"primary":7.14,"secondary_pct":6.82,"secondary_meets_limit":true},{"pair":"ad_34@scope_305","spend_usd":100.0,"outcomes":27,"primary":3.7,"secondary_pct":12.73,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_33: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_33: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_375 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_375, delivery_2420, outcome-report_5076, secondary-report_2431, scope_1415, delivery_2421, outcome-report_5078, secondary-report_2432, scope_1416, ad-limit_554, ad-limit_555, ad_113, ad_114
 - Recomputed metrics: `[{"pair":"ad_113@scope_1415","spend_usd":664.2,"outcomes":102,"primary":6.51,"secondary_pct":7.69,"secondary_meets_limit":true},{"pair":"ad_114@scope_1416","spend_usd":664.2,"outcomes":66,"primary":10.06,"secondary_pct":7.45,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_376 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_376, delivery_2212, outcome-report_5242, secondary-report_2242, scope_1263, delivery_2213, outcome-report_5243, secondary-report_2243, ad-limit_843, ad-limit_844, ab-test_376, ad_205, video-segment_582, video-segment_583
 - Recomputed metrics: `[{"pair":"ad_205@scope_1263","spend_usd":362.2,"outcomes":46,"primary":7.87,"secondary_pct":0.0,"secondary_meets_limit":true},{"pair":"ad_204@scope_1263","spend_usd":362.2,"outcomes":34,"primary":10.65,"secondary_pct":0.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_205: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_205: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_377 — WARN
 
@@ -1918,7 +1918,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_379, delivery_2219, outcome-report_5248, secondary-report_2248, scope_1268, delivery_2220, outcome-report_5249, secondary-report_2249, ad-limit_862, ad-limit_861, ab-test_379, ad_207, video-segment_600, video-segment_601
 - Recomputed metrics: `[{"pair":"ad_206@scope_1268","spend_usd":473.16,"outcomes":31,"primary":15.26,"secondary_pct":8.96,"secondary_meets_limit":true},{"pair":"ad_207@scope_1268","spend_usd":473.16,"outcomes":42,"primary":11.27,"secondary_pct":8.7,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_207: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_207: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_380 — WARN
 
@@ -1939,7 +1939,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_383, delivery_2422, outcome-report_5080, secondary-report_2433, scope_1417, delivery_2423, outcome-report_5082, secondary-report_2434, scope_1418, ad-limit_558, ad-limit_559, ad_85, ad_86
 - Recomputed metrics: `[{"pair":"ad_85@scope_1417","spend_usd":456.88,"outcomes":216,"primary":2.12,"secondary_pct":7.97,"secondary_meets_limit":true},{"pair":"ad_86@scope_1418","spend_usd":456.88,"outcomes":168,"primary":2.72,"secondary_pct":7.79,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_384 — WARN
 
@@ -1953,14 +1953,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_385, delivery_1679, outcome-report_3530, secondary-report_1748, scope_890, delivery_1680, outcome-report_3532, secondary-report_1749, scope_891, ad-limit_315, ad-limit_317
 - Recomputed metrics: `[{"pair":"ad_97@scope_890","spend_usd":1435.56,"outcomes":252,"primary":5.7,"secondary_pct":6.12,"secondary_meets_limit":true},{"pair":"ad_98@scope_891","spend_usd":1435.56,"outcomes":180,"primary":7.98,"secondary_pct":6.45,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_97@scope_890
 
 ## case_386 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_386, delivery_2424, outcome-report_5084, secondary-report_2435, scope_1419, delivery_2425, outcome-report_5086, secondary-report_2436, scope_1420, ad-limit_562, ad-limit_563, ad_107
 - Recomputed metrics: `[{"pair":"ad_107@scope_1419","spend_usd":434.05,"outcomes":125,"primary":3.47,"secondary_pct":0.0,"secondary_meets_limit":true},{"pair":"ad_108@scope_1420","spend_usd":434.05,"outcomes":95,"primary":4.57,"secondary_pct":0.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_107: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_107: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: REVIEW_PENDING:ad_107@scope_1419 Open review: REVIEW_PENDING:ad_108@scope_1420 Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_387 — WARN
 
@@ -1974,7 +1974,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_388, delivery_2226, outcome-report_5266, secondary-report_2254, scope_1273, delivery_2227, outcome-report_5267, secondary-report_2255, ad-limit_915, ad-limit_916, ab-test_388, ad_216
 - Recomputed metrics: `[{"pair":"ad_216@scope_1273","spend_usd":509.04,"outcomes":93,"primary":5.47,"secondary_pct":7.46,"secondary_meets_limit":true},{"pair":"ad_217@scope_1273","spend_usd":509.04,"outcomes":69,"primary":7.38,"secondary_pct":7.81,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_216: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_216: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_389 — WARN
 
@@ -1988,21 +1988,21 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_390, delivery_1119, outcome-report_2333, secondary-report_1188, scope_529, delivery_1120, outcome-report_2332, secondary-report_1189, ad-limit_107
 - Recomputed metrics: `[{"pair":"ad_117@scope_529","spend_usd":82.11,"outcomes":null,"primary":null,"secondary_pct":7.14,"secondary_meets_limit":true},{"pair":"ad_118@scope_529","spend_usd":82.11,"outcomes":11,"primary":7.46,"secondary_pct":8.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: EVIDENCE_GAP:ad_117@scope_529
 
 ## case_391 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_391, delivery_2229, outcome-report_5274, secondary-report_2257, scope_1275, delivery_2230, outcome-report_5275, secondary-report_2258, ad-limit_940, ad-limit_939, ab-test_391, ad_220, video-segment_618, video-segment_619
 - Recomputed metrics: `[{"pair":"ad_221@scope_1275","spend_usd":664.08,"outcomes":82,"primary":8.1,"secondary_pct":6.38,"secondary_meets_limit":true},{"pair":"ad_220@scope_1275","spend_usd":664.08,"outcomes":110,"primary":6.04,"secondary_pct":7.41,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_220: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_220: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_392 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_392, delivery_2426, outcome-report_5088, secondary-report_2437, scope_1421, delivery_2427, outcome-report_5090, secondary-report_2438, scope_1422, ad-limit_566, ad-limit_567, ad_24, ad_25
 - Recomputed metrics: `[{"pair":"ad_24@scope_1421","spend_usd":797.3,"outcomes":140,"primary":5.69,"secondary_pct":4.6,"secondary_meets_limit":true},{"pair":"ad_25@scope_1422","spend_usd":797.3,"outcomes":98,"primary":8.14,"secondary_pct":5.68,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_393 — WARN
 
@@ -2016,7 +2016,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_394, delivery_1689, outcome-report_5220, secondary-report_1758, scope_896, delivery_1690, outcome-report_5221, secondary-report_1759, ad-limit_778, ad-limit_777, ab-test_394, ad_193, video-segment_513, video-segment_514
 - Recomputed metrics: `[{"pair":"ad_192@scope_896","spend_usd":593.44,"outcomes":28,"primary":21.19,"secondary_pct":5.13,"secondary_meets_limit":true},{"pair":"ad_193@scope_896","spend_usd":593.44,"outcomes":38,"primary":15.62,"secondary_pct":6.54,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_193: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_193: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_395 — WARN
 
@@ -2037,56 +2037,56 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_397, delivery_2232, outcome-report_5252, secondary-report_2260, scope_1277, delivery_2233, outcome-report_5253, secondary-report_2261, ad-limit_873, ad-limit_874, ab-test_397, ad_208, video-segment_609, video-segment_610
 - Recomputed metrics: `[{"pair":"ad_208@scope_1277","spend_usd":791.44,"outcomes":101,"primary":7.84,"secondary_pct":6.52,"secondary_meets_limit":true},{"pair":"ad_209@scope_1277","spend_usd":791.44,"outcomes":75,"primary":10.55,"secondary_pct":7.41,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_208: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_208: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_398 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_398, delivery_1696, outcome-report_3565, secondary-report_1765, scope_900, delivery_1697, outcome-report_3567, secondary-report_1766, scope_901, ad-limit_321, ad-limit_323
 - Recomputed metrics: `[{"pair":"ad_135@scope_900","spend_usd":446.95,"outcomes":110,"primary":4.06,"secondary_pct":9.72,"secondary_meets_limit":true},{"pair":"ad_136@scope_901","spend_usd":446.95,"outcomes":80,"primary":5.59,"secondary_pct":10.34,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_135@scope_900
 
 ## case_399 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_399, delivery_684, outcome-report_1424, secondary-report_780, scope_233, delivery_685, outcome-report_1426, secondary-report_781, ab-test_399
 - Recomputed metrics: `[{"pair":"ad_123@scope_233","spend_usd":373.4,"outcomes":65,"primary":2356.6,"secondary_pct":6.61,"secondary_meets_limit":true},{"pair":"ad_182@scope_233","spend_usd":373.4,"outcomes":110,"primary":4246.6,"secondary_pct":null,"secondary_meets_limit":null}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Free-text economic completeness needs review for this net-value request. ad_182@scope_233: secondary window is unresolved.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Free-text economic completeness needs review for this net-value request. ad_182@scope_233: secondary window is unresolved. Open review: LIMIT_UNESTABLISHED:ad_182@scope_233
 
 ## case_400 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_400, delivery_1698, outcome-report_3569, secondary-report_1767, scope_902, delivery_1699, outcome-report_3571, secondary-report_1768, scope_903, ad-limit_325, ad-limit_327
 - Recomputed metrics: `[{"pair":"ad_46@scope_902","spend_usd":631.86,"outcomes":108,"primary":5.85,"secondary_pct":5.56,"secondary_meets_limit":true},{"pair":"ad_47@scope_903","spend_usd":631.86,"outcomes":72,"primary":8.78,"secondary_pct":5.73,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_46@scope_902
 
 ## case_401 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_401, delivery_2428, outcome-report_5092, secondary-report_2439, scope_1423, delivery_2429, outcome-report_5094, secondary-report_2440, scope_1424, ad-limit_570, ad-limit_571, ad_46, ad_47
 - Recomputed metrics: `[{"pair":"ad_46@scope_1423","spend_usd":434.04,"outcomes":96,"primary":4.52,"secondary_pct":3.03,"secondary_meets_limit":true},{"pair":"ad_47@scope_1424","spend_usd":434.04,"outcomes":72,"primary":6.03,"secondary_pct":5.26,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_402 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_402, delivery_2430, outcome-report_5096, secondary-report_2441, scope_1425, delivery_2431, outcome-report_5098, secondary-report_2442, scope_1426, delivery_2432, outcome-report_5100, secondary-report_2443, ad-limit_574, ad-limit_575, ad_67, ad_68
 - Recomputed metrics: `[{"pair":"ad_67@scope_1425","spend_usd":1622.61,"outcomes":231,"primary":7.02,"secondary_pct":5.33,"secondary_meets_limit":true},{"pair":"ad_68@scope_1426","spend_usd":1622.61,"outcomes":154,"primary":10.54,"secondary_pct":4.88,"secondary_meets_limit":true},{"pair":"ad_70@scope_1425","spend_usd":1622.61,"outcomes":319,"primary":5.09,"secondary_pct":13.04,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_404 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_404, delivery_2433, outcome-report_5102, secondary-report_2444, scope_1427, delivery_2434, outcome-report_5104, secondary-report_2445, scope_1428, delivery_2435, outcome-report_5106, secondary-report_2446, ad-limit_578, ad-limit_579, ad_67, ad_68
 - Recomputed metrics: `[{"pair":"ad_67@scope_1427","spend_usd":1137.92,"outcomes":168,"primary":6.77,"secondary_pct":5.33,"secondary_meets_limit":true},{"pair":"ad_68@scope_1428","spend_usd":1137.92,"outcomes":112,"primary":10.16,"secondary_pct":4.88,"secondary_meets_limit":true},{"pair":"ad_70@scope_1427","spend_usd":1137.92,"outcomes":232,"primary":4.9,"secondary_pct":13.04,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_406 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_406, delivery_1127, outcome-report_2350, secondary-report_1196, scope_534, delivery_1128, outcome-report_2349, secondary-report_1197, ad-limit_108, ad_114
 - Recomputed metrics: `[{"pair":"ad_113@scope_534","spend_usd":352.45,"outcomes":null,"primary":null,"secondary_pct":7.41,"secondary_meets_limit":true},{"pair":"ad_114@scope_534","spend_usd":418.5,"outcomes":50,"primary":8.37,"secondary_pct":7.48,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_114: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_114: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: EVIDENCE_GAP:ad_113@scope_534 Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_407 — WARN
 
@@ -2100,14 +2100,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_408, delivery_1130, outcome-report_2356, secondary-report_1199, scope_536, delivery_1131, outcome-report_2358, secondary-report_1200
 - Recomputed metrics: `[{"pair":"ad_113@scope_536","spend_usd":518.4,"outcomes":114,"primary":4.55,"secondary_pct":11.0,"secondary_meets_limit":false},{"pair":"ad_114@scope_536","spend_usd":518.4,"outcomes":84,"primary":6.17,"secondary_pct":8.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_114@scope_536
 
 ## case_409 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_409, delivery_2238, outcome-report_5260, secondary-report_2266, scope_1281, delivery_2239, outcome-report_5261, secondary-report_2267, ad-limit_897, ad-limit_898, ab-test_409, ad_213
 - Recomputed metrics: `[{"pair":"ad_213@scope_1281","spend_usd":689.43,"outcomes":49,"primary":14.07,"secondary_pct":8.82,"secondary_meets_limit":true},{"pair":"ad_212@scope_1281","spend_usd":689.43,"outcomes":36,"primary":19.15,"secondary_pct":9.8,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_213: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_213: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_411 — WARN
 
@@ -2135,7 +2135,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_414, delivery_801, outcome-report_1601, secondary-report_870, scope_321, delivery_802, outcome-report_1603, secondary-report_871, scope_322, delivery_803, outcome-report_1605, secondary-report_872, ad-limit_61, ad_92
 - Recomputed metrics: `[{"pair":"ad_92@scope_321","spend_usd":92.0,"outcomes":26,"primary":3.54,"secondary_pct":7.55,"secondary_meets_limit":true},{"pair":"ad_93@scope_322","spend_usd":92.0,"outcomes":19,"primary":4.84,"secondary_pct":8.16,"secondary_meets_limit":true},{"pair":"ad_93@scope_321","spend_usd":92.0,"outcomes":33,"primary":2.79,"secondary_pct":13.11,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_92: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_92: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_415 — WARN
 
@@ -2149,14 +2149,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_416, delivery_2436, outcome-report_5108, secondary-report_2447, scope_1429, delivery_2437, outcome-report_5110, secondary-report_2448, scope_1430, ad-limit_582, ad-limit_583, ad_107
 - Recomputed metrics: `[{"pair":"ad_107@scope_1429","spend_usd":361.72,"outcomes":100,"primary":3.62,"secondary_pct":0.0,"secondary_meets_limit":true},{"pair":"ad_108@scope_1430","spend_usd":361.72,"outcomes":76,"primary":4.76,"secondary_pct":0.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_107: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_107: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: REVIEW_PENDING:ad_107@scope_1429 Open review: REVIEW_PENDING:ad_108@scope_1430 Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_417 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_417, delivery_1136, outcome-report_2368, secondary-report_1205, scope_540, delivery_1137, outcome-report_2370, secondary-report_1206
 - Recomputed metrics: `[{"pair":"ad_24@scope_540","spend_usd":335.84,"outcomes":84,"primary":4.0,"secondary_pct":8.0,"secondary_meets_limit":true},{"pair":"ad_25@scope_540","spend_usd":335.84,"outcomes":64,"primary":5.25,"secondary_pct":6.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_24@scope_540 Open review: REVIEW_PENDING:ad_25@scope_540
 
 ## case_418 — WARN
 
@@ -2184,14 +2184,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_422, delivery_1146, outcome-report_2393, secondary-report_1215, scope_547, delivery_1147, outcome-report_2391, secondary-report_1216, ad-limit_111
 - Recomputed metrics: `[{"pair":"ad_01@scope_547","spend_usd":83.53,"outcomes":20,"primary":4.18,"secondary_pct":9.52,"secondary_meets_limit":true},{"pair":"ad_05@scope_547","spend_usd":83.53,"outcomes":11,"primary":7.59,"secondary_pct":9.88,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_01@scope_547 Open review: REVIEW_PENDING:ad_05@scope_547
 
 ## case_423 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_423, delivery_1705, outcome-report_3584, secondary-report_1774, scope_908, delivery_1706, outcome-report_3586, secondary-report_1775, scope_909, ad-limit_335, ad-limit_337
 - Recomputed metrics: `[{"pair":"ad_63@scope_908","spend_usd":486.0,"outcomes":126,"primary":3.86,"secondary_pct":2.54,"secondary_meets_limit":true},{"pair":"ad_64@scope_909","spend_usd":486.0,"outcomes":90,"primary":5.4,"secondary_pct":1.92,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_63@scope_908
 
 ## case_424 — WARN
 
@@ -2247,7 +2247,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_432, delivery_1154, outcome-report_2411, secondary-report_1223, scope_552, delivery_1155, outcome-report_2410, secondary-report_1224, ad-limit_112, ad_21
 - Recomputed metrics: `[{"pair":"ad_21@scope_552","spend_usd":342.35,"outcomes":null,"primary":null,"secondary_pct":5.97,"secondary_meets_limit":true},{"pair":"ad_23@scope_552","spend_usd":406.6,"outcomes":50,"primary":8.13,"secondary_pct":6.06,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_21: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_21: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: REVIEW_PENDING:ad_23@scope_552 Open review: EVIDENCE_GAP:ad_21@scope_552 Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_433 — WARN
 
@@ -2268,21 +2268,21 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_435, delivery_2249, outcome-report_5276, secondary-report_2275, scope_1289, delivery_2250, outcome-report_5277, secondary-report_2276, ad-limit_946, ad-limit_945, ab-test_435, ad_220, video-segment_624, video-segment_625
 - Recomputed metrics: `[{"pair":"ad_221@scope_1289","spend_usd":664.08,"outcomes":82,"primary":8.1,"secondary_pct":6.38,"secondary_meets_limit":true},{"pair":"ad_220@scope_1289","spend_usd":664.08,"outcomes":110,"primary":6.04,"secondary_pct":7.41,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_220: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_220: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_436 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_436, delivery_1720, outcome-report_3615, secondary-report_1789, scope_919, delivery_1721, outcome-report_3617, secondary-report_1790, scope_920, ad-limit_341, ad-limit_343
 - Recomputed metrics: `[{"pair":"ad_67@scope_919","spend_usd":1344.72,"outcomes":234,"primary":5.75,"secondary_pct":5.56,"secondary_meets_limit":true},{"pair":"ad_68@scope_920","spend_usd":1344.72,"outcomes":156,"primary":8.62,"secondary_pct":6.35,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_68@scope_920
 
 ## case_437 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_437, delivery_690, outcome-report_1436, secondary-report_787, scope_237, delivery_691, outcome-report_1438, secondary-report_788, ab-test_437
 - Recomputed metrics: `[{"pair":"ad_127@scope_237","spend_usd":652.88,"outcomes":112,"primary":5.83,"secondary_pct":8.79,"secondary_meets_limit":true},{"pair":"ad_183@scope_237","spend_usd":652.88,"outcomes":184,"primary":3.55,"secondary_pct":null,"secondary_meets_limit":null}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. ad_183@scope_237: secondary window is unresolved.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. ad_183@scope_237: secondary window is unresolved. Open review: LIMIT_UNESTABLISHED:ad_183@scope_237
 
 ## case_438 — WARN
 
@@ -2296,7 +2296,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_440, delivery_1160, outcome-report_2424, secondary-report_1229, scope_556, delivery_1161, outcome-report_2426, secondary-report_1230, ad-limit_710, ad-limit_712
 - Recomputed metrics: `[{"pair":"ad_28@scope_556","spend_usd":447.08,"outcomes":88,"primary":88,"secondary_pct":7.69,"secondary_meets_limit":true},{"pair":"ad_29@scope_556","spend_usd":447.08,"outcomes":64,"primary":64,"secondary_pct":7.46,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_28@scope_556 Open review: REVIEW_PENDING:ad_29@scope_556
 
 ## case_441 — WARN
 
@@ -2331,7 +2331,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_446, delivery_804, outcome-report_1607, secondary-report_873, scope_323, delivery_805, outcome-report_1609, secondary-report_874, scope_324, delivery_806, outcome-report_1611, secondary-report_875, ad-limit_64, ad_102, ad_101
 - Recomputed metrics: `[{"pair":"ad_102@scope_323","spend_usd":106.0,"outcomes":21,"primary":5.05,"secondary_pct":4.17,"secondary_meets_limit":true},{"pair":"ad_101@scope_324","spend_usd":106.0,"outcomes":15,"primary":7.07,"secondary_pct":6.67,"secondary_meets_limit":true},{"pair":"ad_101@scope_323","spend_usd":106.0,"outcomes":28,"primary":3.79,"secondary_pct":10.71,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_102: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_102: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_447 — WARN
 
@@ -2352,7 +2352,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_449, delivery_643, outcome-report_1342, secondary-report_737, scope_206, delivery_644, delivery_645, outcome-report_1344, outcome-report_1346, secondary-report_738, secondary-report_739, ab-test_449, ad_173
 - Recomputed metrics: `[{"pair":"ad_92@scope_206","spend_usd":638.85,"outcomes":65,"primary":9.83,"secondary_pct":9.35,"secondary_meets_limit":true},{"pair":"ad_173@scope_206","spend_usd":638.85,"outcomes":120,"primary":5.32,"secondary_pct":9.17,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_173: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_173: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_450 — WARN
 
@@ -2380,28 +2380,28 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_453, delivery_1163, outcome-report_2431, secondary-report_1232, scope_558, delivery_1164, outcome-report_2433, secondary-report_1233
 - Recomputed metrics: `[{"pair":"ad_97@scope_558","spend_usd":652.8,"outcomes":168,"primary":3.89,"secondary_pct":11.0,"secondary_meets_limit":false},{"pair":"ad_98@scope_558","spend_usd":652.8,"outcomes":128,"primary":5.1,"secondary_pct":8.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_98@scope_558
 
 ## case_454 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_454, delivery_2262, outcome-report_5264, secondary-report_2287, scope_1299, delivery_2263, outcome-report_5265, secondary-report_2288, ad-limit_910, ad-limit_909, ab-test_454, ad_215
 - Recomputed metrics: `[{"pair":"ad_214@scope_1299","spend_usd":703.52,"outcomes":74,"primary":9.51,"secondary_pct":4.76,"secondary_meets_limit":true},{"pair":"ad_215@scope_1299","spend_usd":703.52,"outcomes":100,"primary":7.04,"secondary_pct":5.97,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_215: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_215: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_455 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_455, delivery_2265, outcome-report_5268, secondary-report_2290, scope_1301, delivery_2266, outcome-report_5269, secondary-report_2291, ad-limit_921, ad-limit_922, ab-test_455, ad_216
 - Recomputed metrics: `[{"pair":"ad_216@scope_1301","spend_usd":509.04,"outcomes":93,"primary":5.47,"secondary_pct":7.46,"secondary_meets_limit":true},{"pair":"ad_217@scope_1301","spend_usd":509.04,"outcomes":69,"primary":7.38,"secondary_pct":7.81,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_216: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_216: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_456 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_456, delivery_2268, outcome-report_5224, secondary-report_2293, scope_1303, delivery_2269, outcome-report_5225, secondary-report_2294, ad-limit_789, ad-limit_790, ab-test_456, ad_195, video-segment_528, video-segment_529
 - Recomputed metrics: `[{"pair":"ad_195@scope_1303","spend_usd":775.44,"outcomes":93,"primary":8.34,"secondary_pct":6.56,"secondary_meets_limit":true},{"pair":"ad_194@scope_1303","spend_usd":775.44,"outcomes":69,"primary":11.24,"secondary_pct":7.46,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_195: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_195: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_457 — WARN
 
@@ -2422,7 +2422,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_459, delivery_2271, outcome-report_4771, secondary-report_2296, scope_1306, delivery_2272, outcome-report_4773, secondary-report_2297, ad-limit_701, ad_24
 - Recomputed metrics: `[{"pair":"ad_24@scope_1306","spend_usd":74.04,"outcomes":14,"primary":5.29,"secondary_pct":4.65,"secondary_meets_limit":true},{"pair":"ad_25@scope_1306","spend_usd":74.04,"outcomes":10,"primary":7.4,"secondary_pct":6.38,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_24: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_24: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_460 — WARN
 
@@ -2436,14 +2436,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_461, delivery_1166, outcome-report_2437, secondary-report_1235, scope_560, delivery_1167, outcome-report_2439, secondary-report_1236
 - Recomputed metrics: `[{"pair":"ad_97@scope_560","spend_usd":775.4,"outcomes":210,"primary":3.69,"secondary_pct":10.0,"secondary_meets_limit":true},{"pair":"ad_98@scope_560","spend_usd":775.4,"outcomes":160,"primary":4.85,"secondary_pct":8.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_97@scope_560 Open review: REVIEW_PENDING:ad_98@scope_560
 
 ## case_462 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_462, delivery_1751, outcome-report_3680, secondary-report_1820, scope_938, delivery_1752, outcome-report_3682, secondary-report_1821, scope_939, ad-limit_355, ad-limit_357
 - Recomputed metrics: `[{"pair":"ad_09@scope_938","spend_usd":994.18,"outcomes":176,"primary":176,"secondary_pct":1.96,"secondary_meets_limit":true},{"pair":"ad_11@scope_939","spend_usd":994.18,"outcomes":110,"primary":110,"secondary_pct":2.53,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_11@scope_939
 
 ## case_463 — WARN
 
@@ -2464,14 +2464,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_465, delivery_2438, outcome-report_5112, secondary-report_2449, scope_1431, delivery_2439, outcome-report_5114, secondary-report_2450, scope_1432, delivery_2440, outcome-report_5116, secondary-report_2451, ad-limit_586, ad-limit_587, ad_37
 - Recomputed metrics: `[{"pair":"ad_37@scope_1431","spend_usd":1336.8,"outcomes":190,"primary":7.04,"secondary_pct":6.25,"secondary_meets_limit":true},{"pair":"ad_38@scope_1432","spend_usd":1336.8,"outcomes":120,"primary":11.14,"secondary_pct":5.59,"secondary_meets_limit":true},{"pair":"ad_154@scope_1431","spend_usd":1336.8,"outcomes":270,"primary":4.95,"secondary_pct":13.4,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: REVIEW_PENDING:ad_38@scope_1432 Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_466 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_466, delivery_1169, outcome-report_2443, secondary-report_1238, scope_562, delivery_1170, outcome-report_2445, secondary-report_1239
 - Recomputed metrics: `[{"pair":"ad_09@scope_562","spend_usd":809.28,"outcomes":198,"primary":198,"secondary_pct":7.0,"secondary_meets_limit":false},{"pair":"ad_11@scope_562","spend_usd":809.28,"outcomes":153,"primary":153,"secondary_pct":4.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_11@scope_562
 
 ## case_467 — WARN
 
@@ -2499,7 +2499,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_470, ad-limit_742, delivery_1172, outcome-report_2452, secondary-report_1241, scope_564, ad-limit_740, delivery_1173, outcome-report_2451, secondary-report_1242
 - Recomputed metrics: `[{"pair":"ad_102@scope_564","spend_usd":988.47,"outcomes":108,"primary":-44.0,"secondary_pct":5.88,"secondary_meets_limit":true},{"pair":"ad_101@scope_564","spend_usd":988.47,"outcomes":144,"primary":-35.25,"secondary_pct":6.19,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Free-text economic completeness needs review for this net-value request.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Free-text economic completeness needs review for this net-value request. Open review: REVIEW_PENDING:ad_101@scope_564 Open review: REVIEW_PENDING:ad_102@scope_564
 
 ## case_471 — WARN
 
@@ -2520,7 +2520,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_473, delivery_1769, outcome-report_3718, secondary-report_1838, scope_951, delivery_1770, outcome-report_3720, secondary-report_1839, scope_952, ad-limit_371, ad-limit_373
 - Recomputed metrics: `[{"pair":"ad_37@scope_951","spend_usd":789.53,"outcomes":98,"primary":8.06,"secondary_pct":4.6,"secondary_meets_limit":true},{"pair":"ad_38@scope_952","spend_usd":789.53,"outcomes":56,"primary":14.1,"secondary_pct":5.26,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_38@scope_952
 
 ## case_474 — WARN
 
@@ -2534,7 +2534,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_477, delivery_1178, outcome-report_2462, secondary-report_1247, scope_568, delivery_1179, outcome-report_2464, secondary-report_1248, ad-limit_721, ad-limit_719
 - Recomputed metrics: `[{"pair":"ad_13@scope_568","spend_usd":1183.49,"outcomes":253,"primary":253,"secondary_pct":7.89,"secondary_meets_limit":true},{"pair":"ad_12@scope_568","spend_usd":1183.49,"outcomes":187,"primary":187,"secondary_pct":7.14,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_13@scope_568 Open review: REVIEW_PENDING:ad_12@scope_568
 
 ## case_479 — WARN
 
@@ -2555,14 +2555,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_481, delivery_1184, outcome-report_2475, secondary-report_1253, scope_572, delivery_1185, outcome-report_2477, secondary-report_1254
 - Recomputed metrics: `[{"pair":"ad_107@scope_572","spend_usd":283.2,"outcomes":76,"primary":3.73,"secondary_pct":2.0,"secondary_meets_limit":true},{"pair":"ad_108@scope_572","spend_usd":283.2,"outcomes":56,"primary":5.06,"secondary_pct":0.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_107@scope_572 Open review: REVIEW_PENDING:ad_108@scope_572
 
 ## case_482 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_482, delivery_1187, outcome-report_2484, secondary-report_1256, scope_574, delivery_1188, outcome-report_2482, secondary-report_1257, ad-limit_113, ad_101
 - Recomputed metrics: `[{"pair":"ad_102@scope_574","spend_usd":454.72,"outcomes":0,"primary":null,"secondary_pct":5.56,"secondary_meets_limit":true},{"pair":"ad_101@scope_574","spend_usd":540.0,"outcomes":48,"primary":11.25,"secondary_pct":5.94,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_101: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_101: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: EVIDENCE_GAP:ad_102@scope_574 Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_483 — WARN
 
@@ -2597,7 +2597,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_487, delivery_1190, outcome-report_2491, secondary-report_1259, scope_576, delivery_1191, outcome-report_2490, secondary-report_1260, ad-limit_114
 - Recomputed metrics: `[{"pair":"ad_01@scope_576","spend_usd":89.35,"outcomes":null,"primary":null,"secondary_pct":9.52,"secondary_meets_limit":true},{"pair":"ad_05@scope_576","spend_usd":89.35,"outcomes":11,"primary":8.12,"secondary_pct":9.88,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_05@scope_576 Open review: EVIDENCE_GAP:ad_01@scope_576
 
 ## case_488 — WARN
 
@@ -2611,7 +2611,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_490, delivery_795, outcome-report_1589, secondary-report_864, scope_317, delivery_796, outcome-report_1591, secondary-report_865, scope_318, delivery_797, outcome-report_1593, secondary-report_866, ad-limit_55, ad_75
 - Recomputed metrics: `[{"pair":"ad_75@scope_317","spend_usd":104.0,"outcomes":23,"primary":4.52,"secondary_pct":16.0,"secondary_meets_limit":true},{"pair":"ad_76@scope_318","spend_usd":104.0,"outcomes":16,"primary":6.5,"secondary_pct":15.22,"secondary_meets_limit":true},{"pair":"ad_76@scope_317","spend_usd":104.0,"outcomes":30,"primary":3.47,"secondary_pct":20.69,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_75: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_75: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_491 — WARN
 
@@ -2639,35 +2639,35 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_495, delivery_2441, outcome-report_5118, secondary-report_2452, scope_1433, delivery_2442, outcome-report_5120, secondary-report_2453, scope_1434, ad-limit_590, ad-limit_591, ad_131, ad_132
 - Recomputed metrics: `[{"pair":"ad_131@scope_1433","spend_usd":546.0,"outcomes":84,"primary":6.5,"secondary_pct":8.33,"secondary_meets_limit":true},{"pair":"ad_132@scope_1434","spend_usd":546.0,"outcomes":60,"primary":9.1,"secondary_pct":6.94,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_497 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_497, delivery_1198, outcome-report_2506, secondary-report_1267, scope_581, delivery_1199, outcome-report_2508, secondary-report_1268
 - Recomputed metrics: `[{"pair":"ad_113@scope_581","spend_usd":680.48,"outcomes":152,"primary":4.48,"secondary_pct":10.0,"secondary_meets_limit":true},{"pair":"ad_114@scope_581","spend_usd":680.48,"outcomes":112,"primary":6.08,"secondary_pct":8.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_113@scope_581 Open review: REVIEW_PENDING:ad_114@scope_581
 
 ## case_498 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_498, delivery_1201, outcome-report_2514, secondary-report_1270, scope_583, delivery_1202, outcome-report_2513, secondary-report_1271, ad-limit_115
 - Recomputed metrics: `[{"pair":"ad_67@scope_583","spend_usd":111.76,"outcomes":null,"primary":null,"secondary_pct":6.25,"secondary_meets_limit":true},{"pair":"ad_68@scope_583","spend_usd":111.76,"outcomes":13,"primary":8.6,"secondary_pct":5.41,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: EVIDENCE_GAP:ad_67@scope_583
 
 ## case_499 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_499, delivery_1792, outcome-report_3765, secondary-report_1861, scope_970, delivery_1793, outcome-report_3767, secondary-report_1862, scope_971, ad-limit_393, ad-limit_395
 - Recomputed metrics: `[{"pair":"ad_41@scope_970","spend_usd":1212.64,"outcomes":273,"primary":4.44,"secondary_pct":7.94,"secondary_meets_limit":true},{"pair":"ad_42@scope_971","spend_usd":1212.64,"outcomes":195,"primary":6.22,"secondary_pct":4.88,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_42@scope_971
 
 ## case_500 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_500, delivery_2443, outcome-report_5122, secondary-report_2454, scope_1435, delivery_2444, outcome-report_5124, secondary-report_2455, scope_1436, ad-limit_594, ad-limit_595, ad_139, ad_140
 - Recomputed metrics: `[{"pair":"ad_139@scope_1435","spend_usd":875.84,"outcomes":168,"primary":5.21,"secondary_pct":9.15,"secondary_meets_limit":true},{"pair":"ad_140@scope_1436","spend_usd":875.84,"outcomes":126,"primary":6.95,"secondary_pct":8.93,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_501 — WARN
 
@@ -2730,14 +2730,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_514, delivery_1812, outcome-report_3807, secondary-report_1881, scope_982, delivery_1813, outcome-report_3809, secondary-report_1882, scope_983, ad-limit_401, ad-limit_403
 - Recomputed metrics: `[{"pair":"ad_92@scope_982","spend_usd":811.25,"outcomes":198,"primary":4.1,"secondary_pct":7.41,"secondary_meets_limit":true},{"pair":"ad_93@scope_983","spend_usd":811.25,"outcomes":132,"primary":6.15,"secondary_pct":7.64,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_92@scope_982
 
 ## case_515 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_515, delivery_2445, outcome-report_5126, secondary-report_2456, scope_1437, delivery_2446, outcome-report_5128, secondary-report_2457, scope_1438, ad-limit_598, ad-limit_599, ad_71
 - Recomputed metrics: `[{"pair":"ad_72@scope_1437","spend_usd":531.88,"outcomes":104,"primary":5.11,"secondary_pct":8.0,"secondary_meets_limit":true},{"pair":"ad_71@scope_1438","spend_usd":531.88,"outcomes":80,"primary":6.65,"secondary_pct":9.09,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: REVIEW_PENDING:ad_72@scope_1437 Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_516 — WARN
 
@@ -2772,7 +2772,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_520, delivery_1221, outcome-report_2558, secondary-report_1290, scope_596, delivery_1222, outcome-report_2557, secondary-report_1291, ad-limit_722, ad-limit_724
 - Recomputed metrics: `[{"pair":"ad_13@scope_596","spend_usd":811.3,"outcomes":91,"primary":91,"secondary_pct":7.89,"secondary_meets_limit":true},{"pair":"ad_12@scope_596","spend_usd":811.3,"outcomes":119,"primary":119,"secondary_pct":7.14,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_12@scope_596 Open review: REVIEW_PENDING:ad_13@scope_596
 
 ## case_521 — WARN
 
@@ -2786,21 +2786,21 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_522, delivery_1227, outcome-report_2570, secondary-report_1296, scope_600, delivery_1228, outcome-report_2569, secondary-report_1297, ad-limit_116
 - Recomputed metrics: `[{"pair":"ad_92@scope_600","spend_usd":81.98,"outcomes":null,"primary":null,"secondary_pct":7.89,"secondary_meets_limit":true},{"pair":"ad_93@scope_600","spend_usd":81.98,"outcomes":10,"primary":8.2,"secondary_pct":7.69,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_93@scope_600 Open review: EVIDENCE_GAP:ad_92@scope_600
 
 ## case_523 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_523, delivery_2447, outcome-report_5130, secondary-report_2458, scope_1439, delivery_2448, outcome-report_5132, secondary-report_2459, scope_1440, ad-limit_602, ad-limit_603, ad_85, ad_86
 - Recomputed metrics: `[{"pair":"ad_85@scope_1439","spend_usd":591.4,"outcomes":270,"primary":2.19,"secondary_pct":7.97,"secondary_meets_limit":true},{"pair":"ad_86@scope_1440","spend_usd":591.4,"outcomes":210,"primary":2.82,"secondary_pct":7.79,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_525 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_525, delivery_1229, outcome-report_2575, secondary-report_1298, scope_601, delivery_1230, outcome-report_2574, secondary-report_1299, ad-limit_117, ad_108
 - Recomputed metrics: `[{"pair":"ad_107@scope_601","spend_usd":230.56,"outcomes":null,"primary":null,"secondary_pct":0.0,"secondary_meets_limit":true},{"pair":"ad_108@scope_601","spend_usd":273.8,"outcomes":52,"primary":5.27,"secondary_pct":0.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_108: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_108: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: EVIDENCE_GAP:ad_107@scope_601 Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_526 — WARN
 
@@ -2842,7 +2842,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_533, delivery_2451, outcome-report_5138, secondary-report_2462, scope_1442, delivery_2452, outcome-report_5140, secondary-report_2463, scope_1443, delivery_2453, outcome-report_5142, secondary-report_2464, ad-limit_606, ad-limit_607, ad_42
 - Recomputed metrics: `[{"pair":"ad_41@scope_1442","spend_usd":1121.01,"outcomes":242,"primary":4.63,"secondary_pct":5.56,"secondary_meets_limit":true},{"pair":"ad_42@scope_1443","spend_usd":1121.01,"outcomes":165,"primary":6.79,"secondary_pct":6.67,"secondary_meets_limit":true},{"pair":"ad_45@scope_1442","spend_usd":1121.01,"outcomes":330,"primary":3.4,"secondary_pct":15.0,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: REVIEW_PENDING:ad_41@scope_1442 Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_534 — WARN
 
@@ -2863,7 +2863,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_536, delivery_2309, outcome-report_5244, secondary-report_2326, scope_1333, delivery_2310, outcome-report_5245, secondary-report_2327, ad-limit_849, ad-limit_850, ab-test_536, ad_205, video-segment_588, video-segment_589
 - Recomputed metrics: `[{"pair":"ad_205@scope_1333","spend_usd":362.2,"outcomes":46,"primary":7.87,"secondary_pct":0.0,"secondary_meets_limit":true},{"pair":"ad_204@scope_1333","spend_usd":362.2,"outcomes":34,"primary":10.65,"secondary_pct":0.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_205: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_205: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_537 — WARN
 
@@ -2898,7 +2898,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_542, delivery_1237, outcome-report_2593, secondary-report_1306, scope_606, delivery_1238, outcome-report_2595, secondary-report_1307
 - Recomputed metrics: `[{"pair":"ad_107@scope_606","spend_usd":432.54,"outcomes":114,"primary":3.79,"secondary_pct":3.0,"secondary_meets_limit":false},{"pair":"ad_108@scope_606","spend_usd":432.54,"outcomes":84,"primary":5.15,"secondary_pct":0.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_108@scope_606
 
 ## case_543 — WARN
 
@@ -2912,14 +2912,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_544, delivery_1847, outcome-report_3882, secondary-report_1916, scope_1006, delivery_1848, outcome-report_3884, secondary-report_1917, scope_1007, ad-limit_419, ad-limit_421
 - Recomputed metrics: `[{"pair":"ad_117@scope_1006","spend_usd":689.5,"outcomes":147,"primary":4.69,"secondary_pct":7.41,"secondary_meets_limit":true},{"pair":"ad_118@scope_1007","spend_usd":689.5,"outcomes":105,"primary":6.57,"secondary_pct":4.76,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_117@scope_1006 Open review: REVIEW_PENDING:ad_118@scope_1007
 
 ## case_545 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_545, delivery_1240, outcome-report_2601, secondary-report_1309, scope_608, delivery_1241, outcome-report_2600, secondary-report_1310, ad-limit_119
 - Recomputed metrics: `[{"pair":"ad_97@scope_608","spend_usd":118.68,"outcomes":null,"primary":null,"secondary_pct":7.25,"secondary_meets_limit":true},{"pair":"ad_98@scope_608","spend_usd":118.68,"outcomes":11,"primary":10.79,"secondary_pct":7.95,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: EVIDENCE_GAP:ad_97@scope_608
 
 ## case_546 — WARN
 
@@ -2940,7 +2940,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_548, delivery_1242, outcome-report_2604, secondary-report_1311, scope_609, delivery_1243, outcome-report_2606, secondary-report_1312
 - Recomputed metrics: `[{"pair":"ad_113@scope_609","spend_usd":638.8,"outcomes":180,"primary":3.55,"secondary_pct":7.29,"secondary_meets_limit":true},{"pair":"ad_114@scope_609","spend_usd":638.8,"outcomes":120,"primary":5.32,"secondary_pct":7.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_113@scope_609 Open review: REVIEW_PENDING:ad_114@scope_609
 
 ## case_550 — WARN
 
@@ -2975,14 +2975,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_554, delivery_1254, outcome-report_2633, secondary-report_1323, scope_617, delivery_1255, outcome-report_2632, secondary-report_1324
 - Recomputed metrics: `[{"pair":"ad_113@scope_617","spend_usd":689.76,"outcomes":96,"primary":7.18,"secondary_pct":7.29,"secondary_meets_limit":true},{"pair":"ad_114@scope_617","spend_usd":689.76,"outcomes":144,"primary":4.79,"secondary_pct":7.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_114@scope_617 Open review: REVIEW_PENDING:ad_113@scope_617
 
 ## case_555 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_555, delivery_1257, outcome-report_2639, secondary-report_1326, scope_619, delivery_1258, outcome-report_2638, secondary-report_1327, ad-limit_120
 - Recomputed metrics: `[{"pair":"ad_63@scope_619","spend_usd":110.92,"outcomes":null,"primary":null,"secondary_pct":2.31,"secondary_meets_limit":true},{"pair":"ad_64@scope_619","spend_usd":110.92,"outcomes":12,"primary":9.24,"secondary_pct":2.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: EVIDENCE_GAP:ad_63@scope_619
 
 ## case_556 — WARN
 
@@ -3003,14 +3003,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_559, delivery_1262, outcome-report_2651, secondary-report_1331, scope_622, delivery_1263, outcome-report_2650, secondary-report_1332, ad-limit_121
 - Recomputed metrics: `[{"pair":"ad_50@scope_622","spend_usd":115.06,"outcomes":null,"primary":null,"secondary_pct":6.06,"secondary_meets_limit":true},{"pair":"ad_51@scope_622","spend_usd":115.06,"outcomes":13,"primary":222.94,"secondary_pct":5.68,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Free-text economic completeness needs review for this net-value request.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Free-text economic completeness needs review for this net-value request. Open review: EVIDENCE_GAP:ad_50@scope_622
 
 ## case_561 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_561, delivery_614, outcome-report_1284, secondary-report_706, scope_187, delivery_615, outcome-report_1286, secondary-report_707, ab-test_561
 - Recomputed metrics: `[{"pair":"ad_67@scope_187","spend_usd":641.41,"outcomes":98,"primary":6.54,"secondary_pct":7.29,"secondary_meets_limit":true},{"pair":"ad_166@scope_187","spend_usd":641.41,"outcomes":161,"primary":3.98,"secondary_pct":null,"secondary_meets_limit":null}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. ad_166@scope_187: secondary window is unresolved.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. ad_166@scope_187: secondary window is unresolved. Open review: LIMIT_UNESTABLISHED:ad_166@scope_187
 
 ## case_562 — WARN
 
@@ -3031,7 +3031,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_567, delivery_1873, outcome-report_3938, secondary-report_1942, scope_1025, delivery_1874, outcome-report_3940, secondary-report_1943, scope_1026, ad-limit_443, ad-limit_445
 - Recomputed metrics: `[{"pair":"ad_37@scope_1025","spend_usd":1049.22,"outcomes":126,"primary":8.33,"secondary_pct":4.6,"secondary_meets_limit":true},{"pair":"ad_38@scope_1026","spend_usd":1049.22,"outcomes":72,"primary":14.57,"secondary_pct":5.26,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_37@scope_1025 Open review: REVIEW_PENDING:ad_38@scope_1026
 
 ## case_568 — WARN
 
@@ -3059,7 +3059,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_571, delivery_1272, outcome-report_2674, secondary-report_1341, scope_628, delivery_1273, outcome-report_2672, secondary-report_1342, ad-limit_123, ad_21
 - Recomputed metrics: `[{"pair":"ad_21@scope_628","spend_usd":444.6,"outcomes":0,"primary":null,"secondary_pct":5.97,"secondary_meets_limit":true},{"pair":"ad_23@scope_628","spend_usd":528.0,"outcomes":60,"primary":8.8,"secondary_pct":6.06,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_21: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_21: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: REVIEW_PENDING:ad_23@scope_628 Open review: EVIDENCE_GAP:ad_21@scope_628 Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_572 — WARN
 
@@ -3108,14 +3108,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_578, delivery_1278, outcome-report_2688, secondary-report_1347, scope_632, delivery_1279, outcome-report_2686, secondary-report_1348, ad-limit_124, ad_108
 - Recomputed metrics: `[{"pair":"ad_107@scope_632","spend_usd":223.68,"outcomes":0,"primary":null,"secondary_pct":0.0,"secondary_meets_limit":true},{"pair":"ad_108@scope_632","spend_usd":265.64,"outcomes":52,"primary":5.11,"secondary_pct":0.0,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_108: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_108: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: EVIDENCE_GAP:ad_107@scope_632 Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_579 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_579, delivery_2322, outcome-report_5256, secondary-report_2338, scope_1342, delivery_2323, outcome-report_5257, secondary-report_2339, ad-limit_886, ad-limit_885, ab-test_579, ad_210
 - Recomputed metrics: `[{"pair":"ad_211@scope_1342","spend_usd":558.46,"outcomes":68,"primary":8.21,"secondary_pct":5.56,"secondary_meets_limit":true},{"pair":"ad_210@scope_1342","spend_usd":558.46,"outcomes":92,"primary":6.07,"secondary_pct":5.88,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_210: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_210: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_580 — WARN
 
@@ -3157,7 +3157,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_586, delivery_1287, outcome-report_2708, secondary-report_1356, scope_638, delivery_1288, outcome-report_2707, secondary-report_1357, ad-limit_730, ad-limit_728
 - Recomputed metrics: `[{"pair":"ad_75@scope_638","spend_usd":454.8,"outcomes":96,"primary":96,"secondary_pct":15.66,"secondary_meets_limit":true},{"pair":"ad_76@scope_638","spend_usd":454.8,"outcomes":120,"primary":120,"secondary_pct":15.31,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_76@scope_638 Open review: REVIEW_PENDING:ad_75@scope_638
 
 ## case_587 — WARN
 
@@ -3171,7 +3171,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_588, delivery_2336, outcome-report_5272, secondary-report_2350, scope_1353, delivery_2337, outcome-report_5273, secondary-report_2351, ad-limit_933, ad-limit_934, ab-test_588, ad_219
 - Recomputed metrics: `[{"pair":"ad_219@scope_1353","spend_usd":518.14,"outcomes":93,"primary":5.57,"secondary_pct":7.02,"secondary_meets_limit":true},{"pair":"ad_218@scope_1353","spend_usd":518.14,"outcomes":69,"primary":7.51,"secondary_pct":7.14,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_219: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_219: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_589 — WARN
 
@@ -3199,7 +3199,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_592, delivery_792, outcome-report_1583, secondary-report_861, scope_315, delivery_793, outcome-report_1585, secondary-report_862, scope_316, delivery_794, outcome-report_1587, secondary-report_863, ad-limit_52, ad_75
 - Recomputed metrics: `[{"pair":"ad_75@scope_315","spend_usd":104.0,"outcomes":23,"primary":4.52,"secondary_pct":16.0,"secondary_meets_limit":true},{"pair":"ad_76@scope_316","spend_usd":104.0,"outcomes":16,"primary":6.5,"secondary_pct":15.22,"secondary_meets_limit":true},{"pair":"ad_76@scope_315","spend_usd":104.0,"outcomes":30,"primary":3.47,"secondary_pct":20.69,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_75: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_75: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_593 — WARN
 
@@ -3227,14 +3227,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_597, delivery_1293, outcome-report_2720, secondary-report_1362, scope_642, delivery_1294, outcome-report_2719, secondary-report_1363, ad-limit_125
 - Recomputed metrics: `[{"pair":"ad_09@scope_642","spend_usd":87.76,"outcomes":null,"primary":null,"secondary_pct":2.96,"secondary_meets_limit":true},{"pair":"ad_11@scope_642","spend_usd":87.76,"outcomes":12,"primary":12,"secondary_pct":3.54,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: EVIDENCE_GAP:ad_09@scope_642
 
 ## case_598 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_598, delivery_774, outcome-report_1547, secondary-report_843, scope_303, delivery_775, outcome-report_1549, secondary-report_844, scope_304, delivery_776, outcome-report_1551, secondary-report_845, ad-limit_34, ad_33
 - Recomputed metrics: `[{"pair":"ad_33@scope_303","spend_usd":100.0,"outcomes":20,"primary":5.0,"secondary_pct":6.38,"secondary_meets_limit":true},{"pair":"ad_34@scope_304","spend_usd":100.0,"outcomes":14,"primary":7.14,"secondary_pct":6.82,"secondary_meets_limit":true},{"pair":"ad_34@scope_303","spend_usd":100.0,"outcomes":27,"primary":3.7,"secondary_pct":12.73,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_33: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. A proposed test has no computed deadline fit. Proposed test ad_33: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE
 
 ## case_599 — WARN
 
@@ -3248,7 +3248,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_600, delivery_2456, outcome-report_5148, secondary-report_2467, scope_1445, delivery_2457, outcome-report_5150, secondary-report_2468, scope_1446, delivery_2458, outcome-report_5152, secondary-report_2469, ad-limit_610, ad-limit_611, ad_63
 - Recomputed metrics: `[{"pair":"ad_63@scope_1445","spend_usd":983.58,"outcomes":325,"primary":3.03,"secondary_pct":2.8,"secondary_meets_limit":true},{"pair":"ad_64@scope_1446","spend_usd":983.58,"outcomes":234,"primary":4.2,"secondary_pct":2.65,"secondary_meets_limit":true},{"pair":"ad_164@scope_1445","spend_usd":983.58,"outcomes":429,"primary":2.29,"secondary_pct":9.57,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: REVIEW_PENDING:ad_64@scope_1446 Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_601 — WARN
 
@@ -3276,7 +3276,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_604, delivery_1295, outcome-report_2726, secondary-report_1364, scope_643, delivery_1296, outcome-report_2725, secondary-report_1365, scope_644
 - Recomputed metrics: `[{"pair":"ad_72@scope_643","spend_usd":165.21,"outcomes":30,"primary":5.51,"secondary_pct":8.0,"secondary_meets_limit":true},{"pair":"ad_71@scope_644","spend_usd":165.21,"outcomes":42,"primary":3.93,"secondary_pct":6.67,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_71@scope_644
 
 ## case_605 — WARN
 
@@ -3311,7 +3311,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_609, delivery_1298, outcome-report_2732, secondary-report_1367, scope_646, delivery_1299, outcome-report_2731, secondary-report_1368, ad-limit_126
 - Recomputed metrics: `[{"pair":"ad_139@scope_646","spend_usd":106.09,"outcomes":null,"primary":null,"secondary_pct":10.53,"secondary_meets_limit":true},{"pair":"ad_140@scope_646","spend_usd":106.09,"outcomes":12,"primary":8.84,"secondary_pct":9.82,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: EVIDENCE_GAP:ad_139@scope_646
 
 ## case_610 — WARN
 
@@ -3332,7 +3332,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_612, delivery_2360, outcome-report_5228, secondary-report_2371, scope_1371, delivery_2361, outcome-report_5229, secondary-report_2372, ad-limit_802, ad-limit_801, ab-test_612, ad_197, video-segment_537, video-segment_538
 - Recomputed metrics: `[{"pair":"ad_196@scope_1371","spend_usd":599.76,"outcomes":19,"primary":31.57,"secondary_pct":7.35,"secondary_meets_limit":true},{"pair":"ad_197@scope_1371","spend_usd":599.76,"outcomes":26,"primary":23.07,"secondary_pct":6.45,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_197: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_197: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_613 — WARN
 
@@ -3360,14 +3360,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_618, delivery_2459, outcome-report_5154, secondary-report_2470, scope_1447, delivery_2460, outcome-report_5156, secondary-report_2471, scope_1448, delivery_2461, outcome-report_5158, secondary-report_2472, ad-limit_614, ad-limit_615, ad_42
 - Recomputed metrics: `[{"pair":"ad_41@scope_1447","spend_usd":1671.74,"outcomes":308,"primary":5.43,"secondary_pct":5.56,"secondary_meets_limit":true},{"pair":"ad_42@scope_1448","spend_usd":1671.74,"outcomes":210,"primary":7.96,"secondary_pct":6.67,"secondary_meets_limit":true},{"pair":"ad_45@scope_1447","spend_usd":1671.74,"outcomes":420,"primary":3.98,"secondary_pct":15.0,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: REVIEW_PENDING:ad_41@scope_1447 Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_619 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_619, delivery_1300, outcome-report_2737, secondary-report_1369, scope_647, delivery_1301, outcome-report_2736, secondary-report_1370, ad-limit_127
 - Recomputed metrics: `[{"pair":"ad_81@scope_647","spend_usd":106.89,"outcomes":null,"primary":null,"secondary_pct":7.89,"secondary_meets_limit":true},{"pair":"ad_82@scope_647","spend_usd":106.89,"outcomes":12,"primary":8.91,"secondary_pct":7.53,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: EVIDENCE_GAP:ad_81@scope_647
 
 ## case_620 — WARN
 
@@ -3416,14 +3416,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_627, delivery_2369, outcome-report_5240, secondary-report_2380, scope_1377, delivery_2370, outcome-report_5241, secondary-report_2381, ad-limit_838, ad-limit_837, ab-test_627, ad_203, video-segment_576, video-segment_577
 - Recomputed metrics: `[{"pair":"ad_202@scope_1377","spend_usd":419.46,"outcomes":47,"primary":8.92,"secondary_pct":8.2,"secondary_meets_limit":true},{"pair":"ad_203@scope_1377","spend_usd":419.46,"outcomes":64,"primary":6.55,"secondary_pct":8.16,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_203: MODEL_UNAVAILABLE; treatment unverified, switching blocked.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. A proposed test has no computed deadline fit. Proposed test ad_203: MODEL_UNAVAILABLE; treatment unverified, switching blocked. Open review: PROPOSAL_MODEL_UNAVAILABLE Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_628 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_628, delivery_2462, outcome-report_5160, secondary-report_2473, scope_1449, delivery_2463, outcome-report_5162, secondary-report_2474, scope_1450, delivery_2464, outcome-report_5164, secondary-report_2475, ad-limit_618, ad-limit_619, ad_81, ad_82
 - Recomputed metrics: `[{"pair":"ad_81@scope_1449","spend_usd":898.9,"outcomes":230,"primary":3.91,"secondary_pct":6.67,"secondary_meets_limit":true},{"pair":"ad_82@scope_1450","spend_usd":898.9,"outcomes":160,"primary":5.62,"secondary_pct":7.89,"secondary_meets_limit":true},{"pair":"ad_84@scope_1449","spend_usd":898.9,"outcomes":310,"primary":2.9,"secondary_pct":14.95,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_629 — WARN
 
@@ -3437,7 +3437,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_631, delivery_2465, outcome-report_5166, secondary-report_2476, scope_1451, delivery_2466, outcome-report_5168, secondary-report_2477, scope_1452, delivery_2467, outcome-report_5170, secondary-report_2478, ad-limit_622, ad-limit_623, ad_98
 - Recomputed metrics: `[{"pair":"ad_97@scope_1451","spend_usd":642.6,"outcomes":120,"primary":5.36,"secondary_pct":7.69,"secondary_meets_limit":true},{"pair":"ad_98@scope_1452","spend_usd":642.6,"outcomes":78,"primary":8.24,"secondary_pct":6.76,"secondary_meets_limit":true},{"pair":"ad_99@scope_1451","spend_usd":642.6,"outcomes":168,"primary":3.83,"secondary_pct":15.0,"secondary_meets_limit":false}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Creative wording needs manual semantic review. Open review: REVIEW_PENDING:ad_97@scope_1451 Open review: CREATIVE_MODEL_UNAVAILABLE
 
 ## case_632 — WARN
 
@@ -3451,7 +3451,7 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_634, delivery_1310, outcome-report_2761, secondary-report_1379, scope_653, delivery_1311, outcome-report_2759, secondary-report_1380, ad-limit_129
 - Recomputed metrics: `[{"pair":"ad_37@scope_653","spend_usd":94.36,"outcomes":19,"primary":4.97,"secondary_pct":6.19,"secondary_meets_limit":true},{"pair":"ad_38@scope_653","spend_usd":94.36,"outcomes":10,"primary":9.44,"secondary_pct":5.49,"secondary_meets_limit":true}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. Open review: REVIEW_PENDING:ad_37@scope_653 Open review: REVIEW_PENDING:ad_38@scope_653
 
 ## case_635 — WARN
 
@@ -3493,14 +3493,14 @@ Run: `20261213T040356Z-54238bbb`
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_642, delivery_2482, outcome-report_5200, secondary-report_2493, scope_1462, delivery_2483, outcome-report_5202, secondary-report_2494, ab-test_642
 - Recomputed metrics: `[{"pair":"ad_107@scope_1462","spend_usd":112.7,"outcomes":14,"primary":8.05,"secondary_pct":0.99,"secondary_meets_limit":true},{"pair":"ad_191@scope_1462","spend_usd":112.7,"outcomes":28,"primary":4.03,"secondary_pct":null,"secondary_meets_limit":null}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. ad_191@scope_1462: secondary window is unresolved.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. ad_191@scope_1462: secondary window is unresolved. Open review: LIMIT_UNESTABLISHED:ad_191@scope_1462
 
 ## case_643 — WARN
 
 - Checks run: CSV row identity, order and manifest hash; case scope and cutoff lookup, citation details, budget conservation; eligible pairs, report-window status, spend and outcome recomputation, funding limits; comparison identity, catalog changes, arm figures or proposed test costs; per-object provenance linked to metered model stages
 - Verified evidence IDs: case_643, delivery_2485, outcome-report_5206, secondary-report_2496, scope_1464, delivery_2486, outcome-report_5208, secondary-report_2497, ab-test_643
 - Recomputed metrics: `[{"pair":"ad_107@scope_1464","spend_usd":112.7,"outcomes":14,"primary":8.05,"secondary_pct":0.99,"secondary_meets_limit":true},{"pair":"ad_191@scope_1464","spend_usd":112.7,"outcomes":28,"primary":4.03,"secondary_pct":null,"secondary_meets_limit":null}]`
-- WARN reasons: Independent semantic judgment was not run for this offline verdict. ad_191@scope_1464: secondary window is unresolved.
+- WARN reasons: Independent semantic judgment was not run for this offline verdict. ad_191@scope_1464: secondary window is unresolved. Open review: LIMIT_UNESTABLISHED:ad_191@scope_1464
 
 ## Decision Delta
 

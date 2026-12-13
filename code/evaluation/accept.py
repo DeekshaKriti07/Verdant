@@ -231,6 +231,7 @@ def audit_case(r,row,raw,details=None):
                 if name=='ab_tests':
                     allowed_comparisons.setdefault(rec['comparison_id'],set()).add(rec['arm_id'])
                     designs[rec['comparison_id']].append(rec)
+        details['case_source_ids'] = sorted(lookup)
         bookings = reservation_terms(r, [record for record in lookup.values() if 'limit_id' in record])
         for ref in row['evidence_refs_json']:
             source_id = ref.get('source_id')
@@ -345,6 +346,56 @@ def audit_case(r,row,raw,details=None):
     except Exception as exc:errors.append('Evaluator exception: '+type(exc).__name__+': '+str(exc))
     return errors,warnings
 
+
+def finalize_verdict(row, trace, calls, manifest, errors, warnings, evidence_ids):
+    """A semantic PASS requires the exact row and a metered, bound response."""
+    errors, warnings = list(errors), list(warnings)
+    node = trace.get('semantic_judge')
+    if node is not None and (not isinstance(node,dict) or (node.get('source') == 'model' and not isinstance(node.get('result'),dict))):
+        errors.append('Evidence: malformed semantic judgment')
+        return 'FAIL',errors,warnings
+    if node and node.get('source') == 'model':
+        result = node.get('result', {})
+        digest = lambda value: hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+        expected_model = manifest.get('judge_model')
+        bulk = manifest.get('bulk_model')
+        bound = (isinstance(expected_model,str) and isinstance(bulk,str)
+                 and expected_model.split('/')[0] != bulk.split('/')[0]
+                 and node.get('model') == expected_model and node.get('row_sha256') == digest(row)
+                 and result.get('case_id') == row['case_id']
+                 and result.get('verdict') in {'PASS','WARN','FAIL'}
+                 and isinstance(result.get('reasons'),list) and bool(result['reasons'])
+                 and all(isinstance(reason,str) and reason.strip() for reason in result['reasons'])
+                 and isinstance(result.get('evidence_ids'),list) and bool(result['evidence_ids'])
+                 and all(isinstance(source,str) and source in evidence_ids for source in result['evidence_ids']))
+        matching = [call for call in calls if call.get('case_id') == row['case_id']
+                    and call.get('stage') == 'semantic_judge' and call.get('model') == expected_model
+                    and call.get('prompt_hash') == node.get('prompt_hash') and bool(call.get('prompt_hash'))
+                    and call.get('parsed_response_sha256') == digest(result)
+                    and call.get('error_type') is None and not call.get('cache_hit')
+                    and isinstance(call.get('input_tokens'),int) and call['input_tokens'] > 0
+                    and isinstance(call.get('output_tokens'),int) and call['output_tokens'] > 0]
+        if not bound or not matching:
+            errors.append('Evidence: semantic judgment is stale, foreign, unmetered or not bound to its response')
+        else:
+            semantic_only = {'Independent semantic judgment was not run for this offline verdict.',
+                             'Free-text economic completeness needs review for this net-value request.',
+                             'Creative wording needs manual semantic review.'}
+            warnings = [reason for reason in warnings if reason not in semantic_only]
+            if result['verdict'] == 'FAIL':
+                errors.extend('Semantic judge: '+reason for reason in result['reasons'])
+            elif result['verdict'] == 'WARN':
+                warnings.extend('Semantic judge: '+reason for reason in result['reasons'])
+    elif node:
+        warnings.append('SEMANTIC_JUDGE_UNAVAILABLE_OR_INVALID')
+    elif 'Independent semantic judgment was not run for this offline verdict.' not in warnings:
+        warnings.append('Independent semantic judgment was not run for this offline verdict.')
+    warnings.extend('Open review: '+reason for reason in trace.get('review_reasons',[]))
+    if trace.get('needs_review') and not trace.get('review_reasons'):
+        warnings.append('Open review: unspecified evidence gap in trace')
+    warnings = list(dict.fromkeys(warnings))
+    return ('FAIL' if errors else 'WARN' if warnings else 'PASS'), errors, warnings
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--run-dir');p.add_argument('--stage',default='baseline');a=p.parse_args()
     run=Path(a.run_dir) if a.run_dir else ROOT/json.loads((ROOT/'code/runs/latest.json').read_text())['run_dir']
@@ -359,6 +410,7 @@ def main():
     raw=load_raw(ROOT);verdicts=[]
     traces = {}
     call_counts = {}
+    calls = []
     if manifest.get('provenance_version'):
         traces = {t['case_id']: t for t in map(json.loads, (run/'traces.jsonl').read_text().splitlines())}
         calls = list(map(json.loads, (run/'calls.jsonl').read_text().splitlines()))
@@ -368,6 +420,7 @@ def main():
     for i,r in enumerate(requests):
         errors=list(global_errors)
         details = {'evidence_ids': [], 'metrics': [], 'checks': ['CSV row identity, order and manifest hash']}
+        row = {'case_id': r['case_id']}
         try:
             row=dict(rows[i])
             for key in COLUMNS:
@@ -379,7 +432,8 @@ def main():
                 details['checks'].append('per-object provenance linked to metered model stages')
                 errors.extend(audit_provenance(row, traces.get(r['case_id'], {}), call_counts))
         except Exception as exc:errors.append('Schema/read failure '+str(exc));w=[]
-        verdicts.append({'case_id':r['case_id'],'verdict':'FAIL' if errors else 'WARN','errors':errors,'warnings':w,**details})
+        verdict,errors,w = finalize_verdict(row, traces.get(r['case_id'],{}), calls, manifest, errors, w, set(details.get('case_source_ids',details['evidence_ids'])))
+        verdicts.append({'case_id':r['case_id'],'verdict':verdict,'errors':errors,'warnings':w,**details})
     (run/'verdicts.json').write_text(json.dumps(verdicts,indent=2)+'\n')
     lines = ['# VERDANT evaluation — offline evidence audit', '', f"Run: `{manifest['run_id']}`"]
     for verdict in verdicts:
@@ -394,6 +448,6 @@ def main():
     lines.extend(['', '## Decision Delta', '', 'This offline run has no measured model-assisted delta.'])
     (ROOT/'code/evaluation/evaluation.md').write_text('\n'.join(lines)+'\n')
     fails=sum(v['verdict']=='FAIL' for v in verdicts)
-    print(json.dumps({'cases':len(verdicts),'FAIL':fails,'WARN':len(verdicts)-fails,'PASS':0,'stage':a.stage,'stage_accepted':False}))
+    print(json.dumps({'cases':len(verdicts),'FAIL':fails,'WARN':sum(v['verdict']=='WARN' for v in verdicts),'PASS':sum(v['verdict']=='PASS' for v in verdicts),'stage':a.stage,'stage_accepted':False}))
     return 1 if fails else (2 if a.stage!='baseline' else 0)
 if __name__=='__main__':raise SystemExit(main())

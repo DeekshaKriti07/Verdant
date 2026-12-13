@@ -73,5 +73,5 @@ gates:
     status: partial
     check: one extracted frame; full media cache/vision and manual review incomplete
 fixtures:
-  exit: 0
-  summary: 18/18 fixture checks passed
+  exit: 1
+  summary: 21/26 fixture checks passed

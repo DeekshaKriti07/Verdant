@@ -195,6 +195,7 @@ class ModelClient:
                 'stage': stage, 'cache_hit': True, 'input_tokens': 0, 'output_tokens': 0,
                 'reasoning_tokens': 0, 'cost_usd': 0.0, 'list_price_equivalent_usd': 0.0,
                 'prompt_hash': prompt_hash, 'error_type': None,
+                'parsed_response_sha256': hashlib.sha256(json.dumps(parsed.model_dump(mode='json') if hasattr(parsed,'model_dump') else parsed,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),
             })
             return parsed
         async with self.semaphore:
@@ -207,10 +208,12 @@ class ModelClient:
                 started = time.monotonic()
                 usage = {}
                 error_type = None
+                response_digest = None
                 try:
                     result = await asyncio.to_thread(self._request, '/chat/completions', payload)
                     usage = result.get('usage') or {}
                     parsed = parse(result['choices'][0]['message'])
+                    response_digest = hashlib.sha256(json.dumps(parsed.model_dump(mode='json') if hasattr(parsed,'model_dump') else parsed,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
                     self.failures = 0
                     if self.config.cache_enabled:
                         cache.parent.mkdir(parents=True, exist_ok=True)
@@ -260,6 +263,7 @@ class ModelClient:
                         'list_price_equivalent_usd': equivalent,
                         'stage': stage, 'billing_tier': self.config.billing_tier, 'cost_usd': cost, 'cache_hit': False,
                         'prompt_hash': prompt_hash, 'attempt': attempt, 'error_type': error_type,
+                        'parsed_response_sha256': response_digest,
                         'seconds': time.monotonic() - started,
                     })
                 await asyncio.sleep(delay)

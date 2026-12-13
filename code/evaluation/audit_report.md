@@ -10,8 +10,8 @@
 | files | code/evaluation/evaluation.md | PASS |  |
 | files | code/evaluation/usage_report.md | PASS |  |
 | files | output.csv | PASS |  |
-| files | prompt files | PASS | 8 prompt file(s) under code/prompts (every prompt should be a versioned file) |
-| files | log.txt format | PASS | 22 entries, 0 malformed |
+| files | prompt files | PASS | 9 prompt file(s) under code/prompts (every prompt should be a versioned file) |
+| files | log.txt format | PASS | 25 entries, 0 malformed |
 | files | log.txt CRLF | PASS |  |
 | files | agent-trace export | **BLOCKER** | missing; follow agent_trace_instructions.md, record gaps in log.txt |
 | hygiene | .env ignored | PASS |  |
@@ -29,7 +29,7 @@
 | schema | creative_recommendations_json keys vs worked answers | PASS | extra [] |
 | schema | comparisons_json keys vs worked answers | PASS | extra ['control_ad_id', 'fits_deadline', 'minimum_observations_per_arm', 'named_element', 'review_reason', 'scope_id'] |
 | schema | evidence_refs_json keys vs worked answers | PASS | extra [] |
-| tests | pytest | PASS | 35 passed in 13.77s |
+| tests | pytest | PASS | 40 passed in 15.78s |
 | tests | evaluator self-test | PASS | {"clean_errors": [], "detected": 7, "injected": 7, "all_caught": true} |
 | tests | judging_fixtures.py | **FAIL** | 1 fail, 4 skipped (live checks) |
 | samples | allocations vs worked answers | PASS | 37/37 |

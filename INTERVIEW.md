@@ -46,3 +46,7 @@ Run `20261213T034910Z-90cbbaa0`: 32 tests passed; 21/26 judging fixtures passed,
 ## Resumable-run checkpoint
 
 Current tests: 35 passed. Immutable audit: 41 pass, 2 warn, 1 fail, 5 blockers. The full offline run still has 0 model calls and 500 WARN. Resume and cache accounting were tested with simulated quota exhaustion and a synthetic ledger, not a provider run. Creative records now include source_id/reason checked against case-scoped, cutoff-valid evidence. Required archives are still absent because packaging refused the audit. No readiness claim is supported.
+
+## Semantic verdict mechanics
+
+Forty tests pass, including explicitly synthetic judge transport and response-binding controls. The evaluator now has a guarded PASS path; valid judgments must be bound to the exact row, configured independent model family and a successful call's parsed-response digest. Deterministic errors and open review reasons cannot be overridden. No live judge was run: the actual 500-row evaluation still reports 0 PASS / 500 WARN / 0 FAIL. The size-cue fixture remains failing and four live fixtures remain skipped. This code change is not model-quality or submission-readiness evidence.
