@@ -509,3 +509,192 @@ Verification addendum for this interaction: final code tests 40 passed in 13.72s
 
 Correction Record:
 case_id=gate manifest; field=fixtures summary in acceptance.yaml; expected=current command results; actual=stale 18/18; hypothesis=gate refresh was not invoked after fixture additions; minimal change=run refresh_gates.py without altering its checks; re-check conditions=exit 1, fixture summary 21/26, A16 evidence 7/7 injected faults caught, A19 remains blocked.
+
+## [2026-12-13T06:07:07.481872+00:00] Retrospective: Next operator step
+
+User Prompt:
+what should i do now
+
+Agent Response Summary:
+Explained that submission remained blocked and gave read-only clone/status checks before a local pull.
+
+Actions:
+- Recorded the visible interaction above. Operator terminal results are attributed to the operator and were not executed with their key by this remote agent.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+Original turn timestamp unavailable; timestamp records log append time. This is an explicitly labeled reconstruction of visible conversation, not a raw coding-session export. Summaries and omissions are marked above. No credential content included.
+
+## [2026-12-13T06:07:07.481891+00:00] Retrospective: Untracked local project
+
+User Prompt:
+[Summary; full terminal listing omitted] git status --short showed the challenge files as untracked in Verdant-main.
+
+Agent Response Summary:
+Asked for repository root, remote and commit information; did not instruct adding the files over the remote repository.
+
+Actions:
+- Recorded the visible interaction above. Operator terminal results are attributed to the operator and were not executed with their key by this remote agent.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+Original turn timestamp unavailable; timestamp records log append time. This is an explicitly labeled reconstruction of visible conversation, not a raw coding-session export. Summaries and omissions are marked above. No credential content included.
+
+## [2026-12-13T06:07:07.481894+00:00] Retrospective: Empty local repository
+
+User Prompt:
+fatal: your current branch 'main' does not have any commits yet
+
+Agent Response Summary:
+Explained the empty Git history and gave commands to clone Verdant-connected beside the original folder, then copy the local .env without displaying it.
+
+Actions:
+- Recorded the visible interaction above. Operator terminal results are attributed to the operator and were not executed with their key by this remote agent.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+Original turn timestamp unavailable; timestamp records log append time. This is an explicitly labeled reconstruction of visible conversation, not a raw coding-session export. Summaries and omissions are marked above. No credential content included.
+
+## [2026-12-13T06:07:07.481896+00:00] Retrospective: Operator authenticated local clone
+
+User Prompt:
+[Summary; model listing omitted] Operator reported HEAD 15f95f1, git check-ignore printed .env, and GET /models listed gpt-oss-20b, gpt-oss-120b and qwen/qwen3.8-27b among active IDs.
+
+Agent Response Summary:
+Confirmed operator-reported local clone/key checks. Gave virtual-environment and offline-test commands. This was not proof that a key was available in the agent workspace.
+
+Actions:
+- Recorded the visible interaction above. Operator terminal results are attributed to the operator and were not executed with their key by this remote agent.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+Original turn timestamp unavailable; timestamp records log append time. This is an explicitly labeled reconstruction of visible conversation, not a raw coding-session export. Summaries and omissions are marked above. No credential content included.
+
+## [2026-12-13T06:07:07.481897+00:00] Retrospective: Operator test result
+
+User Prompt:
+40 passed in 9.59s
+
+Agent Response Summary:
+Recorded the operator-reported local result and instructed running the full offline audit.
+
+Actions:
+- Recorded the visible interaction above. Operator terminal results are attributed to the operator and were not executed with their key by this remote agent.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+Original turn timestamp unavailable; timestamp records log append time. This is an explicitly labeled reconstruction of visible conversation, not a raw coding-session export. Summaries and omissions are marked above. No credential content included.
+
+## [2026-12-13T06:07:07.481899+00:00] Retrospective: Operator audit result
+
+User Prompt:
+[Summary; full audit table omitted] Operator ran audit_all.py: 42 pass, 2 warn, 1 fail, 5 blockers; 40 tests passed in 6.95s; self-test 7/7. Fixtures had one failure and four live skips.
+
+Agent Response Summary:
+Confirmed NOT READY. Inspected the runner and governor, and ran the ten-case offline planning estimate here. No live request was made.
+
+Actions:
+- Recorded the visible interaction above. Operator terminal results are attributed to the operator and were not executed with their key by this remote agent.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+Original turn timestamp unavailable; timestamp records log append time. This is an explicitly labeled reconstruction of visible conversation, not a raw coding-session export. Summaries and omissions are marked above. No credential content included.
+
+## [2026-12-13T06:07:07.481901+00:00] Retrospective: Dry-run command requested
+
+User Prompt:
+give
+
+Agent Response Summary:
+Provided python3 code/tools/contract_study.py --cohort pilot without approval flags; this prints an estimate and sends no inference request.
+
+Actions:
+- Recorded the visible interaction above. Operator terminal results are attributed to the operator and were not executed with their key by this remote agent.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+Original turn timestamp unavailable; timestamp records log append time. This is an explicitly labeled reconstruction of visible conversation, not a raw coding-session export. Summaries and omissions are marked above. No credential content included.
+
+## [2026-12-13T06:07:07.481902+00:00] Retrospective: Operator pilot estimate
+
+User Prompt:
+[Verbatim JSON values; shell prompt omitted]
+{"cases":10,"base_requests":20,"possible_review_requests":30,"planning_input_tokens_all_reviews":113205,"completion_cap_all_reviews":25600,"max_http_attempts_including_retries":200,"billing_tier":"free","estimated_charge_usd_on_free_tier":0,"live_requests_made":0}
+
+Agent Response Summary:
+Restated the estimate as planning, not measured usage. Asked for actual quota information or an explicit unavailable answer before enabling calls.
+
+Actions:
+- Recorded the visible interaction above. Operator terminal results are attributed to the operator and were not executed with their key by this remote agent.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+Original turn timestamp unavailable; timestamp records log append time. This is an explicitly labeled reconstruction of visible conversation, not a raw coding-session export. Summaries and omissions are marked above. No credential content included.
+
+## [2026-12-13T06:07:07.481904+00:00] Retrospective: Quota values unknown
+
+User Prompt:
+i dont know
+
+Agent Response Summary:
+Checked official Groq rate-limit documentation. It distinguishes daily request headers from per-minute token headers and does not establish remaining daily tokens. Provided a zero-inference GET /models header inspection block.
+
+Actions:
+- Recorded the visible interaction above. Operator terminal results are attributed to the operator and were not executed with their key by this remote agent.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+Original turn timestamp unavailable; timestamp records log append time. This is an explicitly labeled reconstruction of visible conversation, not a raw coding-session export. Summaries and omissions are marked above. No credential content included.
+
+## [2026-12-13T06:07:07.481906+00:00] Retrospective: Models metadata has no quota headers
+
+User Prompt:
+HTTP status: 200
+Quota headers not exposed by /models.
+
+Agent Response Summary:
+Did not infer a fresh daily allowance. Proposed one gpt-oss-20b inference probe: approximately 100 input tokens, maximum 64 output tokens including reasoning, zero retries, and zero billed cost on the operator Free plan. Asked approval for that one probe only.
+
+Actions:
+- Recorded the visible interaction above. Operator terminal results are attributed to the operator and were not executed with their key by this remote agent.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+Original turn timestamp unavailable; timestamp records log append time. This is an explicitly labeled reconstruction of visible conversation, not a raw coding-session export. Summaries and omissions are marked above. No credential content included.
+
+## [2026-12-13T06:07:07.482754+00:00] Prepare approved single-request quota probe
+
+User Prompt:
+approved finish everything i have no time
+
+Agent Response Summary:
+Prepared a bounded one-request inference probe for execution on the operator Mac where the key exists. Approval directly follows the one-probe estimate; no unestimated bulk run is started. It is not possible to execute the Mac key or export unavailable genuine sessions from this workspace. Submission readiness remains false.
+
+Actions:
+- Added code/tools/probe_limits.py and versioned quota_probe.v1.txt. Reads the selected bulk model from configuration; no embedded model name. Requires configured Groq Free tier, fixed endpoint and explicit --approve-one-probe.
+- Makes at most one HTTP attempt, maximum completion tokens 64, no retry or redirect. Reserves the approval in an exclusive local file before transport and refuses a second request on rerun.
+- Saves allowlisted quota headers and numeric token counts only. No generated response text, API key, authorization header or provider error body is printed or saved. Unknown daily-token balance/reset remains null.
+- Does not alter output.csv, model evidence reports, latest run pointer, quota configuration or submission gate states. Probe records are explicitly excluded from submission evidence.
+- Initial test invocation could not find pytest after environment reset; restored pytest 9.0.3 in the existing test environment and reran. Actual result: 43 passed in 18.11s. Includes synthetic success, HTTP 429, no-retry, dry-run, secret exclusion and repeat-run controls.
+- Ran the probe without approval in this workspace: live_requests_made=0, estimated input=100, output cap=64, attempts max=1, automatic retries=0, submission_evidence=false. No live call was made by this agent.
+- Preparing publication under the operator's continuing main-branch push instruction; publication success is verified separately, not assumed here.
+
+Correction Record:
+case_id=quota bootstrap; field=remaining daily tokens; expected=unknown unless explicitly provided by an authoritative source; actual=GET /models exposed no quota headers; hypothesis=metadata route does not expose inference-rate state; minimal change=approved single-attempt inference diagnostic with strict scope and no automatic bulk continuation; re-check conditions=one attempt, allowlisted headers only, daily-token state stays null, second invocation sends no request, and 429 stops. Offline controls pass; operator live output still required.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+Worktree: verdant-regression. Original project audit remains NOT READY. No credentials, fabricated trace, submission upload or model-evidence claim.
+
+Verification addendum: audit_all.py exit 1 with 41 pass, 2 warn, 1 fail and 5 blockers; immutable script hashes unchanged. Publishing only the new probe tool, its versioned prompt, its tests and this log. Excluding locally regenerated audit_report.md so the operator local audit copy is preserved during git pull. Remote main was verified at 15f95f102193324353474c0ddb718e005177a6c4 before publication.
