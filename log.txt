@@ -930,3 +930,27 @@ Context:
 tool=ChatGPT Work / Codex
 model=exact runtime identifier unavailable
 Full-history coverage remains incomplete. A real conversation/session export is required to close the gap; correct ZIP structure alone cannot establish transcript completeness.
+
+## [2026-12-13T09:24:04.816127+00:00] Package owner-approved readable exports
+
+User Prompt:
+make this as chat_transcript as they ask make like that push and give as they asked make it fast i need to submit now
+
+Agent Response Summary:
+The owner confirmed inclusion of both supplied PDF exports and approved redacting credential-pattern matches and home paths in staged copies. Original uploaded PDFs remain unchanged. The following packaging preserves real supplied files and records gaps; it does not declare transcript completeness or project readiness.
+
+Actions:
+- Included agent-trace/claude-chat/Unconventional architecture approach - Claude.pdf: 104 pages; readable-only PDF export. Owner confirmed this is the original Verdant architecture discussion. Native Claude conversation export is unavailable. Architecture/first-prompts provenance is owner-confirmed; precise original session timestamps are unknown.
+- Included agent-trace/chatgpt/Authorize GitHub Repository.pdf: 97 pages; readable-only PDF export of the ongoing hosted ChatGPT work. It is partial and excludes subsequent messages and current packaging activity. A complete current-session export is unavailable until the session is closed and exported again.
+- Original byte-for-byte staging hashes and paths are recorded in agent-trace/MANIFEST.txt. Approved redaction ledger and before/after hashes are recorded in agent-trace/REDACTIONS.json.
+- Applied 25 approved pattern redactions: 4 Groq-pattern, 4 xAI-pattern, 2 credential-assignment, 2 private-key-marker and 13 home-path matches. These are pattern matches, including examples; not a claim that 25 real secrets existed. Original uploads were not modified.
+- Staged searchable-text re-scan: zero credential-pattern and home-path matches. Twenty-four phone-pattern candidates were reviewed with matched numbers masked: 5 ISO dates, 18 technical table numeric sequences and 1 decimal cost value. They remain unchanged as numeric false positives and require owner review.
+- Exact real-key comparison is UNVERIFIED because this workspace has no local .env key. No key was requested in chat or printed.
+- No embedded image objects or attachments were detected in the supplied PDFs. Browser prints may omit original screenshots or tool details; their completeness is not asserted. Both PDFs and log.txt require manual review.
+- Tools changed from Claude hosted chat to ChatGPT Work / Codex, according to owner-confirmed exports and visible project history; switch date unknown. No native CLI session files were found here. No unavailable session content was reconstructed for these exports. Earlier log summaries remain explicitly labeled and are not substituted for missing original messages.
+- Preparing agent-trace.zip from the staged exports, then chat_transcript.zip containing only log.txt and agent-trace.zip at root. Actual listings, integrity checks and audit/package results are reported separately after execution; no success is assumed in this entry.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+Native session gaps, partial current conversation, exact-key comparison and tool-switch date remain unknown/unverified as stated. Owner decides completeness after review. No HackerRank upload or submission is authorized by this packaging record.
