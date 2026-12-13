@@ -14,7 +14,8 @@ from .metrics import compute
 from .solver import solve
 from .schemas import OutputRow
 from .contract import read_contract
-from .contract_assist import compare_contract
+from .contract_assist import compare_contract, contract_evidence
+from .routing import terms_matter
 from .authority import forbidden
 from .studio.comparisons import comparisons
 from .studio.creative import creative
@@ -33,11 +34,17 @@ def run_case(root:Path,r:dict,client=None):
         allocations,left,holds,flips=solve(cap,metrics,ledger)
         brief = read_briefs(root / 'dataset/campaign_briefs').get(r['campaign_id'])
         contract_review = None
-        if client is not None:
+        # Read terms with the model only where free text can change the money.
+        if client is not None and terms_matter(r, contract_evidence(cap, brief)[0]):
             reviewed = asyncio.run(compare_contract(client, cap, brief))
             contract_review = asdict(reviewed)
             contract_review['differences'] = reviewed.differences()
-            if reviewed.status != 'agree':
+            # A failed call is flagged for review; only a real disagreement holds money.
+            if reviewed.status == 'unavailable':
+                client.append_record(client.ledger.with_name('review_queue.jsonl'), {
+                    'case_id': r['case_id'], **contract_review, 'plan': 'keep_rule_based_plan',
+                })
+            if reviewed.status == 'disagree':
                 client.append_record(client.ledger.with_name('review_queue.jsonl'), {
                     'case_id': r['case_id'], **contract_review, 'plan': 'hold_all_rollout_budget',
                 })

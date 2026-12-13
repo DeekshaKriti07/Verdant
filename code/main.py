@@ -7,6 +7,7 @@ from agent.schemas import OutputRow
 from agent.writer import write_rows
 from agent.governor import BudgetPause
 from agent.llm import CallConfig, ModelClient
+from agent.routing import needs_model
 from agent.semantic_judge import judge_case
 
 ROOT=Path(__file__).resolve().parent.parent
@@ -16,6 +17,7 @@ def main():
     p.add_argument('--model-config', type=Path, help='Explicitly approved JSON CallConfig; quotas remain enforced')
     p.add_argument('--resume-run', help='Resume an existing run ID with the same requests and model policy')
     p.add_argument('--semantic-judge', action='store_true', help='Explicit opt-in to metered independent semantic judgment')
+    p.add_argument('--route', choices=('selective', 'all'), default='selective', help='Which requests may call the model')
     args=p.parse_args()
     source=ROOT/args.requests;out=ROOT/args.output
     if out.resolve()==source.resolve() or (ROOT/'dataset') in out.resolve().parents:raise SystemExit('Refusing to overwrite dataset inputs')
@@ -39,6 +41,8 @@ def main():
     policy = config.model_dump(exclude={'account_limits', 'quota_path', 'approved'}) if config else None
     if args.semantic_judge:
         policy = {'model_config': policy, 'semantic_judge': True}
+    if config:
+        policy = {'calls': policy, 'route': args.route}
     fingerprint = hashlib.sha256(json.dumps(policy, sort_keys=True).encode()).hexdigest()
     if args.resume_run:
         if Path(args.resume_run).name != args.resume_run or args.resume_run in {'.', '..'}:
@@ -79,7 +83,8 @@ def main():
                 rows.append(row)
                 traces.write(json.dumps(trace,ensure_ascii=False,separators=(',',':'),allow_nan=False)+'\n')
                 continue
-            try:row,trace=run_case(ROOT,r,client)
+            routed = client if client is None or args.route == 'all' or needs_model(r) else None
+            try:row,trace=run_case(ROOT,r,routed)
             except BudgetPause as pause:
                 print(json.dumps({'run_id':run_id,'status':'quota_paused','completed_cases':index,
                                   'reason':str(pause)}),flush=True)
@@ -90,7 +95,7 @@ def main():
                 trace={'case_id':r['case_id'],'needs_review':True,'error_type':type(exc).__name__,'mode':'failed-safe'}
                 row=OutputRow(case_id=r['case_id'],allocations_json=[],unallocated_budget_usd=float(r['budget_usd']),decision_metrics_json=[],creative_recommendations_json=[],comparisons_json=[],evidence_refs_json=[],rationale='[needs_review=true] EVIDENCE_GAP: case processing failed; all rollout budget retained. See failure trace.').model_dump()
                 errors.write(json.dumps(trace)+'\n')
-            if args.semantic_judge:
+            if args.semantic_judge and routed:
                 try:
                     trace['semantic_judge'] = asyncio.run(judge_case(ROOT,r,row,client))
                 except BudgetPause as pause:
