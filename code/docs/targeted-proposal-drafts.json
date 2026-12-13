@@ -1,0 +1,1243 @@
+{
+  "checkpoint": "not_complete_live_outputs_unmeasured",
+  "additional_case_ids": [
+    "case_55",
+    "case_71",
+    "case_78",
+    "case_82",
+    "case_83"
+  ],
+  "rows": [
+    {
+      "case_id": "case_01",
+      "group": "sample",
+      "question": "Boston's cheaper Starbucks video is on the booking list and Seattle has a video and a text ad under review. Divide the $180 using the completed Boston comparison and the Seattle reports visible at cutoff. Explain why the pending Seattle text result cannot change today's booking, then propose a single opening-shot test with a timestamp. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+      "before_comparisons_json": [
+        {
+          "control_ad_id": null,
+          "scope_id": null,
+          "treatment_overrides": null,
+          "minimum_observations_per_arm": null,
+          "status": "analyzed",
+          "comparison_id": "ab-test_01",
+          "arms": [
+            "arm_01",
+            "arm_02"
+          ],
+          "varied": [
+            "media"
+          ],
+          "held_fixed": [
+            "copy",
+            "CTA",
+            "country",
+            "region",
+            "audience",
+            "platform",
+            "channel",
+            "device",
+            "os",
+            "language",
+            "age_band"
+          ],
+          "finding": "arm_01, ad_13 at scope_110: spend=72.00 USD, qualifying outcomes=12; cost_per_outcome=6.0 USD (confirmed); seven_day_uninstall_rate=12.0 percent (3/25) (confirmed), limit <= 10.0, meets_limit=False. This pair is outside the rollout allocation. arm_02, ad_12 at scope_110: spend=72.00 USD, qualifying outcomes=8; cost_per_outcome=9.0 USD (confirmed); seven_day_uninstall_rate=4.0 percent (1/25) (confirmed), limit <= 10.0, meets_limit=True. This pair is funded by rollout evidence. Treat observed differences as descriptive evidence about the tested versions.",
+          "decision_rule": null,
+          "estimated_cost_usd": null,
+          "available_for_test_usd": null,
+          "fits_budget": null,
+          "fits_deadline": null
+        },
+        {
+          "control_ad_id": "ad_13",
+          "scope_id": "scope_29",
+          "treatment_overrides": {
+            "media": "Trial a different opening scene from the same creative"
+          },
+          "minimum_observations_per_arm": null,
+          "status": "proposed",
+          "comparison_id": null,
+          "arms": [
+            "Control ad_13",
+            "Trial a different opening scene from the same creative"
+          ],
+          "varied": [
+            "video opening"
+          ],
+          "held_fixed": [
+            "offer",
+            "audience",
+            "placement",
+            "dates",
+            "equal arm spend",
+            "CTA label",
+            "copy"
+          ],
+          "finding": null,
+          "decision_rule": "Randomize eligible viewers in scope_29. Switch only after the reporting windows close and the treatment improves cost_per_outcome while meeting seven_day_uninstall_rate <= 10.0 percent. Otherwise retain the control. Confirm delivery and reporting durations before booking.",
+          "estimated_cost_usd": null,
+          "available_for_test_usd": 15.0,
+          "fits_budget": null,
+          "fits_deadline": null
+        }
+      ],
+      "after_comparisons_json": [
+        {
+          "control_ad_id": null,
+          "scope_id": null,
+          "treatment_overrides": null,
+          "minimum_observations_per_arm": null,
+          "status": "analyzed",
+          "comparison_id": "ab-test_01",
+          "arms": [
+            "arm_01",
+            "arm_02"
+          ],
+          "varied": [
+            "media"
+          ],
+          "held_fixed": [
+            "copy",
+            "CTA",
+            "country",
+            "region",
+            "audience",
+            "platform",
+            "channel",
+            "device",
+            "os",
+            "language",
+            "age_band"
+          ],
+          "finding": "arm_01, ad_13 at scope_110: spend=72.00 USD, qualifying outcomes=12; cost_per_outcome=6.0 USD (confirmed); seven_day_uninstall_rate=12.0 percent (3/25) (confirmed), limit <= 10.0, meets_limit=False. This pair is outside the rollout allocation. arm_02, ad_12 at scope_110: spend=72.00 USD, qualifying outcomes=8; cost_per_outcome=9.0 USD (confirmed); seven_day_uninstall_rate=4.0 percent (1/25) (confirmed), limit <= 10.0, meets_limit=True. This pair is funded by rollout evidence. Treat observed differences as descriptive evidence about the tested versions.",
+          "decision_rule": null,
+          "estimated_cost_usd": null,
+          "available_for_test_usd": null,
+          "fits_budget": null,
+          "fits_deadline": null
+        },
+        {
+          "control_ad_id": "ad_13",
+          "scope_id": "scope_29",
+          "treatment_overrides": {
+            "copy": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store."
+          },
+          "minimum_observations_per_arm": null,
+          "status": "proposed",
+          "comparison_id": null,
+          "arms": [
+            "Control ad_13",
+            "Review required for treatment of ad_13"
+          ],
+          "varied": [
+            "unverified requested element"
+          ],
+          "held_fixed": [
+            "offer",
+            "audience",
+            "placement",
+            "dates",
+            "equal arm spend",
+            "CTA label",
+            "media"
+          ],
+          "finding": "needs_review=MODEL_UNAVAILABLE; proposed treatment is unverified.",
+          "decision_rule": "needs_review=MODEL_UNAVAILABLE. No switching decision authorized pending a verified treatment.",
+          "estimated_cost_usd": null,
+          "available_for_test_usd": 15.0,
+          "fits_budget": null,
+          "fits_deadline": null
+        }
+      ],
+      "verifier": {
+        "status": "fallback",
+        "attempts": 0,
+        "rejections": [],
+        "rejection_count": 0,
+        "needs_review": "MODEL_UNAVAILABLE"
+      },
+      "usage": {
+        "live_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reason": "model key absent; deterministic review placeholder"
+      }
+    },
+    {
+      "case_id": "case_30",
+      "group": "sample",
+      "question": "Cursor wants a Northeast and West Coast booking before the current review window ends. Find a contrasting pair of clearing ads at market level. Then write a testable sentence that tells developers when to run the starter tests and specify the qualifying review result that would justify switching the copy. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+      "before_comparisons_json": [
+        {
+          "control_ad_id": "ad_135",
+          "scope_id": "scope_71",
+          "treatment_overrides": {
+            "copy": "Clarify that tells developers when to run the starter tests and specify the qualifying review result that would justify switching the copy in the treatment copy"
+          },
+          "minimum_observations_per_arm": null,
+          "status": "proposed",
+          "comparison_id": null,
+          "arms": [
+            "Control ad_135",
+            "Clarify that tells developers when to run the starter tests and specify the qualifying review result that would justify switching the copy in the treatment copy"
+          ],
+          "varied": [
+            "opening copy"
+          ],
+          "held_fixed": [
+            "offer",
+            "audience",
+            "placement",
+            "dates",
+            "equal arm spend",
+            "CTA label",
+            "media"
+          ],
+          "finding": null,
+          "decision_rule": "Randomize eligible viewers in scope_71. Switch only after the reporting windows close and the treatment improves cost_per_outcome while meeting starter_review_test_failure_rate <= 16 percent. Otherwise retain the control. Confirm delivery and reporting durations before booking.",
+          "estimated_cost_usd": null,
+          "available_for_test_usd": 36.0,
+          "fits_budget": null,
+          "fits_deadline": null
+        }
+      ],
+      "after_comparisons_json": [
+        {
+          "control_ad_id": "ad_135",
+          "scope_id": "scope_71",
+          "treatment_overrides": {
+            "copy": "Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs."
+          },
+          "minimum_observations_per_arm": null,
+          "status": "proposed",
+          "comparison_id": null,
+          "arms": [
+            "Control ad_135",
+            "Review required for treatment of ad_135"
+          ],
+          "varied": [
+            "unverified requested element"
+          ],
+          "held_fixed": [
+            "offer",
+            "audience",
+            "placement",
+            "dates",
+            "equal arm spend",
+            "CTA label",
+            "media"
+          ],
+          "finding": "needs_review=MODEL_UNAVAILABLE; proposed treatment is unverified.",
+          "decision_rule": "needs_review=MODEL_UNAVAILABLE. No switching decision authorized pending a verified treatment.",
+          "estimated_cost_usd": null,
+          "available_for_test_usd": 36.0,
+          "fits_budget": null,
+          "fits_deadline": null
+        }
+      ],
+      "verifier": {
+        "status": "fallback",
+        "attempts": 0,
+        "rejections": [],
+        "rejection_count": 0,
+        "needs_review": "MODEL_UNAVAILABLE"
+      },
+      "usage": {
+        "live_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reason": "model key absent; deterministic review placeholder"
+      }
+    },
+    {
+      "case_id": "case_32",
+      "group": "sample",
+      "question": "CHAGEE's designer says the single-cup framing caused the Los Angeles lift. Recover the observed difference in fulfilled pickups at equal spend from the finished test. Decide which still to use for the existing $40 and specify a follow-up that can isolate the framing claim. Use fulfilled orders for the advertised tiramisu drinks, with each paid pickup counted once.",
+      "before_comparisons_json": [
+        {
+          "control_ad_id": null,
+          "scope_id": null,
+          "treatment_overrides": null,
+          "minimum_observations_per_arm": null,
+          "status": "analyzed",
+          "comparison_id": "ab-test_32",
+          "arms": [
+            "arm_01",
+            "arm_02"
+          ],
+          "varied": [
+            "media"
+          ],
+          "held_fixed": [
+            "copy",
+            "CTA",
+            "country",
+            "region",
+            "audience",
+            "platform",
+            "channel",
+            "device",
+            "os",
+            "language",
+            "age_band"
+          ],
+          "finding": "arm_01, ad_102 at scope_123: spend=36.00 USD, qualifying outcomes=18; cost_per_outcome=2.0 USD (confirmed); paid_pickup_cancellation_rate=2.0 percent (2/100) (confirmed), limit <= 8.0, meets_limit=True. This pair is funded by rollout evidence. arm_02, ad_101 at scope_123: spend=36.00 USD, qualifying outcomes=12; cost_per_outcome=3.0 USD (confirmed); paid_pickup_cancellation_rate=3.0 percent (3/100) (confirmed), limit <= 8.0, meets_limit=True. This pair is outside the rollout allocation. Treat observed differences as descriptive evidence about the tested versions.",
+          "decision_rule": null,
+          "estimated_cost_usd": null,
+          "available_for_test_usd": null,
+          "fits_budget": null,
+          "fits_deadline": null
+        },
+        {
+          "control_ad_id": "ad_102",
+          "scope_id": "scope_123",
+          "treatment_overrides": {
+            "copy": "Lead with the requested product, eligibility, or action cue in the opening line"
+          },
+          "minimum_observations_per_arm": null,
+          "status": "proposed",
+          "comparison_id": null,
+          "arms": [
+            "Control ad_102",
+            "Lead with the requested product, eligibility, or action cue in the opening line"
+          ],
+          "varied": [
+            "opening copy"
+          ],
+          "held_fixed": [
+            "offer",
+            "audience",
+            "placement",
+            "dates",
+            "equal arm spend",
+            "CTA label",
+            "media"
+          ],
+          "finding": null,
+          "decision_rule": "Randomize eligible viewers in scope_123. Switch only after the reporting windows close and the treatment improves cost_per_outcome while meeting paid_pickup_cancellation_rate <= 8 percent. Otherwise retain the control. Confirm delivery and reporting durations before booking.",
+          "estimated_cost_usd": null,
+          "available_for_test_usd": 0.0,
+          "fits_budget": null,
+          "fits_deadline": null
+        }
+      ],
+      "after_comparisons_json": [
+        {
+          "control_ad_id": null,
+          "scope_id": null,
+          "treatment_overrides": null,
+          "minimum_observations_per_arm": null,
+          "status": "analyzed",
+          "comparison_id": "ab-test_32",
+          "arms": [
+            "arm_01",
+            "arm_02"
+          ],
+          "varied": [
+            "media"
+          ],
+          "held_fixed": [
+            "copy",
+            "CTA",
+            "country",
+            "region",
+            "audience",
+            "platform",
+            "channel",
+            "device",
+            "os",
+            "language",
+            "age_band"
+          ],
+          "finding": "arm_01, ad_102 at scope_123: spend=36.00 USD, qualifying outcomes=18; cost_per_outcome=2.0 USD (confirmed); paid_pickup_cancellation_rate=2.0 percent (2/100) (confirmed), limit <= 8.0, meets_limit=True. This pair is funded by rollout evidence. arm_02, ad_101 at scope_123: spend=36.00 USD, qualifying outcomes=12; cost_per_outcome=3.0 USD (confirmed); paid_pickup_cancellation_rate=3.0 percent (3/100) (confirmed), limit <= 8.0, meets_limit=True. This pair is outside the rollout allocation. Treat observed differences as descriptive evidence about the tested versions.",
+          "decision_rule": null,
+          "estimated_cost_usd": null,
+          "available_for_test_usd": null,
+          "fits_budget": null,
+          "fits_deadline": null
+        },
+        {
+          "control_ad_id": "ad_102",
+          "scope_id": "scope_123",
+          "treatment_overrides": {
+            "copy": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop."
+          },
+          "minimum_observations_per_arm": null,
+          "status": "proposed",
+          "comparison_id": null,
+          "arms": [
+            "Control ad_102",
+            "Review required for treatment of ad_102"
+          ],
+          "varied": [
+            "unverified requested element"
+          ],
+          "held_fixed": [
+            "offer",
+            "audience",
+            "placement",
+            "dates",
+            "equal arm spend",
+            "CTA label",
+            "media"
+          ],
+          "finding": "needs_review=MODEL_UNAVAILABLE; proposed treatment is unverified.",
+          "decision_rule": "needs_review=MODEL_UNAVAILABLE. No switching decision authorized pending a verified treatment.",
+          "estimated_cost_usd": null,
+          "available_for_test_usd": 0.0,
+          "fits_budget": null,
+          "fits_deadline": null
+        }
+      ],
+      "verifier": {
+        "status": "fallback",
+        "attempts": 0,
+        "rejections": [],
+        "rejection_count": 0,
+        "needs_review": "MODEL_UNAVAILABLE"
+      },
+      "usage": {
+        "live_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reason": "model key absent; deterministic review placeholder"
+      }
+    },
+    {
+      "case_id": "case_33",
+      "group": "sample",
+      "question": "Meesho's first-order ad mentions free delivery alongside several incentives. The Hyderabad Flipkart buyer wants to borrow that angle for the $50 decision. Read the actual peer creative, identify one bundled incentive and explain why the peer performance cannot set a fair benchmark. Propose an approved delivery-message test alongside the client-funded booking. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+      "before_comparisons_json": [
+        {
+          "control_ad_id": "ad_85",
+          "scope_id": "scope_124",
+          "treatment_overrides": {
+            "copy": "Lead with the requested product, eligibility, or action cue in the opening line"
+          },
+          "minimum_observations_per_arm": null,
+          "status": "proposed",
+          "comparison_id": null,
+          "arms": [
+            "Control ad_85",
+            "Lead with the requested product, eligibility, or action cue in the opening line"
+          ],
+          "varied": [
+            "opening copy"
+          ],
+          "held_fixed": [
+            "offer",
+            "audience",
+            "placement",
+            "dates",
+            "equal arm spend",
+            "CTA label",
+            "media"
+          ],
+          "finding": null,
+          "decision_rule": "Randomize eligible viewers in scope_124. Switch only after the reporting windows close and the treatment improves cost_per_outcome while meeting first_order_delivery_failure_rate <= 10 percent. Otherwise retain the control. Confirm delivery and reporting durations before booking.",
+          "estimated_cost_usd": null,
+          "available_for_test_usd": 0.0,
+          "fits_budget": null,
+          "fits_deadline": null
+        }
+      ],
+      "after_comparisons_json": [
+        {
+          "control_ad_id": "ad_85",
+          "scope_id": "scope_124",
+          "treatment_overrides": {
+            "copy": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code."
+          },
+          "minimum_observations_per_arm": null,
+          "status": "proposed",
+          "comparison_id": null,
+          "arms": [
+            "Control ad_85",
+            "Review required for treatment of ad_85"
+          ],
+          "varied": [
+            "unverified requested element"
+          ],
+          "held_fixed": [
+            "offer",
+            "audience",
+            "placement",
+            "dates",
+            "equal arm spend",
+            "CTA label",
+            "media"
+          ],
+          "finding": "needs_review=MODEL_UNAVAILABLE; proposed treatment is unverified.",
+          "decision_rule": "needs_review=MODEL_UNAVAILABLE. No switching decision authorized pending a verified treatment.",
+          "estimated_cost_usd": null,
+          "available_for_test_usd": 0.0,
+          "fits_budget": null,
+          "fits_deadline": null
+        }
+      ],
+      "verifier": {
+        "status": "fallback",
+        "attempts": 0,
+        "rejections": [],
+        "rejection_count": 0,
+        "needs_review": "MODEL_UNAVAILABLE"
+      },
+      "usage": {
+        "live_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reason": "model key absent; deterministic review placeholder"
+      }
+    },
+    {
+      "case_id": "case_34",
+      "group": "sample",
+      "question": "Seattle has already assigned the Starbucks spend. Compare CTA clicks per 100 playbacks at the start of the current opening and the later pickup-time selector. Recommend a single opening edit for a future test, give its timestamp, and state how you would evaluate the result once fulfilled orders and uninstalls settle. Judge the edit on fulfilled first paid orders from new customers who installed after clicking the ad.",
+      "before_comparisons_json": [
+        {
+          "control_ad_id": "ad_13",
+          "scope_id": "scope_125",
+          "treatment_overrides": {
+            "media": "Trial a different opening scene from the same creative"
+          },
+          "minimum_observations_per_arm": null,
+          "status": "proposed",
+          "comparison_id": null,
+          "arms": [
+            "Control ad_13",
+            "Trial a different opening scene from the same creative"
+          ],
+          "varied": [
+            "video opening"
+          ],
+          "held_fixed": [
+            "offer",
+            "audience",
+            "placement",
+            "dates",
+            "equal arm spend",
+            "CTA label",
+            "copy"
+          ],
+          "finding": null,
+          "decision_rule": "Randomize eligible viewers in scope_125. Switch only after the reporting windows close and the treatment improves cost_per_outcome while meeting seven_day_uninstall_rate <= 10 percent. Otherwise retain the control. Confirm delivery and reporting durations before booking.",
+          "estimated_cost_usd": null,
+          "available_for_test_usd": 0.0,
+          "fits_budget": null,
+          "fits_deadline": null
+        }
+      ],
+      "after_comparisons_json": [
+        {
+          "control_ad_id": "ad_13",
+          "scope_id": "scope_125",
+          "treatment_overrides": {
+            "copy": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store."
+          },
+          "minimum_observations_per_arm": null,
+          "status": "proposed",
+          "comparison_id": null,
+          "arms": [
+            "Control ad_13",
+            "Review required for treatment of ad_13"
+          ],
+          "varied": [
+            "unverified requested element"
+          ],
+          "held_fixed": [
+            "offer",
+            "audience",
+            "placement",
+            "dates",
+            "equal arm spend",
+            "CTA label",
+            "media"
+          ],
+          "finding": "needs_review=MODEL_UNAVAILABLE; proposed treatment is unverified.",
+          "decision_rule": "needs_review=MODEL_UNAVAILABLE. No switching decision authorized pending a verified treatment.",
+          "estimated_cost_usd": null,
+          "available_for_test_usd": 0.0,
+          "fits_budget": null,
+          "fits_deadline": null
+        }
+      ],
+      "verifier": {
+        "status": "fallback",
+        "attempts": 0,
+        "rejections": [],
+        "rejection_count": 0,
+        "needs_review": "MODEL_UNAVAILABLE"
+      },
+      "usage": {
+        "live_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reason": "model key absent; deterministic review placeholder"
+      }
+    },
+    {
+      "case_id": "case_636",
+      "group": "sample",
+      "question": "The release-notes team can reserve an experiment at $25 of media for each arm. First book the current Copilot ad with mature results up to the Northeast rollout cap. Draft a controlled test of the sentence about verification and tell the buyer how much room remains above the experiment's minimum. A rollout success is an attributed new install followed by a first assigned workflow whose output is verified.",
+      "before_comparisons_json": [
+        {
+          "control_ad_id": "ad_139",
+          "scope_id": "scope_327",
+          "treatment_overrides": {
+            "copy": "Clarify the sentence about verification and tell the buyer how much room remains above the experiment's minimum in the treatment copy"
+          },
+          "minimum_observations_per_arm": null,
+          "status": "proposed",
+          "comparison_id": null,
+          "arms": [
+            "Control ad_139",
+            "Clarify the sentence about verification and tell the buyer how much room remains above the experiment's minimum in the treatment copy"
+          ],
+          "varied": [
+            "opening copy"
+          ],
+          "held_fixed": [
+            "offer",
+            "audience",
+            "placement",
+            "dates",
+            "equal arm spend",
+            "CTA label",
+            "media"
+          ],
+          "finding": null,
+          "decision_rule": "Randomize eligible viewers in scope_327. Switch only after the reporting windows close and the treatment improves cost_per_outcome while meeting workflow_verification_failure_rate <= 6 percent. Otherwise retain the control. Confirm delivery and reporting durations before booking.",
+          "estimated_cost_usd": 50.0,
+          "available_for_test_usd": 60.0,
+          "fits_budget": true,
+          "fits_deadline": null
+        }
+      ],
+      "after_comparisons_json": [
+        {
+          "control_ad_id": "ad_139",
+          "scope_id": "scope_327",
+          "treatment_overrides": {
+            "copy": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization."
+          },
+          "minimum_observations_per_arm": null,
+          "status": "proposed",
+          "comparison_id": null,
+          "arms": [
+            "Control ad_139",
+            "Review required for treatment of ad_139"
+          ],
+          "varied": [
+            "unverified requested element"
+          ],
+          "held_fixed": [
+            "offer",
+            "audience",
+            "placement",
+            "dates",
+            "equal arm spend",
+            "CTA label",
+            "media"
+          ],
+          "finding": "needs_review=MODEL_UNAVAILABLE; proposed treatment is unverified.",
+          "decision_rule": "needs_review=MODEL_UNAVAILABLE. No switching decision authorized pending a verified treatment.",
+          "estimated_cost_usd": 50.0,
+          "available_for_test_usd": 60.0,
+          "fits_budget": true,
+          "fits_deadline": null
+        }
+      ],
+      "verifier": {
+        "status": "fallback",
+        "attempts": 0,
+        "rejections": [],
+        "rejection_count": 0,
+        "needs_review": "MODEL_UNAVAILABLE"
+      },
+      "usage": {
+        "live_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reason": "model key absent; deterministic review placeholder"
+      }
+    },
+    {
+      "case_id": "case_637",
+      "group": "sample",
+      "question": "Finance wants the Northeast Copilot rollout fully booked up to the signed cap before it considers a copy experiment. Compare the mature workflow results and protect the verification limit. Then sketch the two-arm verification-message test, find what each arm could afford with the current balance, and calculate the shortfall against the $25-per-arm minimum. For the booked ad, count one first workflow with verified output after an attributed new installation.",
+      "before_comparisons_json": [
+        {
+          "control_ad_id": "ad_139",
+          "scope_id": "scope_328",
+          "treatment_overrides": {
+            "copy": "Lead with the requested product, eligibility, or action cue in the opening line"
+          },
+          "minimum_observations_per_arm": null,
+          "status": "proposed",
+          "comparison_id": null,
+          "arms": [
+            "Control ad_139",
+            "Lead with the requested product, eligibility, or action cue in the opening line"
+          ],
+          "varied": [
+            "opening copy"
+          ],
+          "held_fixed": [
+            "offer",
+            "audience",
+            "placement",
+            "dates",
+            "equal arm spend",
+            "CTA label",
+            "media"
+          ],
+          "finding": null,
+          "decision_rule": "Randomize eligible viewers in scope_328. Switch only after the reporting windows close and the treatment improves cost_per_outcome while meeting workflow_verification_failure_rate <= 6 percent. Otherwise retain the control. Confirm delivery and reporting durations before booking.",
+          "estimated_cost_usd": 50.0,
+          "available_for_test_usd": 30.0,
+          "fits_budget": false,
+          "fits_deadline": null
+        }
+      ],
+      "after_comparisons_json": [
+        {
+          "control_ad_id": "ad_139",
+          "scope_id": "scope_328",
+          "treatment_overrides": {
+            "copy": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization."
+          },
+          "minimum_observations_per_arm": null,
+          "status": "proposed",
+          "comparison_id": null,
+          "arms": [
+            "Control ad_139",
+            "Review required for treatment of ad_139"
+          ],
+          "varied": [
+            "unverified requested element"
+          ],
+          "held_fixed": [
+            "offer",
+            "audience",
+            "placement",
+            "dates",
+            "equal arm spend",
+            "CTA label",
+            "media"
+          ],
+          "finding": "needs_review=MODEL_UNAVAILABLE; proposed treatment is unverified.",
+          "decision_rule": "needs_review=MODEL_UNAVAILABLE. No switching decision authorized pending a verified treatment.",
+          "estimated_cost_usd": 50.0,
+          "available_for_test_usd": 30.0,
+          "fits_budget": false,
+          "fits_deadline": null
+        }
+      ],
+      "verifier": {
+        "status": "fallback",
+        "attempts": 0,
+        "rejections": [],
+        "rejection_count": 0,
+        "needs_review": "MODEL_UNAVAILABLE"
+      },
+      "usage": {
+        "live_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reason": "model key absent; deterministic review placeholder"
+      }
+    },
+    {
+      "case_id": "case_55",
+      "group": "additional_scored",
+      "question": "The client asks whether to revise the next creative after a disappointing launch for unique confirmed AI factory guide downloads. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+      "before_comparisons_json": [],
+      "after_comparisons_json": [
+        {
+          "control_ad_id": "ad_47",
+          "scope_id": "scope_338",
+          "treatment_overrides": {
+            "copy": "Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team."
+          },
+          "minimum_observations_per_arm": null,
+          "status": "proposed",
+          "comparison_id": null,
+          "arms": [
+            "Control ad_47",
+            "Review required for treatment of ad_47"
+          ],
+          "varied": [
+            "unverified requested element"
+          ],
+          "held_fixed": [
+            "offer",
+            "audience",
+            "placement",
+            "dates",
+            "equal arm spend",
+            "CTA label",
+            "media"
+          ],
+          "finding": "needs_review=MODEL_UNAVAILABLE; proposed treatment is unverified.",
+          "decision_rule": "needs_review=MODEL_UNAVAILABLE. No switching decision authorized pending a verified treatment.",
+          "estimated_cost_usd": null,
+          "available_for_test_usd": 60.0,
+          "fits_budget": null,
+          "fits_deadline": null
+        }
+      ],
+      "verifier": {
+        "status": "fallback",
+        "attempts": 0,
+        "rejections": [],
+        "rejection_count": 0,
+        "needs_review": "MODEL_UNAVAILABLE"
+      },
+      "usage": {
+        "live_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reason": "model key absent; deterministic review placeholder"
+      }
+    },
+    {
+      "case_id": "case_71",
+      "group": "additional_scored",
+      "question": "JBL has one California open-ear placement. Look at the framing of the actual clips against the latest inventory note. Which version can we buy, what did the completed trial establish, and how would you test a single creative edit next? Count an eligible Soundgear Clips order once it is paid, fulfilled, and kept through the return window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+      "before_comparisons_json": [
+        {
+          "control_ad_id": null,
+          "scope_id": null,
+          "treatment_overrides": null,
+          "minimum_observations_per_arm": null,
+          "status": "analyzed",
+          "comparison_id": "ab-test_71",
+          "arms": [
+            "arm_01",
+            "arm_02"
+          ],
+          "varied": [
+            "assigned cohorts"
+          ],
+          "held_fixed": [
+            "copy",
+            "CTA",
+            "media",
+            "country",
+            "region",
+            "audience",
+            "platform",
+            "channel",
+            "device",
+            "os",
+            "language",
+            "age_band"
+          ],
+          "finding": "arm_01, ad_200 at scope_1094: spend=685.71 USD, qualifying outcomes=51; cost_per_outcome=13.45 USD (confirmed); eligible_soundgear_clips_return_rate=6.67 percent (20/300) (confirmed), limit <= 10.0, meets_limit=True. This pair is outside the rollout allocation. arm_02, ad_201 at scope_1094: spend=685.71 USD, qualifying outcomes=69; cost_per_outcome=9.94 USD (confirmed); eligible_soundgear_clips_return_rate=6.35 percent (20/315) (confirmed), limit <= 10.0, meets_limit=True. This pair is funded by rollout evidence. Treat observed differences as descriptive evidence about the tested versions.",
+          "decision_rule": null,
+          "estimated_cost_usd": null,
+          "available_for_test_usd": null,
+          "fits_budget": null,
+          "fits_deadline": null
+        },
+        {
+          "control_ad_id": "ad_201",
+          "scope_id": "scope_1094",
+          "treatment_overrides": {
+            "copy": "Lead with the requested product, eligibility, or action cue in the opening line"
+          },
+          "minimum_observations_per_arm": null,
+          "status": "proposed",
+          "comparison_id": null,
+          "arms": [
+            "Control ad_201",
+            "Lead with the requested product, eligibility, or action cue in the opening line"
+          ],
+          "varied": [
+            "opening copy"
+          ],
+          "held_fixed": [
+            "offer",
+            "audience",
+            "placement",
+            "dates",
+            "equal arm spend",
+            "CTA label",
+            "media"
+          ],
+          "finding": null,
+          "decision_rule": "Randomize eligible viewers in scope_1094. Switch only after the reporting windows close and the treatment improves cost_per_outcome while meeting eligible_soundgear_clips_return_rate <= 10 percent. Otherwise retain the control. Confirm delivery and reporting durations before booking.",
+          "estimated_cost_usd": null,
+          "available_for_test_usd": 0.0,
+          "fits_budget": null,
+          "fits_deadline": null
+        }
+      ],
+      "after_comparisons_json": [
+        {
+          "control_ad_id": null,
+          "scope_id": null,
+          "treatment_overrides": null,
+          "minimum_observations_per_arm": null,
+          "status": "analyzed",
+          "comparison_id": "ab-test_71",
+          "arms": [
+            "arm_01",
+            "arm_02"
+          ],
+          "varied": [
+            "assigned cohorts"
+          ],
+          "held_fixed": [
+            "copy",
+            "CTA",
+            "media",
+            "country",
+            "region",
+            "audience",
+            "platform",
+            "channel",
+            "device",
+            "os",
+            "language",
+            "age_band"
+          ],
+          "finding": "arm_01, ad_200 at scope_1094: spend=685.71 USD, qualifying outcomes=51; cost_per_outcome=13.45 USD (confirmed); eligible_soundgear_clips_return_rate=6.67 percent (20/300) (confirmed), limit <= 10.0, meets_limit=True. This pair is outside the rollout allocation. arm_02, ad_201 at scope_1094: spend=685.71 USD, qualifying outcomes=69; cost_per_outcome=9.94 USD (confirmed); eligible_soundgear_clips_return_rate=6.35 percent (20/315) (confirmed), limit <= 10.0, meets_limit=True. This pair is funded by rollout evidence. Treat observed differences as descriptive evidence about the tested versions.",
+          "decision_rule": null,
+          "estimated_cost_usd": null,
+          "available_for_test_usd": null,
+          "fits_budget": null,
+          "fits_deadline": null
+        },
+        {
+          "control_ad_id": "ad_201",
+          "scope_id": "scope_1094",
+          "treatment_overrides": {
+            "copy": "See how JBL Soundgear Clips sit on the ear during an everyday workout."
+          },
+          "minimum_observations_per_arm": null,
+          "status": "proposed",
+          "comparison_id": null,
+          "arms": [
+            "Control ad_201",
+            "Review required for treatment of ad_201"
+          ],
+          "varied": [
+            "unverified requested element"
+          ],
+          "held_fixed": [
+            "offer",
+            "audience",
+            "placement",
+            "dates",
+            "equal arm spend",
+            "CTA label",
+            "media"
+          ],
+          "finding": "needs_review=MODEL_UNAVAILABLE; proposed treatment is unverified.",
+          "decision_rule": "needs_review=MODEL_UNAVAILABLE. No switching decision authorized pending a verified treatment.",
+          "estimated_cost_usd": null,
+          "available_for_test_usd": 0.0,
+          "fits_budget": null,
+          "fits_deadline": null
+        }
+      ],
+      "verifier": {
+        "status": "fallback",
+        "attempts": 0,
+        "rejections": [],
+        "rejection_count": 0,
+        "needs_review": "MODEL_UNAVAILABLE"
+      },
+      "usage": {
+        "live_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reason": "model key absent; deterministic review placeholder"
+      }
+    },
+    {
+      "case_id": "case_78",
+      "group": "additional_scored",
+      "question": "California has one Air Monarch IV placement under a retailer inventory reservation. Match the current handoff to the actual shoe still before choosing a budget plan. Explain the result of the completed test and propose a next edit that preserves the approved SKU presentation. Count one paid and fulfilled eligible Air Monarch IV order once it is retained after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+      "before_comparisons_json": [
+        {
+          "control_ad_id": null,
+          "scope_id": null,
+          "treatment_overrides": null,
+          "minimum_observations_per_arm": null,
+          "status": "analyzed",
+          "comparison_id": "ab-test_78",
+          "arms": [
+            "arm_01",
+            "arm_02"
+          ],
+          "varied": [
+            "media"
+          ],
+          "held_fixed": [
+            "copy",
+            "CTA",
+            "country",
+            "region",
+            "audience",
+            "platform",
+            "channel",
+            "device",
+            "os",
+            "language",
+            "age_band"
+          ],
+          "finding": "arm_01, ad_218 at scope_1104: spend=518.14 USD, qualifying outcomes=69; cost_per_outcome=7.51 USD (confirmed); eligible_air_monarch_iv_return_rate=7.14 percent (23/322) (confirmed), limit <= 10.0, meets_limit=True. This pair is outside the rollout allocation. arm_02, ad_219 at scope_1104: spend=518.14 USD, qualifying outcomes=93; cost_per_outcome=5.57 USD (confirmed); eligible_air_monarch_iv_return_rate=7.02 percent (28/399) (confirmed), limit <= 10.0, meets_limit=True. This pair is funded by rollout evidence. Treat observed differences as descriptive evidence about the tested versions.",
+          "decision_rule": null,
+          "estimated_cost_usd": null,
+          "available_for_test_usd": null,
+          "fits_budget": null,
+          "fits_deadline": null
+        },
+        {
+          "control_ad_id": "ad_219",
+          "scope_id": "scope_1104",
+          "treatment_overrides": {
+            "copy": "Lead with the requested product, eligibility, or action cue in the opening line"
+          },
+          "minimum_observations_per_arm": null,
+          "status": "proposed",
+          "comparison_id": null,
+          "arms": [
+            "Control ad_219",
+            "Lead with the requested product, eligibility, or action cue in the opening line"
+          ],
+          "varied": [
+            "opening copy"
+          ],
+          "held_fixed": [
+            "offer",
+            "audience",
+            "placement",
+            "dates",
+            "equal arm spend",
+            "CTA label",
+            "media"
+          ],
+          "finding": null,
+          "decision_rule": "Randomize eligible viewers in scope_1104. Switch only after the reporting windows close and the treatment improves cost_per_outcome while meeting eligible_air_monarch_iv_return_rate <= 10 percent. Otherwise retain the control. Confirm delivery and reporting durations before booking.",
+          "estimated_cost_usd": null,
+          "available_for_test_usd": 0.0,
+          "fits_budget": null,
+          "fits_deadline": null
+        }
+      ],
+      "after_comparisons_json": [
+        {
+          "control_ad_id": null,
+          "scope_id": null,
+          "treatment_overrides": null,
+          "minimum_observations_per_arm": null,
+          "status": "analyzed",
+          "comparison_id": "ab-test_78",
+          "arms": [
+            "arm_01",
+            "arm_02"
+          ],
+          "varied": [
+            "media"
+          ],
+          "held_fixed": [
+            "copy",
+            "CTA",
+            "country",
+            "region",
+            "audience",
+            "platform",
+            "channel",
+            "device",
+            "os",
+            "language",
+            "age_band"
+          ],
+          "finding": "arm_01, ad_218 at scope_1104: spend=518.14 USD, qualifying outcomes=69; cost_per_outcome=7.51 USD (confirmed); eligible_air_monarch_iv_return_rate=7.14 percent (23/322) (confirmed), limit <= 10.0, meets_limit=True. This pair is outside the rollout allocation. arm_02, ad_219 at scope_1104: spend=518.14 USD, qualifying outcomes=93; cost_per_outcome=5.57 USD (confirmed); eligible_air_monarch_iv_return_rate=7.02 percent (28/399) (confirmed), limit <= 10.0, meets_limit=True. This pair is funded by rollout evidence. Treat observed differences as descriptive evidence about the tested versions.",
+          "decision_rule": null,
+          "estimated_cost_usd": null,
+          "available_for_test_usd": null,
+          "fits_budget": null,
+          "fits_deadline": null
+        },
+        {
+          "control_ad_id": "ad_219",
+          "scope_id": "scope_1104",
+          "treatment_overrides": {
+            "copy": "See available sizes for the Nike Air Monarch IV before ordering."
+          },
+          "minimum_observations_per_arm": null,
+          "status": "proposed",
+          "comparison_id": null,
+          "arms": [
+            "Control ad_219",
+            "Review required for treatment of ad_219"
+          ],
+          "varied": [
+            "unverified requested element"
+          ],
+          "held_fixed": [
+            "offer",
+            "audience",
+            "placement",
+            "dates",
+            "equal arm spend",
+            "CTA label",
+            "media"
+          ],
+          "finding": "needs_review=MODEL_UNAVAILABLE; proposed treatment is unverified.",
+          "decision_rule": "needs_review=MODEL_UNAVAILABLE. No switching decision authorized pending a verified treatment.",
+          "estimated_cost_usd": null,
+          "available_for_test_usd": 0.0,
+          "fits_budget": null,
+          "fits_deadline": null
+        }
+      ],
+      "verifier": {
+        "status": "fallback",
+        "attempts": 0,
+        "rejections": [],
+        "rejection_count": 0,
+        "needs_review": "MODEL_UNAVAILABLE"
+      },
+      "usage": {
+        "live_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reason": "model key absent; deterministic review placeholder"
+      }
+    },
+    {
+      "case_id": "case_82",
+      "group": "additional_scored",
+      "question": "The client has $125 left. How many dollars can go into next week’s budget to support first submitted reviews of passing agent changes, and how would you test the second variant later? The shared cap covers ad_135 and ad_136 together. The shared cap published and effective on 2026-09-29 was $133. The shared cap published and effective on 2026-10-05 is $110. The draft creative question is ‘should the ad show a passing test result before the demo preview?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+      "before_comparisons_json": [],
+      "after_comparisons_json": [
+        {
+          "control_ad_id": "ad_135",
+          "scope_id": "scope_1381",
+          "treatment_overrides": {
+            "copy": "Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs."
+          },
+          "minimum_observations_per_arm": null,
+          "status": "proposed",
+          "comparison_id": null,
+          "arms": [
+            "Control ad_135",
+            "Review required for treatment of ad_135"
+          ],
+          "varied": [
+            "unverified requested element"
+          ],
+          "held_fixed": [
+            "offer",
+            "audience",
+            "placement",
+            "dates",
+            "equal arm spend",
+            "CTA label",
+            "media"
+          ],
+          "finding": "needs_review=MODEL_UNAVAILABLE; proposed treatment is unverified.",
+          "decision_rule": "needs_review=MODEL_UNAVAILABLE. No switching decision authorized pending a verified treatment.",
+          "estimated_cost_usd": null,
+          "available_for_test_usd": 0.0,
+          "fits_budget": null,
+          "fits_deadline": null
+        }
+      ],
+      "verifier": {
+        "status": "fallback",
+        "attempts": 0,
+        "rejections": [],
+        "rejection_count": 0,
+        "needs_review": "MODEL_UNAVAILABLE"
+      },
+      "usage": {
+        "live_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reason": "model key absent; deterministic review placeholder"
+      }
+    },
+    {
+      "case_id": "case_83",
+      "group": "additional_scored",
+      "question": "The client asks whether to revise the next creative after a disappointing launch for attended eligible Kangoo E-Tech test drives. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+      "before_comparisons_json": [],
+      "after_comparisons_json": [
+        {
+          "control_ad_id": "ad_76",
+          "scope_id": "scope_356",
+          "treatment_overrides": {
+            "copy": "Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday."
+          },
+          "minimum_observations_per_arm": null,
+          "status": "proposed",
+          "comparison_id": null,
+          "arms": [
+            "Control ad_76",
+            "Review required for treatment of ad_76"
+          ],
+          "varied": [
+            "unverified requested element"
+          ],
+          "held_fixed": [
+            "offer",
+            "audience",
+            "placement",
+            "dates",
+            "equal arm spend",
+            "CTA label",
+            "media"
+          ],
+          "finding": "needs_review=MODEL_UNAVAILABLE; proposed treatment is unverified.",
+          "decision_rule": "needs_review=MODEL_UNAVAILABLE. No switching decision authorized pending a verified treatment.",
+          "estimated_cost_usd": null,
+          "available_for_test_usd": 78.0,
+          "fits_budget": null,
+          "fits_deadline": null
+        }
+      ],
+      "verifier": {
+        "status": "fallback",
+        "attempts": 0,
+        "rejections": [],
+        "rejection_count": 0,
+        "needs_review": "MODEL_UNAVAILABLE"
+      },
+      "usage": {
+        "live_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reason": "model key absent; deterministic review placeholder"
+      }
+    }
+  ],
+  "actual_test_asking_scored_count": 72,
+  "estimate_173_requests": {
+    "requests": 173,
+    "max_model_calls_including_repair": 346,
+    "planning_input_tokens_utf8_proxy": 2464558,
+    "completion_token_cap": 346000,
+    "billed_usd_if_free_tier": 0,
+    "limits": "awaiting operator",
+    "max_http_attempts_with_transport_retries": 1384,
+    "completion_cap_with_transport_retries": 1384000,
+    "max_completion_tokens_per_call": 1000
+  },
+  "estimate_actual_detected": {
+    "requests": 72,
+    "max_model_calls_including_repair": 144,
+    "planning_input_tokens_utf8_proxy": 1025690,
+    "completion_token_cap": 144000,
+    "billed_usd_if_free_tier": 0,
+    "limits": "awaiting operator; no real TPM/TPD assumed",
+    "max_http_attempts_with_transport_retries": 576,
+    "completion_cap_with_transport_retries": 576000,
+    "max_completion_tokens_per_call": 1000
+  },
+  "estimate_note": "Input uses UTF-8 byte count plus prompt/schema allowance as a conservative proxy, not measured model tokenization. Completion uses the client default 1000 tokens. At most one semantic repair per request, with up to four HTTP attempts per call."
+}

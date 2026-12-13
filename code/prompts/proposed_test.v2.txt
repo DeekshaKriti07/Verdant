@@ -1,0 +1,12 @@
+Write a one-element experiment using only the supplied case evidence. Return JSON.
+Both arm descriptions must name the supplied real control ad_id. The control stays unchanged.
+Choose the named element as an exact, short contiguous phrase from the question. Its head word must be among element_words. Do not change another element.
+Set axis to copy, CTA, or media consistently with that phrase.
+The treatment arm must include source_quote verbatim from the real ad_copy, CTA or media-card text. Also provide replacement_text, different from source_quote, and include it verbatim in the treatment description.
+Source quotes may refer to visible media-card text, with a timestamp where supplied.
+Use one varied entry exactly equal to named_element. Include the supplied fixed labels for that axis in held_fixed.
+Neither arm nor varied, held_fixed, or decision_rule may reproduce an eight-word sequence from the question.
+The decision_rule must explicitly use objective, secondary_metric, secondary_operator and secondary_limit_pct exactly as supplied and wait for closed observations. It must say lower for cost_per_outcome and higher for the other objectives.
+Do not output prices, feasibility, allocation amounts, or dates. Code computes those.
+If repair_errors are supplied, correct them once.
+If the media card has no on_screen_text, do not invent a visual quotation. A media-only treatment without quoted visual evidence must be rejected for review.
