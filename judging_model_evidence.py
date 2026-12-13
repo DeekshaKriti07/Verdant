@@ -7,6 +7,7 @@ import csv
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 from typing import Literal
 from unittest.mock import patch
@@ -187,8 +188,9 @@ def planning_estimate(root, selected, source_cases, judge_cases, sample_requests
     for case, plan, _ in judge_cases:
         size = len(json.dumps(judge_input(root, sample_requests[case], plan), ensure_ascii=False).encode('utf-8'))
         text_tokens += (size + 2) // 3 + 900
-    # Reserve one optional design call, one two-frame vision call, and one narration call per pair.
-    pipeline_optional = 3 * len(selected)
+    # At most two design attempts and two sequential one-frame vision calls per pair.
+    # Narration intentionally stays deterministic.
+    pipeline_optional = 4 * len(selected)
     text_tokens += pipeline_optional * 1200
     image_tokens = len(selected) * 2 * 2000
     calls = len(clauses) * 2 + len(judge_cases) + pipeline_optional
@@ -253,15 +255,18 @@ def update_review(path, report):
     path.write_text(old.rstrip() + '\n\n' + '\n'.join(lines) + '\n', encoding='utf-8')
 
 
-def run_evidence(root, scored, requests, manifest, calls, sample_plans, sample_requests, live=False):
+def run_evidence(root, scored, requests, manifest, calls, sample_plans, sample_requests, live=False, resume=None):
     from agent.prompt_files import prompt_text
     from agent.briefs import read_briefs
     from agent.capsule import Capsule
-    from agent.contract_assist import compare_contract
+    from agent.contract_assist import compare_contract, contract_evidence
+    from agent.routing import terms_matter
     from agent.llm import CallConfig, ModelClient, REPO_ENV, read_api_key
     from agent.narrator import narration_or_fallback
     from agent.orchestrator import run_case
     from agent.schemas import Schema
+    from agent.governor import BudgetPause
+    from agent.study_checkpoint import StudyCheckpoint, study_identity
     from evaluation.accept import audit_provenance, metered_stages, audit_case, load_raw
 
     if live and (os.environ.get('VERDANT_FORCE_DETERMINISTIC') == '1' or not read_api_key('GROQ_API_KEY', REPO_ENV)):
@@ -319,75 +324,117 @@ def run_evidence(root, scored, requests, manifest, calls, sample_plans, sample_r
         concurrency=settings['concurrency'], approved=True, max_completion_tokens=512,
         account_limits=settings.get('account_limits', {}), list_prices=settings.get('list_prices', {}),
     )
-    run = root / 'code/runs' / ('evidence-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-' + uuid.uuid4().hex[:8])
-    run.mkdir(parents=True)
-    client = ModelClient(cfg, run / 'calls.jsonl')
-    on = [run_case(root, req, client) for req in selected]
-    save_pipeline(run / 'model-off', off, selected)
-    save_pipeline(run / 'model-on', on, selected)
-    raw = load_raw(root)
-    ledger = read_lines(client.ledger)
-    report['paired_audit_errors'] = {
-        mode: {r['case_id']: errors for req, (r, t) in zip(selected, pairs, strict=True)
-               if (errors := audit_case(req, r, raw)[0] + audit_provenance(r, t, metered_stages(ledger)))}
-        for mode, pairs in [('off', off), ('on', on)]
-    }
-    d = report['decision_delta'] = delta(off, on)
-    on_ratios = report['ratios_on'] = ratios(on, required)
-    quotes = Counter()
-    quote_rows = []
-    briefs = read_briefs(root / 'dataset/campaign_briefs')
-    for original, paraphrase, gold in source_cases:
-        for label, req in [('regex_match', original), ('regex_miss', paraphrase)]:
-            # Paraphrases keep original case ownership. A suffixed call ID separates the ledger entries.
-            with Capsule(root, req) as cap:
-                result = asyncio.run(compare_contract(client, cap, briefs.get(req['campaign_id']),
-                                                      audit_case_id=f"{req['case_id']}/{label}"))
-            ok = quote_check(result, gold, req['case_id'])
-            quotes[label] += int(ok)
-            quote_rows.append({'case_id': req['case_id'], 'group': label, 'quote_verified_exact': ok,
-                               'expected': gold, 'actual': result.model, 'status': result.status,
-                               'verified_clauses': result.verified_clauses})
-    report['quote_coverage'] = {k: {'verified': quotes[k], 'total': 5} for k in ('regex_match', 'regex_miss')}
-    (run / 'quote_rows.json').write_text(json.dumps(quote_rows, indent=2) + '\n')
-
-    class FaultReport(Schema):
-        faults: list[Literal['cap_breach', 'fabricated_citation', 'causal_overreach', 'foreign_case_id', 'pending_as_zero']]
-
-    predictions = []
-    for i, (case, row, expected) in enumerate(judge_cases):
-        try:
-            audit = asyncio.run(client.structured(
-                f'judge-{i:02}', json.dumps(judge_input(root, sample_requests[case], row)),
-                FaultReport, model=cfg.judge_model, stage='judge_calibration',
-                system=(prompt_text('judging_model_evidence.system.v1.1.txt')),
-            ))
-            guesses = audit.faults
-        except RuntimeError:
-            guesses = None
-        predictions.append({'case_id': case, 'expected': expected, 'predicted': guesses})
-    (run / 'judge_predictions.json').write_text(json.dumps(predictions, indent=2) + '\n')
-    completed = [(p['expected'], p['predicted']) for p in predictions if p['predicted'] is not None]
-    report['judge_matrix'] = {'completed': len(completed), 'requested': 20, 'by_fault': confusion_matrix(completed)}
-    full_ledger = read_lines(client.ledger)
-    stages = metered_stages(full_ledger)
-    live_pairs = sum(stages[(req['case_id'], 'contract_retrieval')] > 0 and
-                     stages[(req['case_id'], 'contract_extraction')] > 0 for req in selected)
-    report['metered_successes'] = successful(full_ledger)
-    report['paired_metered_contracts'] = live_pairs
+    if cfg.billing_tier != 'free' or not cfg.judge_model or cfg.judge_model.split('/')[0] == cfg.bulk_model.split('/')[0]:
+        raise SystemExit('Live study requires Free tier and a different judge model family; no requests sent.')
+    if resume and not re.fullmatch(r'evidence-[A-Za-z0-9_-]+',resume):
+        raise SystemExit('Resume must be an evidence run ID, not a path.')
+    run = root / 'code/runs' / (resume or ('evidence-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-' + uuid.uuid4().hex[:8]))
+    if not run.resolve().is_relative_to((root/'code/runs').resolve()):
+        raise SystemExit('Evidence run must remain inside code/runs.')
+    policy = cfg.model_dump(exclude={'account_limits','quota_path','approved'})
+    identity = study_identity(root, selected, {'quote_controls':source_cases,'judge_controls':judge_cases,
+                                              'baseline_sha256':manifest['output_sha256']}, policy)
+    try:
+        checkpoint = StudyCheckpoint(run, identity, resume=bool(resume))
+    except (OSError,ValueError):
+        raise SystemExit('Evidence checkpoint missing, corrupt or incompatible; no requests sent.') from None
+    report['session_count'] = len(read_lines(run/'sessions.jsonl'))
     report['artifact_dir'] = str(run.relative_to(root))
-    ratio_ok = all(v['eligible_rows'] > 0 and v['model_rows'] / v['eligible_rows'] >= MIN_MODEL_RATIO
-                   and v['model_rows'] > off_ratios[field]['model_rows'] for field, v in on_ratios.items())
-    report['interpretation'] = (
-        f"{d['identical_all_fields']}/{len(off)} cases unchanged across all measured fields; "
-        f"{d['identical_plan']}/{len(off)} allocation plans unchanged. Model source tags document accepted calls, "
-        "while the quote probes measure whether valid clause coverage exceeds the deterministic reader. "
-        "Differences caused by conservative review holds, wording, or retries do not by themselves prove improved decisions."
-    )
-    return report, checks + [
-        ('live paired field delta', live_pairs == len(selected) and not any(report['paired_audit_errors'].values())),
-        ('live provenance ratio rises', ratio_ok and not any(report['paired_audit_errors'].values())),
-        ('live exact quote coverage beyond regex', quotes['regex_match'] == 5 and quotes['regex_miss'] > 0),
-        ('live judge confusion matrix', len(completed) == 20 and all(v['tp'] > 0 and v['precision'] >= .5
-                                                                   for v in report['judge_matrix']['by_fault'].values())),
-    ]
+    client = ModelClient(cfg, run / 'calls.jsonl')
+    def execute_live():
+        on = [checkpoint.task('paired',req['case_id'],lambda req=req:run_case(root,req,client)) for req in selected]
+        save_pipeline(run / 'model-off', off, selected)
+        save_pipeline(run / 'model-on', on, selected)
+        reader_briefs=read_briefs(root/'dataset/campaign_briefs')
+        required_contracts=[]
+        for req in selected:
+            with Capsule(root,req) as cap:
+                if terms_matter(req,contract_evidence(cap,reader_briefs.get(req['campaign_id']))[0]):
+                    required_contracts.append(req['case_id'])
+        report['required_contract_cases']=required_contracts
+        raw = load_raw(root)
+        ledger = read_lines(client.ledger)
+        report['paired_audit_errors'] = {
+            mode: {r['case_id']: errors for req, (r, t) in zip(selected, pairs, strict=True)
+                   if (errors := audit_case(req, r, raw)[0] + audit_provenance(r, t, metered_stages(ledger)))}
+            for mode, pairs in [('off', off), ('on', on)]
+        }
+        d = report['decision_delta'] = delta(off, on)
+        on_ratios = report['ratios_on'] = ratios(on, required)
+        quotes = Counter()
+        quote_rows = []
+        briefs = read_briefs(root / 'dataset/campaign_briefs')
+        for original, paraphrase, gold in source_cases:
+            for label, req in [('regex_match', original), ('regex_miss', paraphrase)]:
+                # Paraphrases keep original case ownership. A suffixed call ID separates the ledger entries.
+                def read_quote():
+                    with Capsule(root, req) as cap:
+                        result = asyncio.run(compare_contract(client, cap, briefs.get(req['campaign_id']),
+                                                              audit_case_id=f"{req['case_id']}/{label}"))
+                    return {'case_id':req['case_id'],'group':label,
+                            'quote_verified_exact':quote_check(result,gold,req['case_id']),
+                            'expected':gold,'actual':result.model,'status':result.status,
+                            'verified_clauses':result.verified_clauses}
+                item = checkpoint.task('quote',f"{req['case_id']}/{label}",read_quote)
+                quotes[label] += int(item['quote_verified_exact'])
+                quote_rows.append(item)
+        report['quote_coverage'] = {k: {'verified': quotes[k], 'total': 5} for k in ('regex_match', 'regex_miss')}
+        (run / 'quote_rows.json').write_text(json.dumps(quote_rows, indent=2) + '\n')
+
+        class FaultReport(Schema):
+            faults: list[Literal['cap_breach', 'fabricated_citation', 'causal_overreach', 'foreign_case_id', 'pending_as_zero']]
+
+        predictions = []
+        for i, (case, row, expected) in enumerate(judge_cases):
+            def predict():
+                try:
+                    audit = asyncio.run(client.structured(
+                        f'judge-{i:02}', json.dumps(judge_input(root, sample_requests[case], row)),
+                        FaultReport, model=cfg.judge_model, stage='judge_calibration',
+                        system=(prompt_text('judging_model_evidence.system.v1.1.txt')),
+                    ))
+                    guesses = audit.faults
+                except BudgetPause:
+                    raise
+                except RuntimeError:
+                    guesses = None
+                return {'case_id':case,'expected':expected,'predicted':guesses}
+            predictions.append(checkpoint.task('judge',f'judge-{i:02}',predict))
+        (run / 'judge_predictions.json').write_text(json.dumps(predictions, indent=2) + '\n')
+        completed = [(p['expected'], p['predicted']) for p in predictions if p['predicted'] is not None]
+        report['judge_matrix'] = {'completed': len(completed), 'requested': 20, 'by_fault': confusion_matrix(completed)}
+        full_ledger = read_lines(client.ledger)
+        stages = metered_stages(full_ledger)
+        live_pairs = sum(stages[(req['case_id'], 'contract_retrieval')] > 0 and
+                         stages[(req['case_id'], 'contract_extraction')] > 0 for req in selected)
+        report['metered_successes'] = successful(full_ledger)
+        report['paired_metered_contracts'] = live_pairs
+        report['model_assisted_paired_cases']=[req['case_id'] for req in selected if any(case==req['case_id'] and count>0 for (case,stage),count in stages.items())]
+        report['artifact_dir'] = str(run.relative_to(root))
+        ratio_ok = all(v['eligible_rows'] > 0 and v['model_rows'] / v['eligible_rows'] >= MIN_MODEL_RATIO
+                       and v['model_rows'] > off_ratios[field]['model_rows'] for field, v in on_ratios.items())
+        report['interpretation'] = (
+            f"{d['identical_all_fields']}/{len(off)} cases unchanged across all measured fields; "
+            f"{d['identical_plan']}/{len(off)} allocation plans unchanged. Model source tags document accepted calls, "
+            "while the quote probes measure whether valid clause coverage exceeds the deterministic reader. "
+            "Differences caused by conservative review holds, wording, or retries do not by themselves prove improved decisions."
+        )
+        return report, checks + [
+            ('live paired field delta', bool(required_contracts) and live_pairs == len(required_contracts) and not any(report['paired_audit_errors'].values())),
+            ('live provenance ratio rises', ratio_ok and not any(report['paired_audit_errors'].values())),
+            ('live exact quote coverage beyond regex', quotes['regex_match'] == 5 and quotes['regex_miss'] > 0),
+            ('live judge confusion matrix', len(completed) == 20 and all(v['tp'] > 0 and v['precision'] >= .5
+                                                                       for v in report['judge_matrix']['by_fault'].values())),
+        ]
+
+    try:
+        return execute_live()
+    except BudgetPause as pause:
+        report.update(status='quota_paused',pause_reason=str(pause),progress=checkpoint.progress(),
+                      metered_successes=successful(read_lines(client.ledger)),
+                      resume_command=f'python3 judging_fixtures.py . --live-model-evidence --resume-model-evidence {run.name}',
+                      interpretation='Live study incomplete due to quota pause. Completed tasks and actual calls retained; no live PASS claim.')
+        return report, checks + [
+            ('live paired field delta',None),('live provenance ratio rises',None),
+            ('live exact quote coverage beyond regex',None),('live judge confusion matrix',None),
+        ]

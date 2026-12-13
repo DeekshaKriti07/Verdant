@@ -40,3 +40,15 @@ def test_creative_identifies_the_record_behind_its_quote(tmp_path):
     assert outputs[0]['source_id']=='ad_fixture'
     assert outputs[0]['reason']
     assert outputs[0]['source_id'] in {entry['source_id'] for entry in ledger.evidence()}
+
+
+def test_unverified_visual_observation_remains_an_open_review(monkeypatch):
+    import csv
+    from pathlib import Path
+    from agent import orchestrator
+    root=Path(__file__).resolve().parents[2]
+    request=next(csv.DictReader((root/'dataset/marketing_requests.csv').open()))
+    monkeypatch.setattr(orchestrator,'creative',lambda *args:([],{'synthetic':[{'verification':'needs_human_review'}]}))
+    row,trace=orchestrator.run_case(root,request)
+    assert 'CREATIVE_OBSERVATION_UNVERIFIED' in trace['review_reasons']
+    assert trace['needs_review'] and row['rationale'].startswith('[needs_review=true]')

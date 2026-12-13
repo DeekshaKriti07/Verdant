@@ -88,6 +88,7 @@ class CallConfig(Schema):
     vision_model: str | None = None
     json_mode: Literal['json_schema', 'json_object'] = 'json_schema'
     concurrency: int = Field(default=MAX_CONCURRENCY, ge=1, le=MAX_CONCURRENCY)
+    budget_basis: Literal['operator_supplied_allowance','local_cap_provider_daily_unknown'] = 'operator_supplied_allowance'
     account_limits: dict[str, dict] = Field(default_factory=dict)
     quota_path: str | None = None
     enforce_quotas: bool = True
@@ -192,7 +193,7 @@ class ModelClient:
             parsed = parse(message)
             self.append_record(self.ledger, {
                 'case_id': case_id, 'provider': self.config.provider, 'model': model,
-                'stage': stage, 'cache_hit': True, 'input_tokens': 0, 'output_tokens': 0,
+                'stage': stage, 'cache_hit': True, 'budget_basis':self.config.budget_basis, 'input_tokens': 0, 'output_tokens': 0,
                 'reasoning_tokens': 0, 'cost_usd': 0.0, 'list_price_equivalent_usd': 0.0,
                 'prompt_hash': prompt_hash, 'error_type': None,
                 'parsed_response_sha256': hashlib.sha256(json.dumps(parsed.model_dump(mode='json') if hasattr(parsed,'model_dump') else parsed,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),
@@ -261,7 +262,7 @@ class ModelClient:
                         'case_id': case_id, 'provider': self.config.provider, 'model': model,
                         'input_tokens': inp, 'output_tokens': out, 'reasoning_tokens': reasoning,
                         'list_price_equivalent_usd': equivalent,
-                        'stage': stage, 'billing_tier': self.config.billing_tier, 'cost_usd': cost, 'cache_hit': False,
+                        'stage': stage, 'billing_tier': self.config.billing_tier, 'budget_basis':self.config.budget_basis, 'cost_usd': cost, 'cache_hit': False,
                         'prompt_hash': prompt_hash, 'attempt': attempt, 'error_type': error_type,
                         'parsed_response_sha256': response_digest,
                         'seconds': time.monotonic() - started,

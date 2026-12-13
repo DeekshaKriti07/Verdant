@@ -72,12 +72,16 @@ def run_case(root:Path,r:dict,client=None):
         for hold in holds:
             if hold['reason'] in {'EVIDENCE_GAP', 'LIMIT_UNESTABLISHED', 'REVIEW_PENDING'}:
                 review_reasons.append(hold['reason'] + ':' + hold['ad_id'] + '@' + hold['scope_id'])
-        if contract_review and contract_review['status'] != 'agree':
+        if contract_review and contract_review['status'] == 'disagree':
             review_reasons.append('READER_CONFLICT')
+        elif contract_review and contract_review['status'] == 'unavailable':
+            review_reasons.append('CONTRACT_MODEL_UNAVAILABLE')
         if proposed and proposed.get('review_reason'):
             review_reasons.append('PROPOSAL_' + proposed['review_reason'])
         if creative_sources and 'template_fallback' in creative_sources:
             review_reasons.append('CREATIVE_MODEL_UNAVAILABLE')
+        if isinstance(media,dict) and any(asset.get('verification')=='needs_human_review' for card in media.values() for asset in card):
+            review_reasons.append('CREATIVE_OBSERVATION_UNVERIFIED')
         if review_reasons:
             rationale = '[needs_review=true] ' + rationale
         row=OutputRow(case_id=r['case_id'],allocations_json=allocations,unallocated_budget_usd=left,
@@ -88,7 +92,7 @@ def run_case(root:Path,r:dict,client=None):
         for field in ('allocations_json','decision_metrics_json'):
             for item in row[field]:
                 if item['ad_variant_id'] not in valid_ads or item['scope']['scope_id'] not in valid_scopes:raise ValueError('foreign case pair')
-        trace={'case_id':r['case_id'],'needs_review':bool(review_reasons),'review_reasons':review_reasons,'mode':'model-assisted' if contract_review else 'deterministic-only','contract':contract.model_dump(),
+        trace={'case_id':r['case_id'],'needs_review':bool(review_reasons),'review_reasons':review_reasons,'mode':'model-assisted' if contract_review or model_trace.get('status')=='selected' or 'model' in creative_sources else 'deterministic-only','contract':contract.model_dump(),
             'contract_review':contract_review,'model_test_design':model_trace,'brief':brief[0] if brief else None,'media':media,'comparison_recipes':ledger.comparison_recipes,'excluded_rows':cap.excluded,'recipes':ledger.recipes,'holds':holds,'flip_points':flips,
             'forbidden_overrides':injections,'limitations':['free text not adjudicated','media content not semantically interpreted','test design only covers supported request language','no model judge']}
         trace['provenance'] = {}

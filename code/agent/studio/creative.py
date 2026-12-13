@@ -24,7 +24,7 @@ class FrameReading(Schema):
 
 def read_frames(root, client, request, card):
     frames = card[:2]
-    urls = []
+    readings = []
     for asset in frames:
         path = (root / 'dataset' / asset['asset'].strip()).resolve()
         if not path.is_relative_to((root / 'dataset/media').resolve()):
@@ -34,18 +34,19 @@ def read_frames(root, client, request, card):
             image.thumbnail((512, 512))
             encoded = io.BytesIO()
             image.convert('RGB').save(encoded, 'JPEG', quality=75)
-        urls.append('data:image/jpeg;base64,' + base64.b64encode(encoded.getvalue()).decode())
-    reading = asyncio.run(client.structured(
-        request['case_id'], json.dumps({'question': request['question'], 'frames': frames}, ensure_ascii=False),
-        FrameReading, model=client.config.vision_model, images=urls, stage='creative',
-        system=(prompt_text('creative.system.v1.1.txt')),
-    ))
-    if not 0 <= reading.frame_index < len(frames) or not reading.proposed_change.strip():
-        raise ValueError('invalid frame reference')
-    selected = frames[reading.frame_index]
-    card.append({'model_observation': reading.model_dump(), 'asset': selected['asset'],
-                 'timestamp_ms': selected.get('timestamp_ms'), 'verification': 'needs_human_review'})
-    return reading, selected
+        url = 'data:image/jpeg;base64,' + base64.b64encode(encoded.getvalue()).decode()
+        # Separate frames so the conservative image reservation can fit an 8K TPM window.
+        reading = asyncio.run(client.structured(
+            request['case_id'], json.dumps({'question': request['question'], 'frames': [asset]}, ensure_ascii=False),
+            FrameReading, model=client.config.vision_model, images=[url], stage='creative',
+            system=prompt_text('creative.system.v1.1.txt'),
+        ))
+        if reading.frame_index != 0 or not reading.proposed_change.strip():
+            raise ValueError('invalid single-frame reference')
+        card.append({'model_observation': reading.model_dump(), 'asset': asset['asset'],
+                     'timestamp_ms': asset.get('timestamp_ms'), 'verification': 'needs_human_review'})
+        readings.append((reading,asset))
+    return readings
 
 
 def creative(root, cap, allocations, ledger, client=None, sources=None):
@@ -96,14 +97,20 @@ def creative(root, cap, allocations, ledger, client=None, sources=None):
         source = 'template_fallback'
         if client and client.config.vision_model and card:
             try:
-                reading, chosen = read_frames(root, client, request, card)
-                time = f' at {chosen["timestamp_ms"]} ms' if 'timestamp_ms' in chosen else ''
-                source = 'model'
-                source_id = chosen.get('segment_report_id', ad_id)
-                element = 'model-inspected creative'
-                reference = f'{chosen["asset"]}{time}'
-                snippet = reading.on_screen_text.strip()
-                change = f'{reading.proposed_change} Frame text for manual review: {snippet or "(none reported)"}.'
+                readings = read_frames(root, client, request, card)
+                for reading, chosen in readings:
+                    time = f' at {chosen["timestamp_ms"]} ms' if 'timestamp_ms' in chosen else ''
+                    snippet = reading.on_screen_text.strip()
+                    selected.append({'ad_variant_id':ad_id,'element':'model-inspected creative',
+                                     'source_id':chosen.get('segment_report_id',ad_id),
+                                     'reason':f'Requested creative comparison grounded in the inspected frame; validate using {request.get("success_event","the primary outcome")}.',
+                                     'reference':f'{chosen["asset"]}{time}',
+                                     'proposed_change':f'{reading.proposed_change} Frame text for manual review: {snippet or "(none reported)"}.'})
+                    if sources is not None:
+                        sources.append('model')
+                if readings:
+                    ledger.cite(ad_id,'Catalog creative used as the control reference')
+                    continue
             except BudgetPause:
                 raise
             except (RuntimeError, ValueError, OSError, subprocess.SubprocessError) as error:

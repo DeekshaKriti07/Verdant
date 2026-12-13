@@ -42,15 +42,24 @@ class TokenGovernor:
 
     def reserve(self, model, payload):
         limit = self.limits.get(model, {})
-        required = ('daily_tokens', 'daily_requests', 'tokens_per_minute', 'requests_per_minute', 'reset_at')
+        local = limit.get('budget_basis') == 'local_cap_provider_daily_unknown'
+        required = ('daily_tokens','daily_requests','tokens_per_minute','requests_per_minute')
         if any(limit.get(k) is None for k in required):
             raise BudgetPause('Account limits missing for selected model')
-        reset = datetime.fromisoformat(limit['reset_at']).timestamp()
-        if any(not isinstance(limit[k], int) or limit[k] < 0 for k in required[:-1]):
+        if any(type(limit[k]) is not int or limit[k] < 0 for k in required):
             raise BudgetPause('Account limits must be nonnegative integer allowances')
         now = time.time()
-        if now >= reset:
-            raise BudgetPause('Daily quota window expired; confirm next reset and remaining allowance')
+        if local:
+            window = limit.get('budget_id')
+            if not isinstance(window,str) or not window:
+                raise BudgetPause('Local budget approval ID missing')
+        else:
+            if limit.get('reset_at') is None:
+                raise BudgetPause('Account limits missing for selected model')
+            window = limit['reset_at']
+            reset = datetime.fromisoformat(window).timestamp()
+            if now >= reset:
+                raise BudgetPause('Daily quota window expired; confirm next reset and remaining allowance')
         # Upper-bound text planning via UTF-8 bytes, plus fixed image allowance.
         serialized = json.dumps(payload, ensure_ascii=False)
         image_count = serialized.count('"type": "image_url"')
@@ -62,16 +71,18 @@ class TokenGovernor:
             ]
         estimate = len(json.dumps(payload_copy, ensure_ascii=False).encode()) + image_count * 4096 + payload['max_completion_tokens']
         with self.state() as state:
-            entry = state.setdefault(model, {'window': limit['reset_at'], 'reserved_tokens': 0,
+            entry = state.setdefault(model, {'window': window, 'budget_basis':limit.get('budget_basis','operator_supplied_allowance'), 'reserved_tokens': 0,
                                               'reserved_requests': 0, 'minute': [], 'headers': {}})
-            if entry['window'] != limit['reset_at']:
+            if entry['window'] != window:
+                if local or entry.get('budget_basis') == 'local_cap_provider_daily_unknown':
+                    raise BudgetPause('Cannot replace an approved local budget with a new allowance')
                 if datetime.fromisoformat(entry['window']).timestamp() > now:
                     raise BudgetPause('Cannot change the active daily window')
-                entry.update(window=limit['reset_at'], reserved_tokens=0, reserved_requests=0, minute=[], headers={})
+                entry.update(window=window, reserved_tokens=0, reserved_requests=0, minute=[], headers={})
             remaining_tokens = limit['daily_tokens'] - entry['reserved_tokens']
             remaining_requests = limit['daily_requests'] - entry['reserved_requests']
             if estimate > remaining_tokens or remaining_requests <= 0:
-                raise BudgetPause('Daily budget exhausted before next request')
+                raise BudgetPause('Local token/request budget exhausted before next request' if local else 'Daily budget exhausted before next request')
             if estimate > limit['tokens_per_minute']:
                 raise BudgetPause('Request estimate exceeds per-minute token allowance')
             entry['minute'] = [x for x in entry['minute'] if x[0] > now - 60]

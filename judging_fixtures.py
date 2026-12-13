@@ -97,11 +97,14 @@ def main():
     parser.add_argument("--archive", type=Path, help="Also verify a particular generated code ZIP")
     parser.add_argument("--live-model-evidence", action="store_true",
                         help="Run the approved 30+10+20 live Groq experiment")
+    parser.add_argument("--resume-model-evidence", help="Resume an existing evidence run ID after a quota pause")
     parser.add_argument("--deterministic-replay", type=Path,
                         help="Verify a fresh offline run against all 500 submitted content fields")
     parser.add_argument("--update-model-review", action="store_true",
                         help="Write this run's model-evidence section to judging_review.md")
     args = parser.parse_args()
+    if args.resume_model_evidence and not args.live_model_evidence:
+        parser.error("--resume-model-evidence requires --live-model-evidence")
     root = args.repo.resolve()
     requests = read_rows(root / "dataset/marketing_requests.csv")
     request_by_id = {row["case_id"]: row for row in requests}
@@ -174,7 +177,7 @@ def main():
     sample_plans = read_rows(root / 'dataset/sample_output.csv', output=True)
     sample_requests = {row['case_id']: row for row in read_rows(root / 'dataset/sample_marketing_requests.csv')}
     report, evidence_checks = run_evidence(root, rows, request_by_id, manifest, calls, sample_plans,
-                                           sample_requests, live=args.live_model_evidence)
+                                           sample_requests, live=args.live_model_evidence, resume=args.resume_model_evidence)
     checks.extend(evidence_checks)
     if args.deterministic_replay:
         from judging_model_evidence import verify_full_replay
@@ -188,10 +191,12 @@ def main():
     report['skipped'] = sum(passed is None for _, passed in checks)
     print(json.dumps(report, ensure_ascii=False, sort_keys=True))
     print(report['fixture_summary'])
-    if args.live_model_evidence or args.update_model_review:
+    if (args.live_model_evidence or args.update_model_review) and report.get('status') != 'quota_paused':
         update_review(root / 'judging_review.md', report)
     if report.get('artifact_dir'):
         (root / report['artifact_dir'] / 'evidence_summary.json').write_text(json.dumps(report, indent=2) + '\n')
+    if report.get('status') == 'quota_paused':
+        return 3
     return int(any(passed is False for _, passed in checks))
 
 

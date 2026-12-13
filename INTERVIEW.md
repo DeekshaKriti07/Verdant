@@ -50,3 +50,19 @@ Current tests: 35 passed. Immutable audit: 41 pass, 2 warn, 1 fail, 5 blockers. 
 ## Semantic verdict mechanics
 
 Forty tests pass, including explicitly synthetic judge transport and response-binding controls. The evaluator now has a guarded PASS path; valid judgments must be bound to the exact row, configured independent model family and a successful call's parsed-response digest. Deterministic errors and open review reasons cannot be overridden. No live judge was run: the actual 500-row evaluation still reports 0 PASS / 500 WARN / 0 FAIL. The size-cue fixture remains failing and four live fixtures remain skipped. This code change is not model-quality or submission-readiness evidence.
+
+## Pending capped live pilot
+
+Operator-reported one-request diagnostic: HTTP 200, 74 input and 25 output tokens, total 99; 14 reasoning tokens are a subset of output. This is not full-run or load-bearing evidence. Remaining daily tokens remain unknown. The operator approved local total reservation caps of 60K bulk, 60K stronger review and 30K independent audit, with 429 pauses permitted. These caps never refill automatically and do not represent provider remaining quotas. The pilot resumes the same task checkpoints and call ledger. No result of the pilot is claimed until it runs on the operator Mac.
+
+The full fixture study has separate paired-case, quote and judge checkpoints. One-image vision calls fit the conservative 8K TPM reservation; the former two-image reservation could not. Its current full-study planning estimate is 411773 input tokens and a 112640 completion cap before retries; this is not the approved ten-case pilot.
+
+The proposed-element verifier previously rejected new feature phrases outside a closed vocabulary, even when quoted from the request. Prompt v3 and code now accept specific request-grounded multiword features while retaining source quotations, ad IDs, changed-axis, fixed-factor and metric checks. Generic placeholder replacements are rejected. This offline repair does not clear the pending live size-cue fixture.
+
+HackerRank MCP endpoint was supplied by the operator. Registration in this hosted workspace failed on a read-only global Codex configuration. No connected HackerRank tools, OAuth authentication or upload is claimed.
+
+## Latest combined offline validation
+
+After integrating remote selective-routing and test-import changes, 61 tests passed in 18.60s. The immutable audit still reports 41 pass, 2 warn, 1 fail and 5 blockers. The actual scored CSV hash is unchanged. The live Contract coverage denominator now follows the production financial-term eligibility gate; paired deltas still inspect all 30 cases and actual assisted rows are reported separately. No quote, source-ratio or judge threshold was lowered. The approved ten-case pilot has not been run by this remote agent. Its estimate is 113205 input planning tokens, 25600 output cap before retries and approximately 0.0721906 USD list-price equivalent, with 0 estimated billed USD on Free tier.
+
+The public HackerRank MCP handshake returned HTTP 401 with an authentication challenge, so endpoint access requires authentication. No upload or credential forwarding occurred. Local Codex registration here separately failed because global configuration is read-only; authenticate in the operator's supported client.

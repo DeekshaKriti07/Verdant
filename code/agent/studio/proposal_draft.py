@@ -6,7 +6,7 @@ from typing import Literal
 
 from ..schemas import Schema
 
-PROMPT = Path(__file__).resolve().parents[2] / 'prompts/proposed_test.v2.txt'
+PROMPT = Path(__file__).resolve().parents[2] / 'prompts/proposed_test.v3.txt'
 ELEMENT_WORDS = {'opening', 'shot', 'scene', 'framing', 'composition', 'crop', 'caption',
                  'sentence', 'instruction', 'message', 'wording', 'copy', 'cta', 'headline'}
 
@@ -36,6 +36,14 @@ def element_words(question):
     return sorted(ELEMENT_WORDS.intersection(words(question)))
 
 
+def specific_request_element(element):
+    # Known single-word axes remain valid. New descriptive phrases are not a closed vocabulary.
+    generic = {'a','an','the','of','to','for','and','or','in','on','at','with','from','it','this','that',
+               'test','experiment','comparison','creative','element','change','request','question',
+               'propose','draft','design','run','specify','short','new','budget','fund','rollout'}
+    return bool(ELEMENT_WORDS.intersection(element)) or len(set(element)-generic) >= 2
+
+
 def verify(draft, context):
     errors = []
     ad = context['control']
@@ -44,7 +52,7 @@ def verify(draft, context):
     element = words(draft.named_element)
     if (not element or len(element) > 8 or
         not any(qwords[i:i+len(element)] == element for i in range(len(qwords))) or
-        not ELEMENT_WORDS.intersection(element)):
+        not specific_request_element(element)):
         errors.append('named_element is not a named question element')
     if len(element) == 1 and element[0] in {'sentence', 'copy', 'instruction', 'message', 'wording'}:
         errors.append('named_element must include the qualifier from the question')
@@ -66,6 +74,11 @@ def verify(draft, context):
             errors.append('foreign or unsupported ad in arm')
     allowed_source = {'copy': ad['ad_copy'] or '', 'CTA': ad['cta'] or '',
                       'media': context['media_card'].get('on_screen_text') or ''}[draft.axis]
+    replacement_words = ' '.join(words(draft.replacement_text))
+    placeholders = ('requested product','requested cue','requested element','relevant cue',
+                    'insert product','insert text','insert copy','placeholder','todo','tbd')
+    if any(marker in replacement_words for marker in placeholders):
+        errors.append('treatment replacement is generic or a placeholder')
     quote = draft.source_quote
     if len(words(quote)) < 2 or quote not in allowed_source:
         errors.append('source_quote must be a real copy or media-card excerpt')

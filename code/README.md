@@ -170,3 +170,19 @@ The former 10-case model-run restriction has been removed; approval and quota ch
 `--semantic-judge` is an opt-in stage on an already approved Free-tier model configuration. It requires judge_model from a different model family. The judge receives the case-scoped cutoff-valid source records and the exact output row. A canonical parsed-response digest is recorded in the call ledger; the trace binds that response to the exact row hash. The evaluator requires a successful metered response, matching configured model, prompt hash, response hash and valid cited evidence IDs. Only an error-free case with a valid judge PASS and no open review reasons can become PASS. A judge can never erase a deterministic FAIL. Missing, unavailable or invalid semantic judgment is not accepted as PASS. Quota pauses retain the existing run and cache.
 
 No live stage runs by default. The synthetic unit tests prove the transport/verification mechanics; they do not prove model quality, calibration or live coverage. Estimate and approve token use before enabling this stage.
+
+## Approved ten-case Free-tier pilot
+
+The operator approved the unknown-provider-balance mode explicitly: total LOCAL reservation caps of 60,000 tokens for the bulk reader, 60,000 for the stronger reviewer, and 30,000 for the independent-family auditor, with HTTP 429 pauses permitted. These are total study caps across all resumes; they are not remaining Groq daily quotas and never auto-refill. The supplied account maximum snapshot supplies per-minute ceilings. A separate persistent quota ledger records this specific approval.
+
+Run only after that approval:
+
+```bash
+python3 code/tools/contract_study.py --cohort pilot --approve-live --use-approved-local-budget
+```
+
+Rerunning the same command automatically reuses its study ID and completed cases. Source, prompt, data, or model-policy changes refuse resume. A quota pause returns exit 3 with the run ID and resume command. Partial successful calls are cached within that run. Completed comparisons and the conservative conflict review queue are checkpointed; per-case/per-model usage comes from the real call ledger. This pilot never rewrites the scored output.csv or latest.json. The same approval cannot expand to samples, net_value, or the full live fixture study.
+
+The paired evidence fixture harness separately supports `--resume-model-evidence <evidence-run-id>` with `--live-model-evidence` after its own budget approval. It checkpoints paired outputs, quote probes and judge calibration independently, preserves partial actual calls, and keeps unfinished live checks SKIP. It does not overwrite completed judging-review evidence on a quota pause. Its predicates and numerical thresholds are unchanged.
+
+Vision reads send up to two sampled frames in separate one-image requests rather than a combined request that cannot fit the conservative 8K TPM reservation. Each resulting recommendation cites its own frame source. Narration stays templated.

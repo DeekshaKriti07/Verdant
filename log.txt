@@ -698,3 +698,131 @@ model=exact runtime identifier unavailable
 Worktree: verdant-regression. Original project audit remains NOT READY. No credentials, fabricated trace, submission upload or model-evidence claim.
 
 Verification addendum: audit_all.py exit 1 with 41 pass, 2 warn, 1 fail and 5 blockers; immutable script hashes unchanged. Publishing only the new probe tool, its versioned prompt, its tests and this log. Excluding locally regenerated audit_report.md so the operator local audit copy is preserved during git pull. Remote main was verified at 15f95f102193324353474c0ddb718e005177a6c4 before publication.
+
+## [2026-12-13T08:04:30.778680+00:00] Continue resumable evidence work
+
+User Prompt:
+continue
+
+Agent Response Summary:
+Continued offline implementation while asking for the already approved Mac probe result. Found that the fixture harness and reader pilot could not resume after quota exhaustion, and that a two-image request cannot fit the governor's conservative 8K TPM reservation.
+
+Actions:
+- Added shared atomic task checkpoints with content digests, file locks, source/data/prompt/model-policy identity checks, and append-only session records.
+- Paired outputs, quote probes and judge calibration now resume independently. BudgetPause returns quota_paused with progress and a resume command. Unfinished live checks stay SKIP and do not overwrite completed review evidence.
+- No fixture predicates, gold conditions or numerical thresholds changed; audit_all.py and package_submission.py remain byte-identical.
+- Vision now uses separate one-image calls and one cited recommendation per inspected frame. Two-frame reservation was necessarily above 8K TPM even before normal context; a synthetic test proves the one-image request can fit. Offline output.csv remains unchanged.
+- Corrected an invalid synthetic creative record in the new resume integration test after its initial schema failure. The production writer and required creative schema were not weakened.
+- Full fixture-study estimate updated for separate frame calls and possible design repair: 411773 planned input tokens; 112640 completion cap before retries; 450560 completion cap with all retries; 220 base HTTP calls, up to 880 attempts. This is not an approved new bulk run and was not executed.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+Worktree: verdant-regression. Visible interaction summary; original request timestamp unavailable, header records append time. No inference calls from this workspace.
+
+## [2026-12-13T08:04:30.778700+00:00] Operator reports actual one-request probe
+
+User Prompt:
+[Operator-provided JSON; preceding Git download progress omitted]
+{"stage":"quota_probe_only","model":"openai/gpt-oss-20b","http_attempts_max":1,"estimated_input_tokens":100,"max_completion_tokens":64,"estimated_billed_usd_on_free_tier":0,"automatic_retries":0,"submission_evidence":false,"started_at":"2026-12-13T06:18:16.601493+00:00","status":"completed","http_status":200,"usage":{"prompt_tokens":74,"completion_tokens":25,"total_tokens":99,"reasoning_tokens":14},"daily_token_remaining":null,"daily_token_reset_at":null,"quota_headers":{"x-ratelimit-limit-requests":"1000","x-ratelimit-limit-tokens":"8000","x-ratelimit-remaining-requests":"999","x-ratelimit-remaining-tokens":"7862","x-ratelimit-reset-requests":"1m26.4s","x-ratelimit-reset-tokens":"1.035s"},"finished_at":"2026-12-13T06:18:17.140338+00:00"}
+
+Agent Response Summary:
+Acknowledged operator-reported live diagnostic success: 99 total tokens, with 14 reasoning tokens already included in 25 output tokens. This is not independently executed here, is not load-bearing model evidence and does not alter the final pipeline's zero-call ledger.
+
+Actions:
+- Preserved the unknown daily-token balance and reset; did not infer them from per-minute token headers or the daily-request header.
+- Requested explicit approval to use LOCAL total budgets and pause on HTTP 429 instead of asserting an unknown starting provider balance.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+Operator Mac: Verdant-connected. No key or response text provided or recorded. Timestamp in JSON is the operator's; entry header is append time.
+
+## [2026-12-13T08:04:30.778703+00:00] Operator approves bounded local pilot policy
+
+User Prompt:
+Approve capped pilot and 429 pause
+
+Agent Response Summary:
+This explicitly answers approval for a ten-case pilot with LOCAL caps: 60000 tokens for gpt-oss-20b, 60000 for gpt-oss-120b and 30000 for Qwen. Estimate before retries: approximately 113K input plus at most 25.6K output tokens; Free tier only, zero billed USD. The approved exception permits a 429 pause rather than a guarantee based on unavailable provider daily-token state.
+
+Actions:
+- Added pilot-only budget configuration generated from model roles and the supplied account maximum snapshot. Concurrency=1; request-attempt caps are 80/80/40 within the prior 200-attempt pilot estimate.
+- Caps are conservative total reservations across every resume, with a stable approval ID and no automatic refill or fabricated provider reset timestamp. Replacing the active approval ID is refused.
+- The same command reuses the pilot pointer, completed cases and actual call ledger. Disagreements retain their conservative plan and review queue.
+- Reports include per-field agreement/disagreement, per-case/per-model reported usage, cache hits, missing usage, list-price equivalent and explicit unknown provider daily balance.
+- Scope checks reject using this pilot approval for the samples, net_value or full fixture cohorts.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+Approval scope is the ten-case pilot, not automatic submission or an unlimited model run. Actual live pilot result is still pending on the operator Mac.
+
+## [2026-12-13T08:04:30.778705+00:00] Prepare MCP submission route
+
+User Prompt:
+fix everything and make it submission ready i need to submit it using mcp given by them
+
+Agent Response Summary:
+Continued preparation without marking a failing build ready or uploading. Searched available tools and plugins for HackerRank and inspected the attached challenge instructions. No connected HackerRank tool or matching catalog plugin was found.
+
+Actions:
+- Read-only plugin search returned no HackerRank/Orchestrate match. The supplied challenge text said Not connected and did not contain an MCP endpoint.
+- Searched saved-file titles for agent-trace/chat_transcript, then trace/transcript; no matching export was found. No placeholder trace archive was created.
+- Waited for the restarting workspace to become ready. No previous commands were guessed successful after restart.
+- Tests: 54 passed in 17.10s before pricing configuration update. Pilot dry estimate remains 10 cases, 113205 planning input, 25600 completion cap, 200 maximum attempts and live_requests_made=0.
+- Preflight still exits 2, submission_ready=false; packaging refuses the audit. Full actual run remains zero model calls and 500 WARN.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+No submission upload. These are actual tool results and clearly labeled operator-provided reports, not invented live validation.
+
+## [2026-12-13T08:04:30.778707+00:00] Operator supplies HackerRank MCP endpoint
+
+User Prompt:
+codex mcp add hackerrank-orchestrate-mcp --url https://www.hackerrank.com/community/orchestrate/mcp
+
+Agent Response Summary:
+Inspected the installed Codex MCP command and attempted the supplied registration. It failed before connecting because this workspace's global Codex configuration is read-only. The endpoint is operator-provided; registration is not claimed successful.
+
+Actions:
+- codex mcp get initially reported no such configured server.
+- codex mcp add exit 1: failed to persist /home/agent/.codex/config.toml; Read-only file system (os error 30). No permission-review rejection occurred.
+- Rechecking confirmed configured=false. No OAuth secret, key, token or authorization URL was printed or committed.
+- Actual registration/authentication must occur in a supported writable client. No HackerRank submission tool has been called.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+Global configuration was not bypassed or moved by repurposing HOME or CODEX_HOME.
+
+## [2026-12-13T08:04:30.778709+00:00] Operator approves verified list-price accounting
+
+User Prompt:
+Use verified accounting rates; Free tier only
+
+Agent Response Summary:
+The official current model pages and model table list different GPT-OSS rates from the earlier operator values. Stopped before the larger live pilot as instructed, then obtained this explicit approval. Free-tier execution remains required.
+
+Actions:
+- Official current uncached USD per million input/output tokens: 20B 0.17/0.36; 120B 0.33/0.71; Qwen 0.80/4.00. Pricing URL requested by the operator was inaccessible; verified the official model table and individual model pages instead.
+- Added the approved rates, source URLs and verification date to models.yaml. List-price equivalent uses reported input/output tokens and does not add reasoning again.
+- Added a CLI guard that refuses live local-pilot execution while any selected model's accounting rates are missing.
+- Pilot can now be run on the operator Mac using the approved local-budget flag. No paid model request has been issued from this workspace.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+Official sources: https://console.groq.com/docs/models and its individual model pages. This is accounting verification, not a claim that any semantic pilot has completed.
+
+Verification addendum for the current interaction: 57 tests passed in 24.11s after final pilot accounting changes. The dry pilot reports 113205 planning input tokens, 25600 completion cap, 0 live requests, approximately 0.0721906 USD list-price equivalent before retries and 0 estimated billed USD on Free tier. A generic requested-feature vocabulary defect was separately identified in proposal_draft.py and prompt v2: an otherwise valid phrase outside element_words could never pass. Prompt v3 now treats hints as non-exhaustive; the code accepts specific request-grounded phrases and still rejects generic placeholders, foreign IDs, unsupported quotations and multiple varied entries. New controls use warranty disclosure and eligibility clarification, not scored-case phrases. The offline size-cue fixture remains FAIL pending a real generated treatment; no pass is claimed.
+
+Correction Record:
+case_id=proposed feature requests; field=named_element; expected=specific phrase actually named by the request, not membership in a closed vocabulary; actual=prompt required a head word from element_words and verifier rejected all other phrases; hypothesis=valid feature descriptions excluded before any semantic check; minimal change=non-exhaustive hints and specific quoted phrase validation plus generic replacement rejection, while retaining all catalog/source/metric checks; re-check conditions=two new unseen synthetic feature phrases accepted; generic, foreign-ID, wrong-quote and multi-element controls rejected; real live fixture still must run.
+
+Concurrent repository update: remote main advanced to 947bbab1ead8fdc307e376b1baed4b056e21fb29, containing a30c790 (test import setup) and 947bbab (selective model routing and preserving baseline allocations on model unavailability). These changes are being reviewed and integrated, not overwritten. Prior source tests were against the pre-integration tree; combined verification follows.
+
+Integration addendum: preserved remote a30c790 and 947bbab via clean cherry-picks; combined suite then passed 60 tests in 32.05s. The incoming selective routing calls the Contract reader only when financial terms matter, so the live fixture now checks metered Contract coverage against that same computed eligible cohort rather than demanding irrelevant Contract calls on all 30 rows. Field deltas still cover all 30 paired rows; required Contract case IDs and actual model-assisted paired IDs are explicitly reported. The 20% model-source ratio, five exact-match quote controls, positive beyond-regex coverage and twenty-case judge thresholds are unchanged. Offline fixture still has 1 FAIL / 4 live SKIP, not a manufactured pass. Corrected trace mode for model-generated proposals/creatives without a Contract call, and separated CONTRACT_MODEL_UNAVAILABLE from an actual READER_CONFLICT. VLM observations tagged needs_human_review remain an explicit CREATIVE_OBSERVATION_UNVERIFIED gap. No unknown visual observation is promoted to confirmed evidence.
+
+Final combined verification for this interaction: pytest exit 0, 61 passed in 18.60s; immutable audit exit 1, 41 pass / 2 warn / 1 fail / 5 blockers. Public HackerRank MCP initialize sent no project data or credentials and returned HTTP 401 with an authentication challenge; response body and any session data were not logged. This proves authentication is required, not that login succeeded. Source quote vocabulary repair is tested only with synthetic controls; real proposed-treatment fixture remains failing until a live valid draft exists. Publishing integrated source changes while preserving operator audit files, dataset, .env and the scored output CSV. No submission upload is attempted.
