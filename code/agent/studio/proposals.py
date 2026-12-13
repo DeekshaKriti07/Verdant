@@ -1,3 +1,4 @@
+from agent.governor import BudgetPause
 """Draft a single-variable test without reserving any rollout budget."""
 import asyncio
 import json
@@ -81,6 +82,8 @@ def proposal(cap, allocations, left, ledger, client=None, brief=None, model_trac
                     system=PROMPT.read_text(encoding='utf-8'),
                 ))
                 errors = verify(draft, context)
+            except BudgetPause:
+                raise
             except (RuntimeError, ValueError) as exc:
                 errors = [type(exc).__name__]
             if not errors:
@@ -99,7 +102,7 @@ def proposal(cap, allocations, left, ledger, client=None, brief=None, model_trac
     else:
         variable, axis = 'opening copy', 'copy'
         treatment = control['ad_copy'] or control['cta'] or 'No verified creative text'
-        fixed = fixed_labels(axis)
+        fixed = ['offer', 'audience', 'placement', 'dates', 'equal arm spend', 'CTA label', 'copy', 'media']
     minimum = re.search(
         r'\b(?:at least|a minimum of)\s+([\d,]+)\s+'
         r'(observations|qualifying outcomes|confirmed outcomes|viewers)\s+per arm\b',
@@ -119,13 +122,16 @@ def proposal(cap, allocations, left, ledger, client=None, brief=None, model_trac
     return {
         'status': 'proposed', 'comparison_id': None,
         'arms': accepted.arms if accepted else [f'Control {control["ad_id"]}', f'Review required for treatment of {control["ad_id"]}'],
-        'varied': accepted.varied if accepted else ['unverified requested element'], 'held_fixed': fixed,
+        'varied': [variable] if accepted else [], 'held_fixed': fixed,
         'finding': None if accepted else f'needs_review={reason}; proposed treatment is unverified.',
         'decision_rule': (accepted.decision_rule if accepted else
                           f'needs_review={reason}. No switching decision authorized pending a verified treatment.'),
+        'review_reason': None if accepted else reason,
+        'named_element': accepted.named_element if accepted else None,
+        'source_quote': accepted.source_quote if accepted else None,
         'control_ad_id': control['ad_id'],
         'scope_id': scope['scope_id'],
-        'treatment_overrides': {axis: treatment},
+        'treatment_overrides': {axis: treatment} if accepted else {},
         'minimum_observations_per_arm': minimum_per_arm,
         'estimated_cost_usd': float(cost) if cost is not None else None,
         'available_for_test_usd': left,

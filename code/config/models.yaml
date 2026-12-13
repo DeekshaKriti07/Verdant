@@ -12,3 +12,12 @@ input_usd_per_million: null
 output_usd_per_million: null
 concurrency: 2
 approval_required: true
+
+# Account maximums supplied by the operator. These are not remaining quotas.
+account_limit_snapshot:
+  openai/gpt-oss-20b: {requests_per_minute: 30, daily_requests: 1000, tokens_per_minute: 8000, daily_tokens: 200000}
+  openai/gpt-oss-120b: {requests_per_minute: 30, daily_requests: 1000, tokens_per_minute: 8000, daily_tokens: 200000}
+  qwen/qwen3.8-27b: {requests_per_minute: 30, daily_requests: 1000, tokens_per_minute: 8000, daily_tokens: 200000}
+enforce_quotas: true
+account_limits: {}
+list_prices: {}

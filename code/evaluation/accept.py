@@ -80,6 +80,17 @@ def comparison_attributes(comparison, designs, ads, scopes, deliveries):
         raise ValueError('proposed control was never delivered in scope')
     control = catalog_attributes(ads[ad_id], scopes[scope_id])
     overrides = comparison.get('treatment_overrides')
+    review = comparison.get('review_reason')
+    if review:
+        if review not in {'MODEL_UNAVAILABLE', 'MODEL_DRAFT_INVALID_AFTER_REPAIR'}:
+            raise ValueError('unknown proposed-review reason')
+        if (overrides != {} or comparison['varied'] != [] or
+            comparison.get('named_element') is not None or comparison.get('source_quote') is not None or
+            comparison['arms'] != [f'Control {ad_id}', f'Review required for treatment of {ad_id}'] or
+            comparison.get('finding') != f'needs_review={review}; proposed treatment is unverified.' or
+            comparison['decision_rule'] != f'needs_review={review}. No switching decision authorized pending a verified treatment.'):
+            raise ValueError('review proposal claims unverified changes')
+        return set(), set(), {'offer', 'audience', 'placement', 'dates', 'equal arm spend', 'CTA label', 'copy', 'media'}
     if not overrides or set(overrides) - CATALOG.keys():
         raise ValueError('missing or unknown proposed catalog changes')
     treatment = {**control, **overrides}
@@ -87,7 +98,11 @@ def comparison_attributes(comparison, designs, ads, scopes, deliveries):
     choices = comparison['varied']
     if len(choices) != 1 or {PROPOSED_AXES.get(choices[0])} != varied:
         raise ValueError('proposed variable disagrees with catalog treatment')
-    if len(comparison['arms']) != 2 or comparison['arms'][1] != next(iter(overrides.values())):
+    if len(comparison['arms']) != 2 or not all(
+        re.search(r'(?<!\w)' + re.escape(ad_id) + r'(?!\w)', arm) for arm in comparison['arms']
+    ):
+        raise ValueError('proposed arms lack real control identity')
+    if next(iter(overrides.values())) not in comparison['arms'][1]:
         raise ValueError('treatment text disagrees with catalog treatment')
     fixed = {'offer', 'audience', 'placement', 'dates', 'equal arm spend'}
     fixed.update(label for axis, label in (('CTA', 'CTA label'), ('copy', 'copy'), ('media', 'media')) if axis not in varied)
@@ -281,6 +296,8 @@ def audit_case(r,row,raw,details=None):
         if row['comparisons_json']:
             details['checks'].append('comparison identity, catalog changes, arm figures or proposed test costs')
         for c in row['comparisons_json']:
+            if c.get('review_reason'):
+                warnings.append(f"Proposed test {c.get('control_ad_id')}: {c['review_reason']}; treatment unverified, switching blocked.")
             try:
                 changed, expected_varied, expected_fixed = comparison_attributes(c, designs, ads, scopes, deliveries)
             except (ValueError, KeyError) as exc:
@@ -315,6 +332,16 @@ def audit_case(r,row,raw,details=None):
         for c in row['creative_recommendations_json']:
             check(c['ad_variant_id'] is None or c['ad_variant_id'] in ads,'Evidence: foreign creative ad')
             check(bool(c.get('reference')),'Reasoning: creative lacks reference')
+            source_id = c.get('source_id')
+            check(source_id in lookup, 'Evidence: creative source absent/foreign/future')
+            check(source_id in {ref['source_id'] for ref in row['evidence_refs_json']},
+                  'Evidence: creative source not cited')
+            record = lookup.get(source_id, {})
+            supports_ad = source_id == c['ad_variant_id'] or (
+                'segment_report_id' in record and
+                deliveries.get(record.get('delivery_id'), {}).get('ad_id') == c['ad_variant_id'])
+            check(supports_ad, 'Evidence: creative source belongs to another ad')
+            check(bool(c.get('reason')), 'Reasoning: creative lacks specific reason')
     except Exception as exc:errors.append('Evaluator exception: '+type(exc).__name__+': '+str(exc))
     return errors,warnings
 
@@ -336,7 +363,7 @@ def main():
         traces = {t['case_id']: t for t in map(json.loads, (run/'traces.jsonl').read_text().splitlines())}
         calls = list(map(json.loads, (run/'calls.jsonl').read_text().splitlines()))
         call_counts = metered_stages(calls)
-        if len(calls) != manifest['model_calls']:
+        if sum(not call.get('cache_hit',False) for call in calls) != manifest['model_calls']:
             global_errors.append('Evidence: manifest model-call total differs from ledger')
     for i,r in enumerate(requests):
         errors=list(global_errors)

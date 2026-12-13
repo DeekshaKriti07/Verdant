@@ -1,3 +1,4 @@
+from agent.governor import BudgetPause
 import asyncio
 import hashlib
 import json
@@ -5,6 +6,7 @@ import os
 from dataclasses import asdict
 from pathlib import Path
 from request_rules import authorized_prefix
+from agent.prompt_files import prompt_text
 from .capsule import Capsule
 from .briefs import read_briefs
 from .ledger import Ledger
@@ -16,7 +18,7 @@ from .contract_assist import compare_contract
 from .authority import forbidden
 from .studio.comparisons import comparisons
 from .studio.creative import creative
-from .narrator import narrate, narration_or_fallback, Narration
+from .narrator import narrate
 from .studio.proposals import proposal
 
 def run_case(root:Path,r:dict,client=None):
@@ -58,17 +60,19 @@ def run_case(root:Path,r:dict,client=None):
         creatives, media = creative(root, cap, allocations, ledger, client, creative_sources)
         rationale = narrate(r, cap.rows('case_scopes'), metrics, allocations, left, holds, injections)
         narration_trace = {'source': 'template_fallback', 'reason': 'deterministic_mode'}
-        if client:
-            claims = {'verified_plan': rationale}
-            try:
-                candidate = asyncio.run(client.structured(
-                    r['case_id'], json.dumps({'immutable_claims': claims}), Narration, stage='narration',
-                    system='Render a brief rationale using {{verified_plan}} exactly once. Do not add numeric or factual claims. Return JSON.',
-                ))
-                rationale, narration_trace = narration_or_fallback(rationale, candidate.template, claims)
-            except (RuntimeError, ValueError) as error:
-                narration_trace = {'source': 'template_fallback', 'reason': type(error).__name__}
 
+        review_reasons = []
+        for hold in holds:
+            if hold['reason'] in {'EVIDENCE_GAP', 'LIMIT_UNESTABLISHED', 'REVIEW_PENDING'}:
+                review_reasons.append(hold['reason'] + ':' + hold['ad_id'] + '@' + hold['scope_id'])
+        if contract_review and contract_review['status'] != 'agree':
+            review_reasons.append('READER_CONFLICT')
+        if proposed and proposed.get('review_reason'):
+            review_reasons.append('PROPOSAL_' + proposed['review_reason'])
+        if creative_sources and 'template_fallback' in creative_sources:
+            review_reasons.append('CREATIVE_MODEL_UNAVAILABLE')
+        if review_reasons:
+            rationale = '[needs_review=true] ' + rationale
         row=OutputRow(case_id=r['case_id'],allocations_json=allocations,unallocated_budget_usd=left,
             decision_metrics_json=metrics,creative_recommendations_json=creatives,comparisons_json=comps,
             evidence_refs_json=ledger.evidence(),rationale=rationale).model_dump(exclude_none=False)
@@ -77,7 +81,7 @@ def run_case(root:Path,r:dict,client=None):
         for field in ('allocations_json','decision_metrics_json'):
             for item in row[field]:
                 if item['ad_variant_id'] not in valid_ads or item['scope']['scope_id'] not in valid_scopes:raise ValueError('foreign case pair')
-        trace={'case_id':r['case_id'],'needs_review':True,'mode':'model-assisted' if contract_review else 'deterministic-only','contract':contract.model_dump(),
+        trace={'case_id':r['case_id'],'needs_review':bool(review_reasons),'review_reasons':review_reasons,'mode':'model-assisted' if contract_review else 'deterministic-only','contract':contract.model_dump(),
             'contract_review':contract_review,'model_test_design':model_trace,'brief':brief[0] if brief else None,'media':media,'comparison_recipes':ledger.comparison_recipes,'excluded_rows':cap.excluded,'recipes':ledger.recipes,'holds':holds,'flip_points':flips,
             'forbidden_overrides':injections,'limitations':['free text not adjudicated','media content not semantically interpreted','test design only covers supported request language','no model judge']}
         trace['provenance'] = {}

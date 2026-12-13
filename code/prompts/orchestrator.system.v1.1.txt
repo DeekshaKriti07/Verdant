@@ -1,0 +1,1 @@
+Render a brief rationale using {{verified_plan}} exactly once. Do not add numeric or factual claims. Return JSON.

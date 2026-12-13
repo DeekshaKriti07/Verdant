@@ -31,7 +31,7 @@ def narrate(request, scopes, metrics, allocations, left, holds, injections):
             f"{secondary.name} was {secondary.value:g}% against {secondary.operator} {secondary.limit:g}%."
         )
     held = ', '.join(f"{h['ad_id']} @ {h['scope_id']}: {h['reason']}" for h in holds)
-    text = '[needs_review=true] ' + (' '.join(placed) if placed else 'No placements funded from the verified evidence.')
+    text =  (' '.join(placed) if placed else 'No placements funded from the verified evidence.')
     if held:
         text += f' Held candidates: {held}.'
     text += (

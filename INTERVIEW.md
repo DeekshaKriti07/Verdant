@@ -22,7 +22,7 @@ The offline Contract is explicitly disabled, not a successful model read.
 - Exact evidence-ID sets: 2/37. Do not claim citation equivalence.
 - First 20 cases, three repeats: identical outputs; see determinism.json.
 - Full run: 500 WARN, 0 hard FAIL; not acceptance.
-- Fault injection: 6/7 detected; causal narrative overreach missed.
+- Fault injection: 7/7 detected in the current self-test; this does not validate a live model judge.
 - Actual future and pending report mutations tested on all 500; budget-halving
   test on all 500. Other mutations have narrower coverage.
 - One real video frame extracted at native segment start; human inspection pending.
@@ -38,3 +38,11 @@ Earlier baseline/design came from chat assistance. Do not say an independent
 judge validated this work: no fresh-context judge was available. Do not call the
 placeholder-free offline rationale LLM reasoning. Free-text semantics remain a
 real correctness boundary, not a presentation issue.
+
+## Latest offline checkpoint
+
+Run `20261213T034910Z-90cbbaa0`: 32 tests passed; 21/26 judging fixtures passed, one failed (unverified size-cue treatment), four live checks skipped. All 500 rows remain WARN because the independent model judge has not run. Sample comparisons match 7/7; creative presence matches 7/7 with no extra cases in 37 samples; mean evidence-ref recall is 0.97. There are 179 rows with explicit needs_review reasons. The immutable audit reports 40 pass, 3 warn, 1 fail, 5 blockers. No real calls were made; no load-bearing model contribution is established. Archives are unavailable because the packager refuses this audit and genuine session exports are missing.
+
+## Resumable-run checkpoint
+
+Current tests: 35 passed. Immutable audit: 41 pass, 2 warn, 1 fail, 5 blockers. The full offline run still has 0 model calls and 500 WARN. Resume and cache accounting were tested with simulated quota exhaustion and a synthetic ledger, not a provider run. Creative records now include source_id/reason checked against case-scoped, cutoff-valid evidence. Required archives are still absent because packaging refused the audit. No readiness claim is supported.

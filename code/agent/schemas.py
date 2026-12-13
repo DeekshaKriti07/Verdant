@@ -48,12 +48,17 @@ class DecisionMetric(Schema):
     secondary:Secondary
 
 class Creative(Schema):
+    source_id:str
+    reason:str
     ad_variant_id:str|None
     element:str
     proposed_change:str
     reference:str
 
 class Comparison(Schema):
+    review_reason: Literal['MODEL_UNAVAILABLE', 'MODEL_DRAFT_INVALID_AFTER_REPAIR'] | None = None
+    named_element: str | None = None
+    source_quote: str | None = None
     control_ad_id: str | None = None
     scope_id: str | None = None
     treatment_overrides: dict[str, str] | None = None

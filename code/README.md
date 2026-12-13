@@ -156,3 +156,11 @@ the deterministic reader misses. The judge uses ten published reference
 plans and ten blinded corrupted copies. Undefined precision is reported as
 null. Model-driven changes caused by a conservative hold do not establish
 improved decisions.
+
+## Quota-safe resumable runs
+
+Offline: `python3 code/main.py`. Live calls require an explicitly approved Free-tier JSON CallConfig with verified remaining quotas and reset timestamps; use `--model-config /path/to/private-config.json`. Never commit that private configuration if it contains credentials. Credentials are loaded separately from GROQ_API_KEY or the repository-root .env.
+
+A quota pause returns exit 3 and prints its run ID. Completed cases are saved atomically under `code/runs/<run-id>/cases/`. Resume with the same arguments plus `--resume-run <run-id>`. Request content, all dataset files, output destination, and model policy must match. Remaining quota windows may be updated after confirmation. Every resumed session appends to the same call ledger; a completed run reports session count, stage participation, endpoint calls, cache hits, reported tokens and list-price equivalent separately. No full output is written while paused. An abrupt interruption inside a call can leave provider usage unknown; do not infer a zero charge or exact usage for such a call.
+
+The former 10-case model-run restriction has been removed; approval and quota checks remain mandatory. This is tested with simulated quota pauses, not a verified live provider run. Template narration remains intentional.

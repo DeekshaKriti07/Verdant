@@ -354,3 +354,126 @@ Context:
 tool=ChatGPT Work / Codex
 model=gpt-6.1-sol
 Target: DeekshaKriti07/Verdant, main. The transcript contains labeled summaries and does not claim verbatim coverage of every code edit.
+
+## [2026-12-13T03:34:03+00:00] Diagnose and repair proposed comparison regression
+
+User Prompt:
+[Summary] Reproduce the 72 catalog-verification failures on 06d1256, compare three proposals to catalog data, fix the confirmed cause, and make evaluator failures exit cleanly before further work.
+
+Agent Response Summary:
+Confirmed the generator claimed a changed element while its fallback copied the control unchanged. Added an explicit unverified proposal representation and specific WARN reasons, while retaining rejection of unsupported edits. Fixed pipeline subprocess error handling.
+
+Actions:
+- Before: code/main.py exit 1 with CalledProcessError; evaluator 72 FAIL and 428 WARN.
+- case_55/ad_47, case_71/ad_201, case_78/ad_219 each declared unverified requested element while copying the catalog text into treatment_overrides.copy.
+- Repaired fallback output to use varied=[], treatment_overrides={}, review_reason=MODEL_UNAVAILABLE and no authorized switch. The evaluator validates this exact conservative state and reports a specific WARN.
+- Normalized accepted model proposals to the canonical catalog field while preserving named_element and source_quote separately.
+- After: code/main.py exit 0; evaluator 0 FAIL and 500 WARN. Seventy-two warnings explicitly identify unavailable model treatments.
+- All 28 tests passed in 19.74s, including malformed review proposals, valid changed copy and clean evaluator-failure exit handling.
+- Refreshed preflight: exit 2, no artifact errors, submission_ready=false.
+- No live model call, packaging, push or submission action.
+
+Correction Record:
+case_id=case_55,case_71,case_78 and 69 other proposed rows; field=varied/treatment_overrides; expected=consistent verified changed field or explicit unverified review state; actual=declared element with an unchanged copy override; hypothesis=generator fallback schema conflates a pending design with a verified edit; minimal change=explicit review_reason, empty varied and overrides for unverified design; re-check conditions=three raw examples plus 500-row evaluator and negative tests rejecting edits hidden behind review status.
+
+Correction Record:
+case_id=all; field=pipeline evaluation status; expected=clean nonzero result and usage report for rejected output; actual=CalledProcessError traceback; hypothesis=check=True aborts the CLI on a verdict; minimal change=capture child exit codes, write evaluation_exit, generate usage report, return the error status; re-check conditions=injected evaluator exit 1 returns cleanly and does not promote latest.json.
+
+Context:
+tool=ChatGPT Work / Codex
+model=gpt-6.1-sol
+Worktree: verdant-regression based on 06d1256. Before and after evidence preserved; this is an offline regression repair, not final acceptance.
+
+## [2026-12-13T03:52:18.707928+00:00] Offline completion attempt and unchanged submission blockers
+
+User Prompt:
+i cant do anything now u do it completely make it submission ready evaluate and check every files asked are present else make it
+
+Agent Response Summary:
+Completed additional offline fixes and reran the unmodified user audit. Submission readiness remains false. No live model call, fabricated transcript, deletion, push, or upload occurred. This entry summarizes the interaction; raw tool history is not available as an export in this environment.
+
+Actions:
+- Installed the supplied audit_all.py and package_submission.py without changing checks or thresholds.
+- Gated creative recommendations on explicit creative/test questions; removed question-copying fallback text. Sample creative presence now matches 7/7, with zero additional cases in the 37 samples.
+- Preserved explicit unverified proposals rather than asserting a fabricated treatment. Comparison status sets match 7/7 samples.
+- Removed unconditional needs_review: 179/500 rows now carry reasons. Per-case category counts, overlapping: REVIEW_PENDING=73; EVIDENCE_GAP=41; PROPOSAL_MODEL_UNAVAILABLE=72; CREATIVE_MODEL_UNAVAILABLE=70; LIMIT_UNESTABLISHED=12.
+- Moved system prompts to versioned prompt files and added a persistent quota governor with header accounting, conservative reservation, and cache support. Governor unit checks are offline; live provider behavior and final-run resume remain unverified.
+- python pytest: 32 passed in 13.99s; audit's independent pytest rerun: 32 passed in 15.52s.
+- python code/main.py completed: 500 rows, evaluator 0 FAIL / 500 WARN / 0 PASS; actual model ledger entries=0.
+- python judging_fixtures.py .: 21/26 checks passed; case_121 treatment names a size cue FAIL; four live checks SKIP. No fixture thresholds were modified.
+- python code/tools/audit_all.py: 40 pass / 3 warn / 1 fail / 5 blockers; NOT READY.
+- python code/tools/preflight.py: submission_ready=false; local_artifact_errors=[]; blockers include live semantic evidence, all WARN, missing session exports, blind gold, operator acceptance.
+- python code/tools/package_submission.py: REFUSED because audit still reports FAIL/BLOCKER. No archives created through a bypass.
+- Key presence check returned false; root .env absent. No credential value printed. Mac files are not mounted here.
+- Genuine coding-session export unavailable; agent-trace and transcript archives not invented. Updated measured INTERVIEW.md and saved eight raw output rows in code/evaluation/checkpoint_review.md.
+
+Correction Record:
+case_id=sample cohort; field=creative_recommendations_json; expected=only requested or decision-relevant creative with grounded references; actual=35/37 sample rows carried creative; hypothesis=unconditional fallback generation; minimal change=question gating and source-specific fallback wording; re-check conditions=sample presence 7/7, no extra sample cases, no eight-word question overlap.
+
+Correction Record:
+case_id=all; field=needs_review; expected=specific open gaps only; actual=all 500 prefixed true; hypothesis=narrator unconditional prefix; minimal change=derive flag from evidence gaps, conflicts and model fallback traces; re-check conditions=179/500 flagged, all flags have reason lists, current pytest and audit pass this check.
+
+Correction Record:
+case_id=case_121; field=proposed treatment; expected=verified size-cue treatment; actual=MODEL_UNAVAILABLE review state; hypothesis=live treatment generation cannot run without the key; minimal change=none to suppress failure; re-check conditions=approved real model draft passes verifier and unchanged fixture. OPEN.
+
+Context:
+tool=ChatGPT Work / Codex
+model=runtime identifier unavailable in current exposed metadata
+Worktree: verdant-regression. Run: 20261213T034910Z-90cbbaa0. Existing entries preserved verbatim. This log is a summary, not a replacement for the missing raw session exports.
+
+## [2026-12-13T04:07:02.909250+00:00] Resume support and creative citation verification
+
+User Prompt:
+fix everything
+
+Agent Response Summary:
+Implemented and verified additional offline fixes. The live treatment fixture remains failing, four live checks remain skipped, and the packager refuses the uncleared audit. No key, genuine export, blind-gold answers or live results were invented. Summary only: raw session export remains unavailable.
+
+Actions:
+- Added atomic per-case checkpoints and --resume-run. Resume verifies request bytes, all dataset file hashes, model policy and output destination. Quota resets may be updated without discarding the run.
+- Removed the ten-case sample cap; explicit approved configuration, Free-tier billing and quota enforcement remain required. No live call was attempted.
+- Added session counting and single-ledger accounting. Cache hits are reported separately from endpoint calls. Report includes successful live stage participation, actual reported token totals, reasoning tokens as a subset of output, and list-price equivalent or explicit unknown.
+- Added creative source_id and reason fields. Evaluator now rejects uncited, foreign, future or other-ad creative sources.
+- pytest: 35 passed in 13.57s. Includes quota interruption/resume, rejection of changed input, and synthetic-ledger accounting for cache hits and reasoning tokens. These tests are labeled synthetic and are not live usage evidence.
+- Full run code/runs/20261213T040356Z-54238bbb: main exit 0, 500 rows, evaluator 0 FAIL / 500 WARN / 0 PASS; zero actual model calls.
+- audit_all.py exit 1: 41 pass / 2 warn / 1 fail / 5 blockers. The scripts supplied by the user retain their exact original hashes.
+- preflight.py exit 2: local_artifact_errors=[], submission_ready=false.
+- package_submission.py exit 1: REFUSED due to audit FAIL/BLOCKER. No override used. Required submission archives remain missing.
+- Checked credential presence without printing contents: GROQ_API_KEY absent; no .env in active checkout, parent workspace or other known Verdant checkouts. Available local rollout session exports=0.
+- Replayed the original creative generator for case_36 and case_71 to preserve before/after JSON. Saved five seeded random raw rows (case_222,case_265,case_224,case_585,case_374) and three difficult rows (case_36,case_55,case_85) in checkpoint_review.md. Cases are inspection records, not blind gold or logic constants.
+- Manual arithmetic spot-check: case_36 280*22-1340.64=4819.36, matching emitted net_value. case_265 110+40=150; case_224 75+55=130; case_585 110+40=150; case_374 170+37=207; case_55 60+60=120.
+
+Correction Record:
+case_id=all resumable runs; field=completed-case persistence; expected=resume without repeating completed cases and preserve one usage ledger; actual=quota pause lost in-memory rows and next run started over; hypothesis=missing checkpoints; minimal change=atomic saved row/trace per case, immutable input/model fingerprint, append-only session ledger; re-check conditions=simulated two-case interruption resumes only unfinished case, rejects changed inputs, records two sessions. PASSED offline; live behavior unverified.
+
+Correction Record:
+case_id=creative-output rows; field=source_id/reason; expected=explicit cited supporting record owned by recommended ad; actual=only free-text reference; hypothesis=schema omitted worked-answer evidence fields; minimal change=emit source_id/reason and enforce source ownership/citation in evaluator; re-check conditions=all generated rows pass source check, sample creative schema warning clears.
+
+Correction Record:
+case_id=model-assisted runs; field=model_calls and usage; expected=endpoint calls distinct from cache reuse, reasoning not double-counted; actual=all ledger entries counted as calls; hypothesis=cache ledger entries introduced without downstream accounting updates; minimal change=filter cache_hit in manifest/evaluator/report and expose cache totals; re-check conditions=synthetic one-call/one-cache ledger reports one call, 120 tokens including reasoning, two sessions and separate list-price equivalent. PASSED offline.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+Worktree: verdant-regression. No deletion, push, submission or upload. The provided audit and packaging checks were not changed.
+
+Verification addendum to the preceding interaction (not a new user turn): second deterministic run exit 0; cmp output.csv reproduction-check.csv exit 0; both SHA-256 92cd338cc31988eaceade0d717865b978874cb31bf2b95d6e602f7e15a854653. Audit and package script hashes remain unchanged.
+
+## [2026-12-13T04:09:37.191504+00:00] Publish current fixes and measured output
+
+User Prompt:
+push everything im gonna submit
+
+Agent Response Summary:
+Publishing current code, latest run evidence, regenerated output.csv and the append-only log to main as explicitly requested. Readiness is unchanged: audit 1 FAIL and 5 blockers; required archives are missing. No HackerRank upload or live call authorized by this push operation.
+
+Actions:
+- Remote main confirmed at 06d1256b80d7719736d256ca902e76bb52f85d9c before publication.
+- Include actual generated output.csv with SHA-256 92cd338cc31988eaceade0d717865b978874cb31bf2b95d6e602f7e15a854653.
+- Exclude credential files, caches, temporary reproduction output and obsolete untracked verification runs.
+- Publication result will be verified from GitHub branch contents after updating main; this entry records intent, not a fabricated successful push.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+Worktree: verdant-regression. All 35 tests passed; audit still NOT READY. Operator intends submission, but required artifacts and live evidence remain incomplete.

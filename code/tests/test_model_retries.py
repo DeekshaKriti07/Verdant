@@ -20,7 +20,7 @@ def client_for(tmp_path, monkeypatch):
     monkeypatch.setenv('GROQ_API_KEY', 'mock-secret')
     config = llm.CallConfig(
         provider='groq', base_url=llm.GROQ_BASE_URL, bulk_model='fixture-bulk',
-        strong_model='fixture-strong', approved=True,
+        strong_model='fixture-strong', approved=True, enforce_quotas=False,
     )
     return llm.ModelClient(config, tmp_path / 'calls.jsonl')
 

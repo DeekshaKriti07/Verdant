@@ -25,7 +25,8 @@ def test_budget_and_null_safety():
         m=metrics[a['ad_variant_id'],a['scope']['scope_id']]
         assert m['primary']['status']=='confirmed'
         assert m['secondary']['meets_limit'] is True
-    assert trace['needs_review'] is True
+    assert trace['needs_review'] == bool(trace['review_reasons'])
+    assert ('needs_review=true' in row['rationale']) == trace['needs_review']
 
 def test_future_canary_invisible():
     r=request()

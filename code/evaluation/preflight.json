@@ -1,13 +1,12 @@
 {
-  "run_id": "20261212T151804Z-57f18284",
+  "run_id": "20261213T040356Z-54238bbb",
   "rows": 500,
   "local_artifact_errors": [],
-  "draft_archive": "/home/user/Verdant/code-draft-20261212T151804Z-57f18284-c59b8e.zip",
+  "draft_archive": null,
   "submission_ready": false,
   "blockers": [
-    "model-dependent requirements not implemented",
+    "live model and semantic requirements unverified",
     "all cases WARN",
-    "selftest narrative blind spot",
     "full session export missing",
     "blind gold not supplied",
     "operator final acceptance pending"

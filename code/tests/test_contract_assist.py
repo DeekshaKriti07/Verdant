@@ -16,7 +16,7 @@ def test_two_step_contract_and_reasoning_ledger(tmp_path, monkeypatch):
     monkeypatch.setenv('GROQ_API_KEY', 'fixture-only')
     client = ModelClient(CallConfig(provider='groq', base_url=GROQ_BASE_URL,
                                     bulk_model='bulk-test', strong_model='strong-test',
-                                    approved=True, billing_tier='free'), tmp_path / 'calls.jsonl')
+                                    approved=True, enforce_quotas=False, cache_enabled=False, billing_tier='free'), tmp_path / 'calls.jsonl')
     source = {'function': {'name': 'read_evidence', 'arguments': '{"source_ids":["case_36"]}'}}
     quote = 'The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_09 and $25 for ad_11.'
     assert quote in request['question']

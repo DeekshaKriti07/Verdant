@@ -64,7 +64,8 @@ def test_grounded_model_draft_preserves_code_computed_costs():
     trace = {}
     result = proposal(TestCapsule(), [], 60, Ledger(), client, model_trace=trace)
     assert result['arms'] == valid_draft()['arms']
-    assert result['varied'] == ['verification sentence']
+    assert result['varied'] == ['opening copy']
+    assert result['named_element'] == 'verification sentence'
     assert (result['estimated_cost_usd'], result['available_for_test_usd']) == (60, 60)
     assert result['fits_budget'] is True and result['fits_deadline'] is False
     assert trace['attempts'] == 2 and trace['rejection_count'] == 1 and trace['status'] == 'selected'
