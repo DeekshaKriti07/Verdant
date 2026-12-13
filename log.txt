@@ -826,3 +826,107 @@ Concurrent repository update: remote main advanced to 947bbab1ead8fdc307e376b1ba
 Integration addendum: preserved remote a30c790 and 947bbab via clean cherry-picks; combined suite then passed 60 tests in 32.05s. The incoming selective routing calls the Contract reader only when financial terms matter, so the live fixture now checks metered Contract coverage against that same computed eligible cohort rather than demanding irrelevant Contract calls on all 30 rows. Field deltas still cover all 30 paired rows; required Contract case IDs and actual model-assisted paired IDs are explicitly reported. The 20% model-source ratio, five exact-match quote controls, positive beyond-regex coverage and twenty-case judge thresholds are unchanged. Offline fixture still has 1 FAIL / 4 live SKIP, not a manufactured pass. Corrected trace mode for model-generated proposals/creatives without a Contract call, and separated CONTRACT_MODEL_UNAVAILABLE from an actual READER_CONFLICT. VLM observations tagged needs_human_review remain an explicit CREATIVE_OBSERVATION_UNVERIFIED gap. No unknown visual observation is promoted to confirmed evidence.
 
 Final combined verification for this interaction: pytest exit 0, 61 passed in 18.60s; immutable audit exit 1, 41 pass / 2 warn / 1 fail / 5 blockers. Public HackerRank MCP initialize sent no project data or credentials and returned HTTP 401 with an authentication challenge; response body and any session data were not logged. This proves authentication is required, not that login succeeded. Source quote vocabulary repair is tested only with synthetic controls; real proposed-treatment fixture remains failing until a live valid draft exists. Publishing integrated source changes while preserving operator audit files, dataset, .env and the scored output CSV. No submission upload is attempted.
+
+## [2026-12-13T08:52:07.364025+00:00] Visible conversation excerpt: Source and README upload instructions
+
+User Prompt:
+- **Source code** - your complete working project
+- **README** - setup instructions and approach overview
+
+Agent Response Summary:
+The following final response is copied verbatim from the visible conversation. Earlier commentary and tool messages are omitted from this excerpt and remain unavailable as a native export.
+
+Agent Response (verbatim):
+Your repository contains both:
+
+- **Source code:** [code/](https://github.com/DeekshaKriti07/Verdant/tree/main/code)
+- **README:** [setup instructions and approach](https://github.com/DeekshaKriti07/Verdant/blob/main/code/README.md)
+
+If the upload slot requests source code, package the `code/` contents with `README.md` at the archive root. Exclude `.env`, `dataset/`, virtual environments, caches, and `.git`.
+
+**I can’t label it a complete working submission yet:** the last verified audit still had 1 FAIL and 5 blockers.
+
+Actions:
+- Appended the visible prompt and final response without altering prior entries. This excerpt does not claim full transcript coverage.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+Original message timestamps unavailable; header records append time. Markdown presentation whitespace is normalized. No native session export is claimed.
+
+## [2026-12-13T08:52:07.364049+00:00] Visible conversation excerpt: CSV upload instructions
+
+User Prompt:
+#### Instructions
+
+- Run your agent against 
+- Save the results in output.csv with the expected format
+- Upload CSV below
+
+Agent Response Summary:
+The following final response is copied verbatim from the visible conversation. Earlier commentary and tool messages are omitted from this excerpt and remain unavailable as a native export.
+
+Agent Response (verbatim):
+Upload **[output.csv](https://github.com/DeekshaKriti07/Verdant/blob/main/output.csv)** to that slot. Open the link and select **Download raw file**.
+
+It contains the previously generated 500-row results with the expected header. **It is still the deterministic baseline:** the live pilot did not regenerate it, and the submission’s audit blockers remain unresolved.
+
+Actions:
+- Appended the visible prompt and final response without altering prior entries. This excerpt does not claim full transcript coverage.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+Original message timestamps unavailable; header records append time. Markdown presentation whitespace is normalized. No native session export is claimed.
+
+## [2026-12-13T08:52:07.364054+00:00] Visible conversation excerpt: Outer transcript ZIP instructions
+
+User Prompt:
+#### What to include
+
+- Place both files at the top level of the outer ZIP, outside any folders. Leave `agent-trace.zip` zipped.
+- Include all prompts and responses from the agents you used in `log.txt`.&#x20;
+-
+
+Agent Response Summary:
+The following final response is copied verbatim from the visible conversation. Earlier commentary and tool messages are omitted from this excerpt and remain unavailable as a native export.
+
+Agent Response (verbatim):
+Your outer archive must be named **`chat_transcript.zip`** and contain exactly:
+
+```text
+chat_transcript.zip
+├── log.txt
+└── agent-trace.zip
+```
+
+Keep `agent-trace.zip` zipped. Don’t place either file inside a folder.
+
+**Current gap:** `log.txt` contains explicitly labeled summaries and omissions, not every original prompt and response. Genuine agent exports are also still missing. Packaging those files alone would not satisfy the transcript requirement. Don’t invent missing history.
+
+Actions:
+- Appended the visible prompt and final response without altering prior entries. This excerpt does not claim full transcript coverage.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+Original message timestamps unavailable; header records append time. Markdown presentation whitespace is normalized. No native session export is claimed.
+
+## [2026-12-13T08:52:07.364057+00:00] Correct transcript coverage statement and preserve available messages
+
+User Prompt:
+fix it according to this push i can reupload
+
+Agent Response Summary:
+Checked the existing archive builder and available session files. The builder already places log.txt and zipped agent-trace.zip directly at the outer ZIP root. The missing inputs are complete original conversation exports and genuine agent sessions. Appended the available recent visible prompts/responses explicitly as excerpts; earlier summaries and omissions remain labeled. No missing history was invented and no placeholder trace archive was created.
+
+Actions:
+- Checked remote main before publishing: b125fe08a95ed85b4f331fde39f8cf5eaca8623f.
+- Checked /home/agent/.codex/sessions: directory exists but no rollout files were found.
+- Preserved existing transcript entries byte-for-byte and appended only.
+- Publishing log correction as requested; this records intended publication, not assumed success. No upload or new model request.
+
+Context:
+tool=ChatGPT Work / Codex
+model=exact runtime identifier unavailable
+Full-history coverage remains incomplete. A real conversation/session export is required to close the gap; correct ZIP structure alone cannot establish transcript completeness.
